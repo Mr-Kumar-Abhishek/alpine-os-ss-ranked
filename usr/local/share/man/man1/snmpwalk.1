@@ -1,0 +1,19 @@
+.TH "SNMPWALK" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+snmpwalk \- retrieve a subtree of SNMP management values using GETNEXT requests
+.SH SYNOPSIS
+.B snmpwalk [OPTIONS] AGENT [OID]
+.SH DESCRIPTION
+Snmpwalk queries SNMP agents (v1/v2c/v3) to enumerate system info, interfaces, routes, processes, and installed software.
+.PP
+Installed via: Alpine apk / net\-snmp\-tools (/usr/bin/snmpwalk).
+Run \fBsnmpwalk \-\-help\fR (or \fBsnmpwalk \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+snmpwalk -v2c -c public 10.0.0.10
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

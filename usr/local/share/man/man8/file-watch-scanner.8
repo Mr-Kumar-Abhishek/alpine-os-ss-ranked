@@ -1,0 +1,198 @@
+.TH FILE-WATCH-SCANNER 8 "2026-12-02" "Alpine Security Tools" "System Administration"
+.SH NAME
+file-watch-scanner \- real-time malware and rootkit file creation scanner
+.SH SYNOPSIS
+.B file-watch-scanner
+[\fB\-\-config\fR \fIFILE\fR]
+[\fB\-\-watch\fR \fIDIR\fR ...]
+[\fB\-\-once\fR \fIFILE\fR]
+[\fB\-\-status\fR]
+[\fB\-\-force\-rootkit\fR]
+[\fB\-h\fR|\fB\-\-help\fR]
+.SH DESCRIPTION
+.B file-watch-scanner
+monitors writable operating system directories using
+.BR inotifywait (1)
+and automatically scans newly created, written, or moved-in files across all
+installed malware and rootkit scanners:
+.BR clamscan (1)
+(or
+.BR clamdscan (1)
+when
+.B clamd
+is active),
+.BR rkhunter (8),
+.BR chkrootkit (8),
+and optionally
+.BR trivy (1).
+.PP
+When
+.B ClamAV
+confirms a malware signature (exit status 1) and quarantine is enabled, the
+offending file is moved to
+.I /var/quarantine
+with permissions set to
+.B 000
+to prevent execution.
+.PP
+To protect against premature background utility termination, the daemon runs a
+supervisor loop around
+.BR inotifywait (1)
+that detects unexpected exits or signal kills (exit codes >= 128), logs the
+failure, and automatically restarts monitoring. Background rootkit sweeps are
+serialized via a PID-tracked lock directory using
+.B $BASHPID
+so stale locks left by crashed workers are automatically reclaimed, and bursts
+of file creations queue a coalesced follow-up sweep rather than being dropped.
+.SH OPTIONS
+.TP
+.BI \-\-config " FILE"
+Load configuration variables from
+.I FILE
+instead of the default
+.IR /home/userland/projects/realtime-scanner/scanner.conf .
+.TP
+.BI \-\-watch " DIR ..."
+Override the directories watched recursively. May be passed multiple directories
+before the next flag.
+.TP
+.BI \-\-once " FILE"
+Scan a single file immediately with all enabled scanners in the foreground and
+exit.
+.TP
+.B \-\-status
+Check the health of the
+.B file-watch-scanner
+daemon, its
+.BR inotifywait (1)
+backend, and any active rootkit sweep worker, reporting premature termination
+or stale locks.
+.TP
+.B \-\-force\-rootkit
+Ignore
+.B ROOTKIT_COOLDOWN
+and force rootkit sweeps immediately.
+.TP
+.BR \-h ", " \-\-help
+Display usage information and exit.
+.SH WATCHED EVENTS
+By default,
+.B file-watch-scanner
+watches
+.BR create ,
+.BR close_write ,
+and
+.B moved_to
+events across:
+.I /home /tmp /var /etc /bin /sbin /usr /lib /opt /srv /media /root
+while excluding scanner logs, signature databases, quarantine,
+.IR .git ,
+and
+.I .gemini
+directories. Back-to-back
+.B CREATE
+and
+.B CLOSE_WRITE
+events on an unchanged file are deduplicated by
+.IR mtime:size .
+.SH FILES
+.TP
+.I /usr/local/bin/file-watch-scanner
+Symlink to the executable script.
+.TP
+.I /home/userland/projects/realtime-scanner/file-watch-scanner.sh
+Main scanner script.
+.TP
+.I /home/userland/projects/realtime-scanner/scanner.conf
+Default configuration file (see
+.BR scanner.conf (5)).
+.TP
+.I /var/log/file-watch-scanner.log
+Timestamped event, scan verdict, quarantine, and crash recovery log.
+.TP
+.I /var/run/file-watch-scanner.pid
+PID file for the running daemon.
+.TP
+.I /var/quarantine/
+Mode-0700 quarantine directory for confirmed malware detections.
+.TP
+.I /etc/init.d/file-watch-scanner
+Init service script supporting
+.BR start ", " stop ", " restart ", " reload ", " status ", and " logs .
+.TP
+.I /etc/conf.d/file-watch-scanner
+Service-level overrides (binary path, config path, extra flags).
+.SH SERVICE MANAGEMENT
+Manage the detached background daemon via the init service script:
+.PP
+.RS
+.EX
+sudo /etc/init.d/file-watch-scanner start
+sudo /etc/init.d/file-watch-scanner status
+sudo /etc/init.d/file-watch-scanner restart
+sudo /etc/init.d/file-watch-scanner stop
+sudo /etc/init.d/file-watch-scanner logs 50
+.EE
+.RE
+.SH EXIT STATUS
+.TP
+.B 0
+Normal execution or healthy daemon (with
+.BR \-\-status ).
+.TP
+.B 1
+Invalid arguments, missing target file, or unhealthy/terminated daemon (with
+.BR \-\-status ).
+.SH EXAMPLES
+Start continuous full-OS file monitoring:
+.PP
+.RS
+.EX
+sudo file-watch-scanner
+.EE
+.RE
+.PP
+Check daemon and backend utility health:
+.PP
+.RS
+.EX
+sudo file-watch-scanner --status
+.EE
+.RE
+.PP
+Watch only
+.I /tmp
+and
+.IR /home/userland/projects :
+.PP
+.RS
+.EX
+sudo file-watch-scanner --watch /tmp /home/userland/projects
+.EE
+.RE
+.PP
+Scan a single file on demand with all enabled scanners:
+.PP
+.RS
+.EX
+sudo file-watch-scanner --once /path/to/downloaded-file
+.EE
+.RE
+.PP
+Follow real-time scan logs:
+.PP
+.RS
+.EX
+tail -f /var/log/file-watch-scanner.log
+.EE
+.RE
+.SH SEE ALSO
+.BR scanner.conf (5),
+.BR clamscan (1),
+.BR clamdscan (1),
+.BR freshclam (1),
+.BR rkhunter (8),
+.BR chkrootkit (8),
+.BR aide (1),
+.BR lynis (8),
+.BR trivy (1)

@@ -1,0 +1,25 @@
+.TH "ZSTEG" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+zsteg \- detect steganography hidden in PNG and BMP image files
+.SH SYNOPSIS
+.B zsteg [OPTIONS] IMAGE_FILE
+.SH DESCRIPTION
+Zsteg inspects LSB steganography, zlib streams, OpenStego, Camouflage, and appended payloads in PNG and BMP files.
+.PP
+Installed via: Ruby gem (/usr/bin/zsteg).
+Run \fBzsteg \-\-help\fR (or \fBzsteg \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+zsteg image.png
+.EE
+.RE
+.PP
+.RS
+.EX
+zsteg -a image.png
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

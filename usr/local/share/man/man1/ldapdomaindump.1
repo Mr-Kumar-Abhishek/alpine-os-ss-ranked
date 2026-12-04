@@ -1,0 +1,19 @@
+.TH "LDAPDOMAINDUMP" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+ldapdomaindump \- Active Directory information dumper via LDAP
+.SH SYNOPSIS
+.B ldapdomaindump [OPTIONS] HOSTNAME
+.SH DESCRIPTION
+Ldapdomaindump queries Active Directory over LDAP and generates HTML, JSON, and grepable reports of users, groups, computers, and policies.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/ldapdomaindump).
+Run \fBldapdomaindump \-\-help\fR (or \fBldapdomaindump \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+ldapdomaindump -u 'CORP\\user' -p 'Pass123!' ldap://10.0.0.5
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

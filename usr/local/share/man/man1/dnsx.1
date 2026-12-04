@@ -1,0 +1,25 @@
+.TH "DNSX" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+dnsx \- fast multi\-purpose DNS toolkit and resolver
+.SH SYNOPSIS
+.B dnsx [OPTIONS]
+.SH DESCRIPTION
+ProjectDiscovery dnsx performs bulk DNS resolution, record queries (A, AAAA, CNAME, MX, TXT, NS), wildcard filtering, and brute\-forcing.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/dnsx).
+Run \fBdnsx \-\-help\fR (or \fBdnsx \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+cat subdomains.txt | dnsx -a -resp
+.EE
+.RE
+.PP
+.RS
+.EX
+dnsx -d example.com -w wordlist.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

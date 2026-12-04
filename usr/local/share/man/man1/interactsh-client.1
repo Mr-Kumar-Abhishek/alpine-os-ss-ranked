@@ -1,0 +1,25 @@
+.TH "INTERACTSH-CLIENT" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+interactsh\-client \- OOB interaction gathering client for blind vulnerability testing
+.SH SYNOPSIS
+.B interactsh\-client [OPTIONS]
+.SH DESCRIPTION
+Interactsh client generates unique out\-of\-band domains and polls for DNS, HTTP, SMTP, and LDAP interactions to detect blind SSRF/XSS/RCE.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/interactsh\-client).
+Run \fBinteractsh\-client \-\-help\fR (or \fBinteractsh\-client \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+interactsh-client -v
+.EE
+.RE
+.PP
+.RS
+.EX
+interactsh-client -n 1 -json -o interactions.json
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

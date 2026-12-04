@@ -1,0 +1,25 @@
+.TH "NAME-THAT-HASH" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+name\-that\-hash \- modern hash type identifier with Hashcat and John mode mappings
+.SH SYNOPSIS
+.B name\-that\-hash \-t HASH | \-f FILE [OPTIONS]
+.SH DESCRIPTION
+Name\-That\-Hash (also invoked as nth) identifies over 300 hash formats and prints matching Hashcat and John the Ripper format IDs.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/name\-that\-hash).
+Run \fBname\-that\-hash \-\-help\fR (or \fBname\-that\-hash \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+name-that-hash -t '5f4dcc3b5aa765d61d8327deb882cf99'
+.EE
+.RE
+.PP
+.RS
+.EX
+nth -f hashes.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,25 @@
+.TH "DNSRECON" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+dnsrecon \- DNS enumeration and reconnaissance script
+.SH SYNOPSIS
+.B dnsrecon \-d DOMAIN [OPTIONS]
+.SH DESCRIPTION
+DNSRecon checks NS records, zone transfers (AXFR), SRV records, wildcard resolution, reverse lookups, and subdomain brute\-forcing.
+.PP
+Installed via: Alpine apk (/usr/bin/dnsrecon).
+Run \fBdnsrecon \-\-help\fR (or \fBdnsrecon \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+dnsrecon -d example.com -t std
+.EE
+.RE
+.PP
+.RS
+.EX
+dnsrecon -d example.com -t axfr
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

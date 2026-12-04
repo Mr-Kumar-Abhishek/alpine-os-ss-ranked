@@ -1,0 +1,25 @@
+.TH "BANDIT" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+bandit \- security linter and static analyzer for Python source code
+.SH SYNOPSIS
+.B bandit [OPTIONS] TARGET...
+.SH DESCRIPTION
+Bandit parses Python ASTs to detect common security vulnerabilities such as hardcoded secrets, SQL injection, weak hashes, and unsafe deserialization.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/bandit).
+Run \fBbandit \-\-help\fR (or \fBbandit \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+bandit -r /path/to/python/project
+.EE
+.RE
+.PP
+.RS
+.EX
+bandit -r . -ll -f json
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

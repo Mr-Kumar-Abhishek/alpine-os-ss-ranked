@@ -1,0 +1,25 @@
+.TH "KERBRUTE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+kerbrute \- Kerberos pre\-authentication brute\-forcing and username enumeration tool
+.SH SYNOPSIS
+.B kerbrute {userenum|bruteuser|passwordspray|bruteforce} [OPTIONS]
+.SH DESCRIPTION
+Kerbrute abuses Kerberos pre\-authentication against Active Directory KDCs to enumerate valid accounts and perform password spraying.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/kerbrute).
+Run \fBkerbrute \-\-help\fR (or \fBkerbrute \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+kerbrute userenum -d corp.local --dc 10.0.0.5 users.txt
+.EE
+.RE
+.PP
+.RS
+.EX
+kerbrute passwordspray -d corp.local --dc 10.0.0.5 users.txt 'Summer2026!'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

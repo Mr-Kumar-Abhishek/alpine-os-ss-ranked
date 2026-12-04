@@ -1,0 +1,25 @@
+.TH "SSLYZE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+sslyze \- fast Python SSL/TLS server configuration scanner
+.SH SYNOPSIS
+.B sslyze TARGET[:PORT] [OPTIONS]
+.SH DESCRIPTION
+SSLyze analyzes SSL/TLS configurations, cipher suites, certificate chains, Heartbleed, ROBOT, renegotiation, and Mozilla TLS compliance.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/sslyze).
+Run \fBsslyze \-\-help\fR (or \fBsslyze \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+sslyze example.com:443
+.EE
+.RE
+.PP
+.RS
+.EX
+sslyze --json_out=report.json example.com
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

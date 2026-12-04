@@ -1,0 +1,236 @@
+.TH SECTOOLS 7 "2026-12-03" "Alpine Security Tools" "Miscellaneous"
+.SH NAME
+sectools \- overview of installed Kali Linux and Parrot OS CLI security tools on Alpine Linux
+.SH DESCRIPTION
+This Alpine Linux (aarch64/musl) workstation includes a comprehensive Kali Linux
+and Parrot OS CLI security toolkit installed across four layers:
+.IP \(bu 2
+Native Alpine Linux
+.B apk
+packages (plus
+.I -doc
+man pages).
+.IP \(bu 2
+Go security binaries in
+.I /opt/sectools/go/bin
+(symlinked into
+.IR /usr/local/bin ).
+.IP \(bu 2
+Python security tools in an isolated virtualenv at
+.I /opt/sectools/venv
+(symlinked into
+.IR /usr/local/bin ).
+.IP \(bu 2
+Ruby gems, Git-cloned frameworks, ExploitDB, and wordlists in
+.I /opt/sectools
+and
+.IR /usr/share/wordlists .
+.SH TOOL CATEGORIES
+.SS Reconnaissance & Network Scanning
+.BR nmap (1),
+.BR ncat (1),
+.BR nping (1),
+.BR masscan (8),
+.BR naabu ,
+.BR arp\-scan (1),
+.BR arping (8),
+.BR fping (8),
+.BR nbtscan (1),
+.BR dig (1),
+.BR whois (1),
+.BR dnsenum (1),
+.BR dnsrecon ,
+.BR dnsx ,
+.BR fierce ,
+.BR recon\-ng ,
+.BR subfinder ,
+.BR amass ,
+.BR assetfinder ,
+.BR mtr (8),
+.BR traceroute (8),
+.BR ndisc6 (8),
+.BR snmpwalk (1),
+.BR ldapsearch (1),
+.BR smbclient (1),
+.BR enum4linux\-ng ,
+.BR sherlock ,
+.BR holehe .
+.SS Web, API & TLS Auditing
+.BR nikto ,
+.BR sqlmap ,
+.BR ffuf (1),
+.BR gobuster ,
+.BR dirsearch ,
+.BR httpx ,
+.BR nuclei ,
+.BR katana ,
+.BR dalfox ,
+.BR commix ,
+.BR wafw00f ,
+.BR whatweb ,
+.BR wpscan ,
+.BR arjun ,
+.BR jwt_tool ,
+.BR hakrawler ,
+.BR gau ,
+.BR waybackurls ,
+.BR httprobe ,
+.BR uro ,
+.BR qsreplace ,
+.BR anew ,
+.BR gf ,
+.BR interactsh\-client ,
+.BR sslscan (1),
+.BR sslyze ,
+.BR testssl.sh ,
+.BR cadaver (1),
+.BR http (1)
+(httpie),
+.BR xh (1),
+.BR websocat .
+.SS Exploitation, Post-Exploitation & Active Directory
+.BR msfconsole ,
+.BR msfvenom ,
+.BR msfdb ,
+.BR searchsploit ,
+.BR responder ,
+.BR evil\-winrm ,
+.BR kerbrute ,
+.BR certipy ,
+.BR coercer ,
+.BR bloodhound\-python ,
+.BR ldapdomaindump ,
+and the full
+.B impacket
+suite
+.RB ( secretsdump.py ,
+.BR psexec.py ,
+.BR wmiexec.py ,
+.BR smbexec.py ,
+.BR ntlmrelayx.py ,
+.BR smbclient.py ,
+.BR GetNPUsers.py ,
+.BR GetUserSPNs.py ,
+.BR ticketer.py ,
+etc.).
+Privilege escalation helpers are in
+.IR /opt/sectools/PEASS\-ng .
+.SS Password & Hash Auditing
+.BR hydra (1),
+.BR john (8),
+.BR hashid ,
+.BR name\-that\-hash
+.RB ( nth ).
+.SS Traffic Capture, Proxying & Tunneling
+.BR tcpdump (8),
+.BR tshark (1),
+.BR ngrep (8),
+.BR tcpflow (1),
+.BR tcpreplay (1),
+.BR scapy (1),
+.BR socat (1),
+.BR nc (1),
+.BR mitmproxy ,
+.BR proxychains4 ,
+.BR tor (1),
+.BR torsocks (1),
+.BR openvpn (8),
+.BR wg (8),
+.BR chisel ,
+.BR iodine (8),
+.BR stunnel (8),
+.BR autossh (1),
+.BR sshpass (1),
+.BR iftop (8),
+.BR nethogs (8),
+.BR iptraf\-ng (8),
+.BR bandwhich .
+.SS Wireless & Network Utilities
+.BR aircrack\-ng (1),
+.BR macchanger (1),
+.BR iw (8),
+.BR iwconfig (8),
+.BR ethtool (8).
+(Note: raw monitor-mode hardware access is restricted inside UserLAnd/proot,
+while offline capture analysis works normally.)
+.SS Reverse Engineering, Binary Analysis & Forensics
+.BR radare2 (1)
+.RB ( r2 ),
+.BR gdb (1),
+.BR gdb\-multiarch ,
+.BR strace (1),
+.BR ltrace (1),
+.BR pwn
+(pwntools +
+.BR checksec ),
+.BR ROPgadget ,
+.BR yara (1),
+.BR sleuthkit
+.RB ( fls ,
+.BR mmls ,
+.BR icat ),
+.BR testdisk (8),
+.BR vol
+(Volatility 3),
+.BR exiftool ,
+.BR zsteg ,
+.BR xxd (1),
+.BR bvi (1),
+.BR objdump (1),
+.BR readelf (1),
+.BR patchelf (1),
+.BR upx (1),
+.BR nasm (1),
+.BR yasm (1).
+.SS Secret Scanning, SAST & Host Defense
+.BR gitleaks ,
+.BR trufflehog ,
+.BR bandit ,
+.BR trivy ,
+.BR lynis ,
+.BR clamscan (1),
+.BR rkhunter (8),
+.BR chkrootkit ,
+.BR aide (1),
+.BR file\-watch\-scanner (8).
+.SH FILES
+.TP
+.I /opt/sectools/
+Root directory for Go, Python venv, Ruby/Metasploit, Git tools, and wordlists.
+.TP
+.I /usr/share/wordlists/seclists
+Symlink to SecLists wordlists
+.RB ( /opt/sectools/wordlists/SecLists ).
+.TP
+.I /usr/share/wordlists/payloadsallthethings
+Symlink to PayloadsAllTheThings
+.RB ( /opt/sectools/wordlists/PayloadsAllTheThings ).
+.TP
+.I /home/userland/projects/sectools-setup/
+Reproducible setup scripts for the Go, Python, and Ruby/Git tool layers.
+.SH UPGRADING
+All manually installed tools (Lynis, Trivy, AIDE, chkrootkit, rkhunter, ClamAV DB,
+Go binaries, Python venv tools, Ruby gems, Metasploit Framework, Git tools, wordlists,
+and Nuclei templates) are upgraded alongside Alpine
+.B apk
+packages via
+.BR sectools\-upgrade (8)
+/
+.BR apk\-upgrade\-all (8)
+and automatically hooked into
+.B apk upgrade
+via
+.BR 90\-sectools\-upgrade (8).
+.SH SEE ALSO
+.BR os\-desktop (1),
+.BR os\-desktop.conf (5),
+.BR sectools\-upgrade (8),
+.BR apk\-upgrade\-all (8),
+.BR sectools\-upgrade.conf (5),
+.BR 90\-sectools\-upgrade (8),
+.BR file\-watch\-scanner (8),
+.BR gitea (8),
+.BR nmap (1),
+.BR tshark (1),
+.BR radare2 (1),
+.BR yara (1)

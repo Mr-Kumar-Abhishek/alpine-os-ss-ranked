@@ -1,0 +1,28 @@
+.TH "JWT_TOOL" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+jwt_tool \- toolkit for validating, forging, scanning, and tampering with JSON Web Tokens
+.SH SYNOPSIS
+.B jwt_tool JWT [OPTIONS]
+.SH DESCRIPTION
+JWT_Tool decodes, audits, cracks, and tests JWTs for algorithm confusion, none\-alg bypass, JWKS injection, and weak HMAC secrets.
+.PP
+Installed via: Git clone (/opt/sectools/jwt_tool, wrapper /usr/local/bin/jwt_tool).
+Run \fBjwt_tool \-\-help\fR (or \fBjwt_tool \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+jwt_tool <JWT>
+.EE
+.RE
+.PP
+.RS
+.EX
+jwt_tool <JWT> -C -d /usr/share/wordlists/seclists/Passwords/Leaked-Databases/rockyou-75.txt
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/jwt_tool
+.SH SEE ALSO
+.BR sectools (7)

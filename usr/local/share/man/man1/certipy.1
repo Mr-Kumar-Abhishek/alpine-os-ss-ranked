@@ -1,0 +1,19 @@
+.TH "CERTIPY" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+certipy \- Active Directory Certificate Services (ADCS) enumeration and abuse tool
+.SH SYNOPSIS
+.B certipy {find|req|auth|account|ca|cert|forge|relay|shadow|template} [OPTIONS]
+.SH DESCRIPTION
+Certipy audits and exploits ADCS misconfigurations (ESC1\-ESC13), certificate templates, shadow credentials, and PKINIT authentication.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/certipy).
+Run \fBcertipy \-\-help\fR (or \fBcertipy \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+certipy find -u user@corp.local -p 'Pass123!' -dc-ip 10.0.0.5 -vulnerable
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

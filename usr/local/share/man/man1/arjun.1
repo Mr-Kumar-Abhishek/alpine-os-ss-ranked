@@ -1,0 +1,25 @@
+.TH "ARJUN" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+arjun \- HTTP parameter discovery suite
+.SH SYNOPSIS
+.B arjun \-u URL [OPTIONS]
+.SH DESCRIPTION
+Arjun discovers hidden GET, POST, JSON, and XML query parameters on web endpoints using differential response analysis.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/arjun).
+Run \fBarjun \-\-help\fR (or \fBarjun \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+arjun -u https://target/api/user
+.EE
+.RE
+.PP
+.RS
+.EX
+arjun -u https://target/login -m POST
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

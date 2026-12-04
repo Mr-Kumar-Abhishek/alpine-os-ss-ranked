@@ -1,0 +1,25 @@
+.TH "DIRSEARCH" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+dirsearch \- web path and directory brute\-force scanner
+.SH SYNOPSIS
+.B dirsearch \-u URL [OPTIONS]
+.SH DESCRIPTION
+Dirsearch is a feature\-rich Python CLI tool for brute\-forcing web server directories, files, extensions, and backup artifacts.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/dirsearch).
+Run \fBdirsearch \-\-help\fR (or \fBdirsearch \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+dirsearch -u https://target -e php,html,js,bak
+.EE
+.RE
+.PP
+.RS
+.EX
+dirsearch -u https://target -w /usr/share/wordlists/seclists/Discovery/Web-Content/common.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

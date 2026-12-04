@@ -1,0 +1,25 @@
+.TH "EXIFTOOL" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+exiftool \- read, write, and edit metadata in images, PDFs, audio, video, and office files
+.SH SYNOPSIS
+.B exiftool [OPTIONS] FILE...
+.SH DESCRIPTION
+ExifTool inspects and strips EXIF, IPTC, XMP, GPS, author, and software metadata across hundreds of file formats for OSINT and forensics.
+.PP
+Installed via: Alpine apk (/usr/bin/exiftool).
+Run \fBexiftool \-\-help\fR (or \fBexiftool \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+exiftool document.pdf
+.EE
+.RE
+.PP
+.RS
+.EX
+exiftool -all= photo.jpg
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

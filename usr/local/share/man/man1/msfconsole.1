@@ -1,0 +1,28 @@
+.TH "MSFCONSOLE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+msfconsole \- Metasploit Framework interactive command\-line console
+.SH SYNOPSIS
+.B msfconsole [OPTIONS]
+.SH DESCRIPTION
+Msfconsole is the primary CLI interface to the Metasploit Framework (6.5.14\-dev) for running exploits, auxiliary scanners, post modules, and listeners.
+.PP
+Installed via: Metasploit Framework (/opt/sectools/metasploit\-framework, wrapper /usr/local/bin/msfconsole).
+Run \fBmsfconsole \-\-help\fR (or \fBmsfconsole \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+msfconsole -q
+.EE
+.RE
+.PP
+.RS
+.EX
+msfconsole -q -x 'search eternalblue; exit'
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/metasploit\-framework
+.SH SEE ALSO
+.BR sectools (7)

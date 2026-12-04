@@ -1,0 +1,25 @@
+.TH "KATANA" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+katana \- next\-generation web crawling and spidering framework
+.SH SYNOPSIS
+.B katana \-u URL [OPTIONS]
+.SH DESCRIPTION
+ProjectDiscovery Katana crawls web applications to extract endpoints, JS references, forms, and parameters.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/katana).
+Run \fBkatana \-\-help\fR (or \fBkatana \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+katana -u https://example.com -d 3 -jc
+.EE
+.RE
+.PP
+.RS
+.EX
+cat urls.txt | katana -silent
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

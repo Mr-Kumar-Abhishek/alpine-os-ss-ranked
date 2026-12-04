@@ -1,0 +1,25 @@
+.TH "SUBFINDER" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+subfinder \- fast passive subdomain discovery tool
+.SH SYNOPSIS
+.B subfinder \-d DOMAIN [OPTIONS]
+.SH DESCRIPTION
+Subfinder discovers valid subdomains for websites using passive online sources via ProjectDiscovery's modular provider engine.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/subfinder).
+Run \fBsubfinder \-\-help\fR (or \fBsubfinder \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+subfinder -d example.com -silent
+.EE
+.RE
+.PP
+.RS
+.EX
+subfinder -dL domains.txt -o subdomains.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

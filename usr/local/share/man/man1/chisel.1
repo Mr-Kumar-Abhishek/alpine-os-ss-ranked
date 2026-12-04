@@ -1,0 +1,25 @@
+.TH "CHISEL" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+chisel \- fast TCP/UDP tunnel transported over HTTP and secured via SSH
+.SH SYNOPSIS
+.B chisel {server|client} [OPTIONS]
+.SH DESCRIPTION
+Chisel creates forward and reverse TCP/UDP and SOCKS5 tunnels encapsulated inside HTTP/WebSocket streams over SSH encryption.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/chisel).
+Run \fBchisel \-\-help\fR (or \fBchisel \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+chisel server -p 8000 --reverse
+.EE
+.RE
+.PP
+.RS
+.EX
+chisel client 10.0.0.1:8000 R:socks
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

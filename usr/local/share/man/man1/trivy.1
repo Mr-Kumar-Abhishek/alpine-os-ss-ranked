@@ -1,0 +1,71 @@
+.TH TRIVY 1 "2026-12-02" "Alpine Security Tools" "User Commands"
+.SH NAME
+trivy \- vulnerability, misconfiguration, and secret scanner
+.SH SYNOPSIS
+.B trivy
+.I COMMAND
+[\fIOPTIONS\fR]
+.I TARGET
+.SH DESCRIPTION
+.B trivy
+is an all-in-one security scanner for detecting OS package vulnerabilities
+(CVEs), application dependency flaws, IaC misconfigurations, and exposed
+secrets. On this system, the static Linux ARM64 binary is installed at
+.IR /usr/local/bin/trivy .
+.SH COMMANDS
+.TP
+.BI rootfs " DIR"
+Scan a live root filesystem (including installed Alpine
+.B apk
+packages) for known vulnerabilities and secrets.
+.TP
+.BI fs " PATH"
+Scan a local project directory or file for vulnerabilities, misconfigurations,
+and secrets.
+.TP
+.BI image " IMAGE"
+Scan a container image.
+.TP
+.BI repo " URL"
+Scan a remote Git repository.
+.TP
+.B \-\-version
+Display installed Trivy and vulnerability database versions.
+.SH COMMON OPTIONS
+.TP
+.BI \-\-scanners " LIST"
+Comma-separated list of scanners to enable
+.RB ( vuln ", " misconfig ", " secret ", " license ).
+.TP
+.BI \-\-severity " LIST"
+Filter results by severity
+.RB ( UNKNOWN ", " LOW ", " MEDIUM ", " HIGH ", " CRITICAL ).
+.TP
+.BI \-\-exit\-code " CODE"
+Exit with
+.I CODE
+when matching issues are found.
+.TP
+.B \-\-quiet
+Suppress progress output and banner text.
+.SH EXAMPLES
+Scan all installed Alpine OS packages for HIGH and CRITICAL CVEs:
+.PP
+.RS
+.EX
+trivy rootfs --scanners vuln --severity HIGH,CRITICAL /
+.EE
+.RE
+.PP
+Scan a project directory for vulnerabilities and secrets:
+.PP
+.RS
+.EX
+trivy fs --scanners vuln,secret /home/userland/projects
+.EE
+.RE
+.SH SEE ALSO
+.BR lynis (8),
+.BR aide (1),
+.BR clamscan (1),
+.BR file-watch-scanner (8)

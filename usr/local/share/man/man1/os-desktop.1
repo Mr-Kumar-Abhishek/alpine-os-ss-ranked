@@ -1,0 +1,345 @@
+.TH OS-DESKTOP 1 "2026-12-03" "Alpine OS Desktop 1.0.0" "User Commands"
+.SH NAME
+os-desktop, desktop-tui \- full-OS ncursesw/panelw desktop environment for Alpine Linux
+.SH SYNOPSIS
+.B os-desktop
+[\fB--files\fR]
+[\fB--man\fR]
+[\fB--term\fR]
+[\fB--tab\fR \fI1-8\fR]
+[\fB--version\fR]
+[\fB--help\fR]
+.br
+.B desktop-tui
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B os-desktop
+(also accessible as
+.BR desktop-tui )
+is a native C11 terminal desktop environment built with
+.B ncurses-dev
+.RB ( libncursesw
+and
+.BR libpanelw ).
+It unifies system monitoring, file management, the installed Kali/Parrot CLI security toolkit
+.RB ( sectools (7)),
+an interactive
+.B man-db
+browser and reader, service/defense daemon controls
+.RB ( file-watch-scanner (8)
+and
+.BR gitea (8)),
+and unified package upgrades
+.RB ( apk
+and
+.BR sectools-upgrade (8))
+into a single keyboard- and mouse-driven ncurses desktop.
+.SH WORKSPACES
+Switch workspaces using keys
+.BR 1 \- 7 ,
+.BR F1 \- F7 ,
+.BR Tab / Shift-Tab ,
+or by clicking the top tab bar:
+.TP
+.B 1:Overview
+Live OS dashboard (load average, memory gauge, root disk gauge, daemon health) paired with an
+interactive launcher for terminal applications
+.RB ( bash ,
+.BR tmux ,
+.BR htop ,
+.BR btop ,
+.BR ncdu ,
+.BR iptraf-ng ,
+.BR iftop ,
+.BR nethogs ,
+.BR bandwhich ,
+.BR mitmproxy ,
+.BR msfconsole ,
+.BR radare2 ,
+.BR gdb -tui ,
+.BR bvi ).
+.TP
+.B 2:Files
+Full two-pane ncurses file manager with permission display, live text/directory preview, a
+clickable
+.B [ o: Choose App ]
+button to open the selected file with any available installed application, new file
+.RB ( n ),
+new directory
+.RB ( M ),
+copy/cut/paste clipboard
+.RB ( c / x / p ),
+rename
+.RB ( R ),
+confirmed delete
+.RB ( d ),
+filename filter
+.RB ( / ),
+properties &
+.BR file (1)
+inspection
+.RB ( i ),
+hidden-file toggle
+.RB ( . ),
+home/directory jump
+.RB ( ~ / b ),
+open shell in current directory
+.RB ( t ),
+.BR less / vi
+launch, and one-key on-demand ClamAV/rootkit scanning via
+.BR file-watch-scanner (8)
+.RB ( s ).
+.TP
+.B 3:SecTools
+Categorized launcher and documentation panel for the installed Kali/Parrot CLI security suite
+.RI ( Recon ,
+.IR Web/TLS ,
+.IR Exploit ,
+.IR Crypto ,
+.IR Traffic ,
+.IR RE/For ,
+.IR Defense )
+with live filtering
+.RB ( / ),
+inline argument runner
+.RB ( r ),
+and instant
+.B man
+page viewing
+.RB ( m ).
+.TP
+.B 4:ManPages
+Interactive
+.B man-db
+index browser supporting section filters
+.RI ( All ,
+.IR Custom/Local ,
+.IR 1 ,
+.IR 5 ,
+.IR 7 ,
+.IR 8 ),
+keyword search
+.RB ( / ),
+live rendered preview, full-screen scrollable reader with in-page search, and
+.B mandb
+index rebuild
+.RB ( u ).
+.TP
+.B 5:Services
+Control center for
+.BR file-watch-scanner (8),
+local
+.BR gitea (8),
+quarantine vault inspection,
+.BR lynis ,
+.BR freshclam ,
+.BR rkhunter ,
+.BR chkrootkit ,
+and live log tailing.
+.TP
+.B 6:Packages
+Unified Alpine
+.B apk
+and
+.BR sectools-upgrade (8)
+/
+.BR apk-upgrade-all (8)
+upgrade console, including
+.BR 90-sectools-upgrade (8)
+hook toggles, dry-run simulation, layer selection, and
+.B apk
+search/install.
+.TP
+.B 7:System
+Live host telemetry (uptime, load average, disk usage, network interfaces) and scrollable process
+monitor with quick
+.BR htop / btop
+launch and SIGTERM prompt.
+.TP
+.B 8:Terminal
+Embedded POSIX PTY terminal emulator running a persistent interactive Bash shell right inside the
+desktop with VT100/ANSI color rendering, 600-line scrollback, automatic window resizing, and
+.B Ctrl+]
+to toggle Scrollback/Command Mode. While typing in the live PTY, desktop switching remains
+available via
+.BR Alt+1 \- Alt+8 ,
+.BR F1 \- F8 ,
+.BR Alt+Left / Right ,
+.BR Ctrl+Left / Right ,
+.BR F9 / Alt+A
+(Choose App), and
+.BR F10 / Alt+Q
+(Quit). Pressing
+.B t
+in the File Manager opens this terminal directly in the selected directory.
+.SH GLOBAL KEYBINDINGS
+.TP
+.BR Up ", " Down ", " Left ", " Right
+Navigate lists, directories, categories, man sections, viewer scroll (including horizontal scroll),
+text-input cursors, and modal action buttons.
+.TP
+.BR Tab ", " Shift-Tab
+Cycle desktop workspaces globally; inside dialogs and the
+.B Choose Application
+modal, cycle focus across buttons and fields.
+.TP
+.B Esc
+Fast 25ms Escape handling: immediately closes any modal/dialog/reader, or clears active search
+filters and clipboard selections in workspaces.
+.TP
+.BR Alt+1 \- Alt+7 ", " Alt+Left ", " Alt+Right ", " Alt+Up ", " Alt+Down
+Jump directly to workspaces 1\-7, switch previous/next workspace, or scroll the right-hand preview
+pane without leaving the list. Additional Alt shortcuts:
+.BR Alt+A " (Choose App), "
+.BR Alt+O / F / T / M / S / P / Y " (jump to workspace), "
+.BR Alt+H " (Help), "
+.BR Alt+Q / X " (Quit)."
+.TP
+.BR Ctrl+Left ", " Ctrl+Right ", " Ctrl+PgUp ", " Ctrl+PgDn ", " Ctrl+N / P / D / U / F / R / A / E / K / T / L / G / Q / X
+Full Ctrl navigation (with terminal XON/XOFF disabled so
+.B Ctrl+Q
+works reliably): switch workspaces
+.RB ( Ctrl+Left / Right / PgUp / PgDn ),
+move/page lists
+.RB ( Ctrl+N / P / D / U ),
+search/filter
+.RB ( Ctrl+F ),
+refresh
+.RB ( Ctrl+R ),
+open
+.B Choose Application
+.RB ( Ctrl+A ),
+open File Manager
+.RB ( Ctrl+E ),
+command palette
+.RB ( Ctrl+K ),
+Bash shell
+.RB ( Ctrl+T ),
+redraw
+.RB ( Ctrl+L ),
+help
+.RB ( Ctrl+G ),
+and quit
+.RB ( Ctrl+Q / X ).
+In text-input dialogs,
+.BR Ctrl+A / E / U / K / W
+provide Emacs-style line editing.
+.TP
+.BR 1 \- 7 ", " F1 \- F7
+Switch directly between workspaces.
+.TP
+.BR F8 ", " A ", " Ctrl+A ", " Alt+A ", or click " "[ Choose App ]"
+Open the floating
+.B Choose Application
+dialog listing all available installed applications on the system (with live filtering, man-page
+lookup, and custom command entry). In the
+.B Files
+workspace, press
+.B o
+to choose an application to open the selected file.
+.TP
+.BR : ", " Ctrl+K
+Open the floating command palette (execute any shell command,
+.BI "man " topic
+to open a man page directly, or
+.BI "tab " 1-7 ).
+.TP
+.BR ! ", " Ctrl+T
+Suspend ncurses and drop into an interactive Bash shell; exiting returns to the desktop.
+.TP
+.BR ? ", " Ctrl+G ", " Alt+H
+Show the floating keybindings help overlay.
+.TP
+.BR q ", " F10 ", " Ctrl+Q ", " Ctrl+X ", " Alt+Q ", " Alt+X
+Exit
+.BR os-desktop .
+.SH OPTIONS
+.TP
+.B --files
+Launch directly into the built-in File Manager workspace (same as
+.BR "--tab 2" ).
+.TP
+.B --man
+Launch directly into the interactive
+.B man-db
+browser workspace (same as
+.BR "--tab 4" ).
+.TP
+.B --term
+Launch directly into the built-in PTY Terminal workspace (same as
+.BR "--tab 8" ).
+.TP
+.BI --tab " N"
+Launch directly into workspace
+.I N
+(1 through 8). For example,
+.B os-desktop --tab 4
+opens directly in the interactive
+.B man-db
+browser.
+.TP
+.BR -v ", " --version
+Print version information and exit.
+.TP
+.BR -h ", " --help
+Print usage summary and exit.
+.SH LOGIN AUTOSTART
+.B os-desktop
+is configured to launch automatically on interactive TTY logins via
+.I ~/.bash_profile
+and
+.IR ~/.bashrc ,
+controlled by
+.I ~/.config/os-desktop.conf
+.RB ( AUTOSTART="1" ).
+Exiting
+.B os-desktop
+returns cleanly to your interactive Bash prompt without closing the login session.
+Non-interactive commands, nested shells inside the embedded Terminal
+.RB ( OS_DESKTOP_ACTIVE=1 ),
+and
+.B tmux
+panes are automatically skipped. To disable autostart, set
+.B AUTOSTART="0"
+in
+.I ~/.config/os-desktop.conf
+or create
+.IR ~/.no-desktop .
+.SH FILES
+.TP
+.I /usr/local/bin/os-desktop
+Compiled native binary linked against
+.B libncursesw
+and
+.BR libpanelw .
+.TP
+.I /usr/local/bin/desktop-tui
+Symlink alias to
+.BR os-desktop .
+.TP
+.I ~/.config/os-desktop.conf
+Login autostart configuration file (see
+.BR os-desktop.conf (5)).
+.TP
+.I ~/.bash_profile ", " ~/.bashrc
+Shell startup hooks launching
+.B os-desktop
+on top-level interactive TTY logins.
+.TP
+.I ~/.no-desktop
+Optional sentinel file to disable login autostart.
+.TP
+.I /home/userland/projects/alpine-tui-desktop/
+Source repository and Makefile.
+.SH AUTHOR
+Abhishek Kumar <mr.kumar.abhishek@outlook.in>
+.SH SEE ALSO
+.BR os-desktop.conf (5),
+.BR sectools (7),
+.BR sectools-upgrade (8),
+.BR apk-upgrade-all (8),
+.BR 90-sectools-upgrade (8),
+.BR file-watch-scanner (8),
+.BR gitea (8),
+.BR man (1),
+.BR apropos (1)

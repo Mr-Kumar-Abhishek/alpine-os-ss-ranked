@@ -1,0 +1,25 @@
+.TH "NAABU" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+naabu \- fast SYN/CONNECT port scanner written in Go
+.SH SYNOPSIS
+.B naabu \-host TARGET [OPTIONS]
+.SH DESCRIPTION
+ProjectDiscovery naabu quickly enumerates open TCP/UDP ports on hosts or CIDRs and can pipe results directly into nmap or httpx.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/naabu).
+Run \fBnaabu \-\-help\fR (or \fBnaabu \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+naabu -host example.com -top-ports 1000
+.EE
+.RE
+.PP
+.RS
+.EX
+naabu -list hosts.txt -p 80,443,8080 -silent | httpx
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

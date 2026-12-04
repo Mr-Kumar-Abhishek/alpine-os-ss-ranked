@@ -1,0 +1,129 @@
+.TH GITEA-APP.INI 5 "2026-12-02" "Alpine Security Tools" "File Formats"
+.SH NAME
+gitea-app.ini \- configuration files for the local Gitea server and service
+.SH SYNOPSIS
+.I /etc/gitea/app.ini
+.br
+.I /etc/conf.d/gitea
+.SH DESCRIPTION
+.I /etc/gitea/app.ini
+controls the local
+.BR gitea (8)
+server (permissions
+.BR 0640 ),
+and
+.I /etc/conf.d/gitea
+provides path overrides for the
+.I /etc/init.d/gitea
+daemon script.
+.SH APP.INI SECTIONS
+.TP
+.B Global keys
+.B APP_NAME
+sets the instance title
+.RB ( "Local Gitea" );
+.B RUN_USER
+is set to
+.BR userland ;
+.B RUN_MODE
+is set to
+.BR prod .
+.TP
+.B [repository]
+.B ROOT
+points to
+.I /var/lib/gitea/git
+where hosted bare Git repositories live.
+.B DEFAULT_BRANCH
+is set to
+.BR main .
+.B SCRIPT_TYPE
+is set to
+.B sh
+for Alpine compatibility.
+.TP
+.B [server]
+Binds strictly to loopback:
+.BR PROTOCOL=http ,
+.BR DOMAIN=127.0.0.1 ,
+.BR HTTP_ADDR=127.0.0.1 ,
+.BR HTTP_PORT=3000 ,
+.BR ROOT_URL=http://127.0.0.1:3000/ .
+Also sets
+.BR STATIC_ROOT_PATH=/usr/share/webapps/gitea ,
+.BR APP_DATA_PATH=/var/lib/gitea/data ,
+.BR LFS_START_SERVER=true ,
+.BR DISABLE_SSH=true ,
+and
+.BR OFFLINE_MODE=true .
+.TP
+.B [database]
+Uses embedded SQLite3:
+.BR DB_TYPE=sqlite3 ,
+.BR PATH=/var/lib/gitea/db/gitea.db ,
+.BR SSL_MODE=disable .
+.TP
+.B [security]
+.B INSTALL_LOCK=true
+disables the initial web installer wizard.
+.B SECRET_KEY
+and
+.B INTERNAL_TOKEN
+hold randomly generated cryptographic secrets.
+.TP
+.B [oauth2]
+.B JWT_SECRET
+signs OAuth2 tokens.
+.TP
+.B [service]
+.B DISABLE_REGISTRATION=false
+and
+.B ALLOW_ONLY_INTERNAL_REGISTRATION=true
+allow local account creation at
+.IR http://127.0.0.1:3000/user/sign_up .
+Set
+.B DISABLE_REGISTRATION=true
+after creating your account to lock registration down.
+.TP
+.B [session]
+Stores session files locally in
+.IR /var/lib/gitea/data/sessions .
+.TP
+.B [log]
+Writes Info-level logs to
+.IR /var/log/gitea .
+.SH SERVICE OVERRIDES (/etc/conf.d/gitea)
+.TP
+.B GITEA_BIN
+Path to the Gitea binary (default:
+.IR /usr/bin/gitea ).
+.TP
+.B GITEA_WORK_DIR
+Gitea working directory (default:
+.IR /var/lib/gitea ).
+.TP
+.B GITEA_CONFIG
+Path to
+.I app.ini
+(default:
+.IR /etc/gitea/app.ini ).
+.TP
+.B PID_FILE
+Daemon PID file (default:
+.IR /var/run/gitea.pid ).
+.TP
+.B LOG_FILE
+Service stdout/stderr log (default:
+.IR /var/log/gitea/service.log ).
+.TP
+.B GITEA_URL
+Health-check URL queried by
+.B start
+and
+.B status
+(default:
+.IR http://127.0.0.1:3000 ).
+.SH SEE ALSO
+.BR gitea (8),
+.BR gitea\-new\-project (1),
+.BR scanner.conf (5)

@@ -1,0 +1,25 @@
+.TH "WPSCAN" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+wpscan \- black\-box WordPress security and vulnerability scanner
+.SH SYNOPSIS
+.B wpscan \-\-url URL [OPTIONS]
+.SH DESCRIPTION
+WPScan enumerates WordPress core versions, installed plugins, themes, users, config backups, and known vulnerabilities (supports WPVulnDB API token).
+.PP
+Installed via: Ruby gem (/usr/bin/wpscan).
+Run \fBwpscan \-\-help\fR (or \fBwpscan \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+wpscan --url https://target --enumerate vp,vt,u
+.EE
+.RE
+.PP
+.RS
+.EX
+wpscan --url https://target --api-token YOUR_TOKEN
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

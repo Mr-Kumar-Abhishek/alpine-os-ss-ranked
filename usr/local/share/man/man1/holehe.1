@@ -1,0 +1,19 @@
+.TH "HOLEHE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+holehe \- OSINT email checker across registered online services
+.SH SYNOPSIS
+.B holehe EMAIL [OPTIONS]
+.SH DESCRIPTION
+Holehe checks whether an email address is registered on over 100 websites using forgot\-password and account\-check endpoints without alerting the target.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/holehe).
+Run \fBholehe \-\-help\fR (or \fBholehe \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+holehe user@example.com --only-used
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

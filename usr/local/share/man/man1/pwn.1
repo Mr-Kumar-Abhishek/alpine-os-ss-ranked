@@ -1,0 +1,31 @@
+.TH "PWN" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+pwn \- pwntools CTF and exploit development CLI toolkit
+.SH SYNOPSIS
+.B pwn {asm|disasm|checksec|cyclic|elfdiff|hex|unhex|rop|shellcraft|template} [OPTIONS]
+.SH DESCRIPTION
+Pwntools CLI provides quick commands for assembling/disassembling shellcode, checking binary mitigations, generating cyclic patterns, and scaffolding exploits.
+.PP
+Installed via: Alpine apk (/usr/bin/pwn).
+Run \fBpwn \-\-help\fR (or \fBpwn \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+pwn checksec ./binary
+.EE
+.RE
+.PP
+.RS
+.EX
+pwn cyclic 200
+.EE
+.RE
+.PP
+.RS
+.EX
+pwn asm -c aarch64 'nop'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

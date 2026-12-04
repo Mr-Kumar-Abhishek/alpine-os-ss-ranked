@@ -1,0 +1,57 @@
+.TH GITEA-NEW-PROJECT 1 "2026-12-02" "Alpine Security Tools" "User Commands"
+.SH NAME
+gitea-new-project \- initialize a local Git project connected to local Gitea
+.SH SYNOPSIS
+.B gitea-new-project
+.I PROJECT\-NAME
+[\fIGITEA\-USER\fR]
+[\fIPROJECTS\-ROOT\fR]
+.SH DESCRIPTION
+.B gitea-new-project
+creates (or attaches to) a project directory under
+.I /home/userland/projects/<PROJECT\-NAME>
+(or
+.IR PROJECTS\-ROOT ),
+initializes a Git repository on branch
+.BR main ,
+and configures the
+.B origin
+remote to point to the local Gitea instance at
+.IR http://127.0.0.1:3000/<GITEA\-USER>/<PROJECT\-NAME>.git .
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Display usage information and exit.
+.SH ENVIRONMENT
+.TP
+.B GITEA_URL
+Override local Gitea base URL (default:
+.IR http://127.0.0.1:3000 ).
+.TP
+.B GITEA_USER
+Default Gitea username when not passed on the command line (defaults to current
+shell user).
+.SH FILES
+.TP
+.I /etc/gitea/app.ini
+Local Gitea server configuration.
+.TP
+.I /etc/init.d/gitea
+Local Gitea daemon service script
+.RB ( start ", " stop ", " restart ", " status ", " logs ).
+.SH EXAMPLES
+Initialize a new project named
+.I myapp
+under user
+.IR userland :
+.PP
+.RS
+.EX
+gitea-new-project myapp userland
+.EE
+.RE
+.SH SEE ALSO
+.BR gitea (8),
+.BR gitea\-app.ini (5),
+.BR git (1),
+.BR file\-watch\-scanner (8)

@@ -1,0 +1,25 @@
+.TH "GF" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+gf \- wrapper around grep to match common vulnerability patterns in URLs and code
+.SH SYNOPSIS
+.B gf [PATTERN] [FILES...]
+.SH DESCRIPTION
+Gf filters URLs and source files for common security patterns (XSS, SQLi, SSRF, redirects, secrets) using reusable JSON pattern files.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/gf).
+Run \fBgf \-\-help\fR (or \fBgf \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+gf -list
+.EE
+.RE
+.PP
+.RS
+.EX
+cat urls.txt | gf xss
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

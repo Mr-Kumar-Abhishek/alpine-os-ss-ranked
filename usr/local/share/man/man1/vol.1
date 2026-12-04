@@ -1,0 +1,25 @@
+.TH "VOL" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+vol \- Volatility 3 memory forensics framework CLI
+.SH SYNOPSIS
+.B vol \-f MEMORY_IMAGE PLUGIN [OPTIONS]
+.SH DESCRIPTION
+Volatility 3 analyzes RAM dumps from Linux, Windows, and macOS systems to inspect processes, network sockets, kernel modules, and artifacts.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/vol).
+Run \fBvol \-\-help\fR (or \fBvol \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+vol -f memory.raw linux.pslist
+.EE
+.RE
+.PP
+.RS
+.EX
+vol -f memory.raw windows.netscan
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

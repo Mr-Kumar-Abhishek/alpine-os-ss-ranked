@@ -1,0 +1,119 @@
+.TH SCANNER.CONF 5 "2026-12-02" "Alpine Security Tools" "File Formats"
+.SH NAME
+scanner.conf \- configuration file for file-watch-scanner(8)
+.SH SYNOPSIS
+.I /home/userland/projects/realtime-scanner/scanner.conf
+.SH DESCRIPTION
+.B scanner.conf
+is a shell-syntax configuration file sourced by
+.BR file-watch-scanner (8)
+at startup. Lines starting with
+.B #
+are comments.
+.SH DIRECTIVES
+.TP
+.B WATCH_DIRS
+Space-separated list of directories to watch recursively for new or modified
+files. Default:
+.IR "/home /tmp /var /etc /bin /sbin /usr /lib /opt /srv /media /root" .
+.TP
+.B EXCLUDE_REGEX
+Extended regular expression of paths ignored by both
+.BR inotifywait (1)
+and the scanner loop (used to avoid self-triggering loops on logs, signature
+databases, quarantine, and metadata).
+.TP
+.B LOG_FILE
+Path to the scanner log file. Default:
+.IR /var/log/file-watch-scanner.log .
+.TP
+.B PID_FILE
+Path to the daemon PID file used by
+.BR \-\-status .
+Default:
+.IR /var/run/file-watch-scanner.pid .
+.TP
+.B QUARANTINE_DIR
+Directory where malware confirmed by ClamAV is moved with mode
+.BR 000 .
+Default:
+.IR /var/quarantine .
+.TP
+.B QUARANTINE_ON_MATCH
+Set to
+.B 1
+to automatically quarantine ClamAV-confirmed malware, or
+.B 0
+to log only. Default:
+.BR 1 .
+.TP
+.B ROOTKIT_COOLDOWN
+Minimum seconds between system-wide rootkit sweeps
+.RB ( rkhunter " and " chkrootkit ).
+Set to
+.B 0
+to trigger a sweep for every new file creation (concurrent triggers are
+coalesced via a pending-rescan flag). Default:
+.BR 0 .
+.TP
+.B WATCHER_RESTART_DELAY
+Delay in seconds before restarting
+.BR inotifywait (1)
+after a premature termination. Default:
+.BR 2 .
+.TP
+.B ENABLE_CLAMAV
+Enable
+.RB ( 1 )
+or disable
+.RB ( 0 )
+per-file ClamAV scanning. Default:
+.BR 1 .
+.TP
+.B ENABLE_RKHUNTER
+Enable
+.RB ( 1 )
+or disable
+.RB ( 0 )
+targeted
+.BR rkhunter (8)
+rootkit and malware sweeps. Default:
+.BR 1 .
+.TP
+.B ENABLE_CHKROOTKIT
+Enable
+.RB ( 1 )
+or disable
+.RB ( 0 )
+.BR chkrootkit (8)
+rootkit sweeps. Default:
+.BR 1 .
+.TP
+.B ENABLE_TRIVY
+Enable
+.RB ( 1 )
+or disable
+.RB ( 0 )
+per-file
+.BR trivy (1)
+vulnerability and secret scanning. Default:
+.BR 0 .
+.TP
+.B CHKROOTKIT_TESTS
+Space-separated list of test names passed to
+.BR chkrootkit (8).
+By default excludes
+.B lkm
+(which can hang under proot) and BusyBox multi-call false positives
+.RB ( login ", " nologin ).
+.SH EXAMPLES
+Enable Trivy scanning alongside ClamAV, rkhunter, and chkrootkit:
+.PP
+.RS
+.EX
+ENABLE_TRIVY=1
+ROOTKIT_COOLDOWN=60
+.EE
+.RE
+.SH SEE ALSO
+.BR file-watch-scanner (8)

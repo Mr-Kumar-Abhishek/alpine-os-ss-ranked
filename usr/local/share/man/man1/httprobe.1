@@ -1,0 +1,19 @@
+.TH "HTTPROBE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+httprobe \- probe a list of domains for working HTTP and HTTPS servers
+.SH SYNOPSIS
+.B httprobe [OPTIONS]
+.SH DESCRIPTION
+Httprobe reads hostnames from stdin and checks for responsive HTTP/HTTPS listeners across default or custom ports.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/httprobe).
+Run \fBhttprobe \-\-help\fR (or \fBhttprobe \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+cat domains.txt | httprobe -c 50
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

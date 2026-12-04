@@ -1,0 +1,28 @@
+.TH "SQLMAP" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+sqlmap \- automatic SQL injection and database takeover tool
+.SH SYNOPSIS
+.B sqlmap \-u URL | \-r REQUEST_FILE [OPTIONS]
+.SH DESCRIPTION
+Sqlmap automates detection and exploitation of SQL injection flaws across MySQL, PostgreSQL, MSSQL, Oracle, SQLite, and other DBMSs.
+.PP
+Installed via: Git clone (/opt/sectools/sqlmap, wrapper /usr/local/bin/sqlmap).
+Run \fBsqlmap \-\-help\fR (or \fBsqlmap \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+sqlmap -u 'http://target/item.php?id=1' --batch --dbs
+.EE
+.RE
+.PP
+.RS
+.EX
+sqlmap -r request.txt --level=3 --risk=2
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/sqlmap
+.SH SEE ALSO
+.BR sectools (7)

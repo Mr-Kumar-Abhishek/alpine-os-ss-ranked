@@ -1,0 +1,19 @@
+.TH "HAKRAWLER" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+hakrawler \- fast web crawler for gathering URLs and JavaScript file locations
+.SH SYNOPSIS
+.B hakrawler [OPTIONS]
+.SH DESCRIPTION
+Hakrawler reads target URLs from stdin and crawls links, forms, and JavaScript endpoints for recon pipelines.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/hakrawler).
+Run \fBhakrawler \-\-help\fR (or \fBhakrawler \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+echo https://example.com | hakrawler -d 2 -subs
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

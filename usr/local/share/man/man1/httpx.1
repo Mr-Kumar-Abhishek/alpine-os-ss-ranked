@@ -1,0 +1,25 @@
+.TH "HTTPX" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+httpx \- fast multi\-purpose HTTP toolkit and prober
+.SH SYNOPSIS
+.B httpx [OPTIONS]
+.SH DESCRIPTION
+ProjectDiscovery httpx probes live web servers, extracts titles, status codes, TLS info, tech stacks, and content lengths at scale.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/httpx).
+Run \fBhttpx \-\-help\fR (or \fBhttpx \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+cat hosts.txt | httpx -status-code -title -tech-detect
+.EE
+.RE
+.PP
+.RS
+.EX
+httpx -u https://example.com -probe
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

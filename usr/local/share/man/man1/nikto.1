@@ -1,0 +1,25 @@
+.TH "NIKTO" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+nikto \- web server vulnerability and misconfiguration scanner
+.SH SYNOPSIS
+.B nikto \-h HOST [OPTIONS]
+.SH DESCRIPTION
+Nikto (2.6.0) tests web servers for thousands of dangerous files/CGIs, outdated versions, insecure headers, and server misconfigurations.
+.PP
+Installed via: Alpine apk (/usr/bin/nikto.pl, symlink /usr/local/bin/nikto).
+Run \fBnikto \-\-help\fR (or \fBnikto \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+nikto -h http://target
+.EE
+.RE
+.PP
+.RS
+.EX
+nikto -h https://target -ssl -o report.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

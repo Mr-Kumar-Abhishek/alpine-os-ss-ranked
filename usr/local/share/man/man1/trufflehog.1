@@ -1,0 +1,25 @@
+.TH "TRUFFLEHOG" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+trufflehog \- find, verify, and analyze leaked credentials across repos and filesystems
+.SH SYNOPSIS
+.B trufflehog {git|filesystem|github|s3} [OPTIONS]
+.SH DESCRIPTION
+TruffleHog scans git repositories, filesystems, and cloud targets for secrets with hundreds of detectors and optional live verification.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/trufflehog).
+Run \fBtrufflehog \-\-help\fR (or \fBtrufflehog \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+trufflehog filesystem /path/to/scan
+.EE
+.RE
+.PP
+.RS
+.EX
+trufflehog git file:///path/to/repo --only-verified
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

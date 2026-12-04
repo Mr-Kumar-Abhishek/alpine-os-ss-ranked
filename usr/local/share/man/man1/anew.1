@@ -1,0 +1,19 @@
+.TH "ANEW" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+anew \- append unique lines from stdin to a file and print newly added lines
+.SH SYNOPSIS
+.B anew [OPTIONS] [FILE]
+.SH DESCRIPTION
+Anew deduplicates streaming recon output by appending only unseen lines to the destination file while echoing those new lines to stdout.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/anew).
+Run \fBanew \-\-help\fR (or \fBanew \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+subfinder -d example.com | anew subdomains.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

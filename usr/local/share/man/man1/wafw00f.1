@@ -1,0 +1,25 @@
+.TH "WAFW00F" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+wafw00f \- identify and fingerprint Web Application Firewalls (WAFs)
+.SH SYNOPSIS
+.B wafw00f URL [OPTIONS]
+.SH DESCRIPTION
+WAFW00F sends crafted HTTP probes and analyzes response headers and behaviors to fingerprint Web Application Firewalls.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/wafw00f).
+Run \fBwafw00f \-\-help\fR (or \fBwafw00f \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+wafw00f https://example.com
+.EE
+.RE
+.PP
+.RS
+.EX
+wafw00f -a https://example.com
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

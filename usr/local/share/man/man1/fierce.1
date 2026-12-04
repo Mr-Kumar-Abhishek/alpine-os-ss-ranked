@@ -1,0 +1,19 @@
+.TH "FIERCE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+fierce \- DNS reconnaissance tool for locating non\-contiguous IP space and subdomains
+.SH SYNOPSIS
+.B fierce \-\-domain DOMAIN [OPTIONS]
+.SH DESCRIPTION
+Fierce enumerates DNS servers, attempts zone transfers, and performs dictionary subdomain lookups to map target IP ranges.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/fierce).
+Run \fBfierce \-\-help\fR (or \fBfierce \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+fierce --domain example.com
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

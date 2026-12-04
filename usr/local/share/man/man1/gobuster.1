@@ -1,0 +1,25 @@
+.TH "GOBUSTER" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+gobuster \- directory, DNS, vhost, and S3 bucket brute\-forcer
+.SH SYNOPSIS
+.B gobuster {dir|dns|vhost|fuzz|s3|gcs|tftp} [OPTIONS]
+.SH DESCRIPTION
+Gobuster is a fast Go\-based brute\-forcing tool for discovering hidden URIs, DNS subdomains, virtual hosts, and cloud storage buckets.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/gobuster).
+Run \fBgobuster \-\-help\fR (or \fBgobuster \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+gobuster dir -u http://target -w /usr/share/wordlists/seclists/Discovery/Web-Content/common.txt
+.EE
+.RE
+.PP
+.RS
+.EX
+gobuster dns -d example.com -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,25 @@
+.TH "GITLEAKS" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+gitleaks \- detect hardcoded secrets, passwords, and API keys in git repos and files
+.SH SYNOPSIS
+.B gitleaks {detect|protect|git|dir} [OPTIONS]
+.SH DESCRIPTION
+Gitleaks scans git history, working trees, and directories for leaked credentials, tokens, private keys, and secrets.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/gitleaks).
+Run \fBgitleaks \-\-help\fR (or \fBgitleaks \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+gitleaks detect --source . -v
+.EE
+.RE
+.PP
+.RS
+.EX
+gitleaks dir /path/to/code
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

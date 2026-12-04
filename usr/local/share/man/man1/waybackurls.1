@@ -1,0 +1,19 @@
+.TH "WAYBACKURLS" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+waybackurls \- fetch all URLs that the Wayback Machine knows about for a domain
+.SH SYNOPSIS
+.B waybackurls [DOMAIN]
+.SH DESCRIPTION
+Waybackurls accepts line\-delimited domains on stdin (or a single domain argument) and prints historical URLs from archive.org.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/waybackurls).
+Run \fBwaybackurls \-\-help\fR (or \fBwaybackurls \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+echo example.com | waybackurls | uro
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,19 @@
+.TH "ASSETFINDER" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+assetfinder \- find domains and subdomains related to a given domain
+.SH SYNOPSIS
+.B assetfinder [\-\-subs\-only] DOMAIN
+.SH DESCRIPTION
+Assetfinder queries passive certificate transparency and public datasets to discover related domains and subdomains.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/assetfinder).
+Run \fBassetfinder \-\-help\fR (or \fBassetfinder \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+assetfinder --subs-only example.com
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

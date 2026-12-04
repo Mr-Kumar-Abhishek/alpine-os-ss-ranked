@@ -1,0 +1,19 @@
+.TH "NTH" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+nth \- shorthand CLI alias for name\-that\-hash
+.SH SYNOPSIS
+.B nth \-t HASH | \-f FILE [OPTIONS]
+.SH DESCRIPTION
+Shorthand entry point for name\-that\-hash(1), identifying hash algorithms with Hashcat/John format codes.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/nth).
+Run \fBnth \-\-help\fR (or \fBnth \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+nth -t '5f4dcc3b5aa765d61d8327deb882cf99'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

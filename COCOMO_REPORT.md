@@ -84,7 +84,24 @@ where $S_{\text{annual}} = 56{,}286\ \text{USD/yr}$ and $F_{\text{overhead}} = 2
 
 ---
 
+## Pro LLM Tool Cost & AI-Assisted Efficiency
+
+In addition to traditional human-effort COCOMO estimates, the actual Pro LLM tooling cost across both companion projects (`alpine-tui-desktop` + `alpine-os-ss-ranked`) was **₹30,000 INR** (≈ \$353 USD at an indicative rate of ₹85/USD):
+
+$$
+C_{\text{LLM, total}} = 30{,}000\ \text{INR}\ (\approx 353\ \text{USD}), \qquad \text{Efficiency Ratio} = \frac{\text{Cost}_{\text{COCOMO}}}{C_{\text{LLM}}}
+$$
+
+| Scope | Pro LLM Tool Cost (INR) | Approx. USD (₹85/USD) | COCOMO 81 Semi-Detached + Tool Cost | Direct Cost Leverage ($\text{Cost}_{\text{COCOMO}} / C_{\text{LLM}}$) |
+| :--- | ---: | ---: | ---: | ---: |
+| **`alpine-os-ss-ranked` *(unique code/config, 42.3% share)*** | ₹12,684 | \$149 | \$114,835 *(₹97,60,994)* | **~769x** *(99.87% savings)* |
+| **`alpine-tui-desktop` *(code/build, 57.7% share)*** | ₹17,316 | \$204 | \$162,736 *(₹1,38,32,536)* | **~798x** *(99.87% savings)* |
+| **Combined Deduplicated — Code/Scripts/Configs *(total)*** | **₹30,000** | **\$353** | **\$301,132** *(₹2,55,96,215)* | **~852x** *(99.88% savings)* |
+| **Combined Deduplicated — All Tracked Text *(total)*** | **₹30,000** | **\$353** | **\$650,036** *(₹5,52,53,055)* | **~1,841x** *(99.95% savings)* |
+
+---
+
 ## Summary
 
-- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months** (~\$115k) under COCOMO 81 Semi-Detached (`36.92 PM` / ~\$416k including unique `man-db` pages and manifests).
-- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months** (~7.9 months, ~\$301k) under COCOMO 81 Semi-Detached (`57.71 PM` / ~\$650k including all unique documentation and manifests).
+- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months** (~\$115k) under COCOMO 81 Semi-Detached (`36.92 PM` / ~\$416k including unique `man-db` pages and manifests), with a proportional Pro LLM tool share of **₹12,684 INR** (≈ \$149 USD).
+- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months** (~7.9 months, ~\$301k) under COCOMO 81 Semi-Detached (`57.71 PM` / ~\$650k including all unique documentation and manifests), achieved with **₹30,000 INR** (≈ \$353 USD) total Pro LLM tooling cost (**~852x** direct cost leverage on code/configs).

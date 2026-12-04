@@ -84,24 +84,43 @@ where $S_{\text{annual}} = 56{,}286\ \text{USD/yr}$ and $F_{\text{overhead}} = 2
 
 ---
 
-## Pro LLM Tool Cost & AI-Assisted Efficiency
+## Pro LLM Tool Cost, Hardware Depreciation & AI-Assisted Efficiency
 
-In addition to traditional human-effort COCOMO estimates, the actual Pro LLM tooling cost across both companion projects (`alpine-tui-desktop` + `alpine-os-ss-ranked`) was **₹30,000 INR** (≈ \$353 USD at an indicative rate of ₹85/USD):
+Actual direct tooling and hardware costs across both companion projects (`alpine-tui-desktop` + `alpine-os-ss-ranked`) consist of:
+
+1. **Pro LLM Tooling:** **₹30,000 INR** (≈ \$353 USD at an indicative rate of ₹85/USD)
+2. **Hardware Depreciation (2 Laptops):** Laptop 1 (**₹30,000 INR**) + Laptop 2 (**₹50,000 INR**) = **₹80,000 INR** (≈ \$941 USD) combined CapEx, depreciated straight-line over a standard **3-year (36-month)** IT useful life (0% salvage value):
 
 $$
-C_{\text{LLM, total}} = 30{,}000\ \text{INR}\ (\approx 353\ \text{USD}), \qquad \text{Efficiency Ratio} = \frac{\text{Cost}_{\text{COCOMO}}}{C_{\text{LLM}}}
+D_{\text{monthly}} = \frac{30{,}000 + 50{,}000}{36} = 2{,}222\ \text{INR/mo}\ (\approx 26\ \text{USD/mo}), \qquad D_{\text{annual}} = 26{,}667\ \text{INR/yr}\ (\approx 314\ \text{USD/yr})
 $$
 
-| Scope | Pro LLM Tool Cost (INR) | Approx. USD (₹85/USD) | COCOMO 81 Semi-Detached + Tool Cost | Direct Cost Leverage ($\text{Cost}_{\text{COCOMO}} / C_{\text{LLM}}$) |
+$$
+C_{\text{direct}}(m) = C_{\text{LLM}} + \left(D_{\text{monthly}} \times m\right), \qquad \text{Efficiency Ratio} = \frac{\text{Cost}_{\text{COCOMO}}}{C_{\text{direct}}}
+$$
+
+### Hardware Depreciation Breakdown (3-Year Straight-Line)
+
+| Asset | Purchase Price (INR) | Annual Depreciation (INR/yr) | Monthly Depreciation (INR/mo) | Monthly Approx. USD |
 | :--- | ---: | ---: | ---: | ---: |
-| **`alpine-os-ss-ranked` *(unique code/config, 42.3% share)*** | ₹12,684 | \$149 | \$114,835 *(₹97,60,994)* | **~769x** *(99.87% savings)* |
-| **`alpine-tui-desktop` *(code/build, 57.7% share)*** | ₹17,316 | \$204 | \$162,736 *(₹1,38,32,536)* | **~798x** *(99.87% savings)* |
-| **Combined Deduplicated — Code/Scripts/Configs *(total)*** | **₹30,000** | **\$353** | **\$301,132** *(₹2,55,96,215)* | **~852x** *(99.88% savings)* |
-| **Combined Deduplicated — All Tracked Text *(total)*** | **₹30,000** | **\$353** | **\$650,036** *(₹5,52,53,055)* | **~1,841x** *(99.95% savings)* |
+| Laptop 1 | ₹30,000 | ₹10,000 | ₹833 | \$9.80 |
+| Laptop 2 | ₹50,000 | ₹16,667 | ₹1,389 | \$16.34 |
+| **Combined (2 Laptops)** | **₹80,000** | **₹26,667** | **₹2,222** | **\$26.14** |
+
+### Total Cost Comparison (LLM + Laptop Depreciation vs. COCOMO 81 Semi-Detached)
+
+| Scope & Horizon | LLM Cost (INR) | Hardware Depr. (INR) | Total Direct Spend (INR) | Approx. USD (₹85/USD) | COCOMO 81 Semi-Detached + Direct | Cost Leverage ($\text{Cost}_{\text{COCOMO}} / C_{\text{direct}}$) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `alpine-os-ss-ranked` *(unique, 1-mo sprint, 42.3% share)* | ₹12,684 | ₹939 | **₹13,623** | **\$160** | \$114,846 | **~716x** *(99.86% savings)* |
+| `alpine-os-ss-ranked` *(unique, 5.63-mo COCOMO sched.)* | ₹12,684 | ₹12,511 | **₹25,195** | **\$296** | \$114,982 | **~387x** *(99.74% savings)* |
+| `alpine-tui-desktop` *(1-mo sprint, 57.7% share)* | ₹17,316 | ₹1,283 | **₹18,599** | **\$219** | \$162,751 | **~743x** *(99.87% savings)* |
+| **Combined Deduplicated — 1-Month Actual Sprint** *(Code)* | **₹30,000** | **₹2,222** | **₹32,222** | **\$379** | **\$301,158** | **~793x** *(99.87% savings)* |
+| **Combined Deduplicated — COCOMO Schedule** *(7.89 mo, Code)* | **₹30,000** | **₹17,533** | **₹47,533** | **\$559** | **\$301,338** | **~538x** *(99.81% savings)* |
+| **Combined Deduplicated — Full 100% CapEx Upper Bound** *(Code)* | **₹30,000** | **₹80,000** | **₹1,10,000** | **\$1,294** | **\$302,073** | **~232x** *(99.57% savings)* |
 
 ---
 
 ## Summary
 
-- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months** (~\$115k) under COCOMO 81 Semi-Detached (`36.92 PM` / ~\$416k including unique `man-db` pages and manifests), with a proportional Pro LLM tool share of **₹12,684 INR** (≈ \$149 USD).
-- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months** (~7.9 months, ~\$301k) under COCOMO 81 Semi-Detached (`57.71 PM` / ~\$650k including all unique documentation and manifests), achieved with **₹30,000 INR** (≈ \$353 USD) total Pro LLM tooling cost (**~852x** direct cost leverage on code/configs).
+- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months** (~\$115k) under COCOMO 81 Semi-Detached (`36.92 PM` / ~\$416k including unique `man-db` pages and manifests), with a 1-month direct tooling + laptop depreciation share of **₹13,623 INR** (≈ \$160 USD).
+- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months** (~7.9 months, ~\$301k) under COCOMO 81 Semi-Detached (`57.71 PM` / ~\$650k including all unique documentation and manifests). Combining **₹30,000 INR** Pro LLM tooling with **3-year straight-line depreciation on two laptops (₹30,000 + ₹50,000 = ₹80,000 CapEx → ₹2,222/month)** yields **₹32,222 INR** (≈ \$379 USD) for a 1-month sprint (**~793x** leverage), **₹47,533 INR** (≈ \$559 USD) across the 7.89-month COCOMO-equivalent schedule (**~538x** leverage), or **₹1,10,000 INR** (≈ \$1,294 USD) even if expensing 100% of both laptops upfront (**~232x** leverage).

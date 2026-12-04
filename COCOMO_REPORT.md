@@ -1,126 +1,157 @@
 # COCOMO Engineering Report — `alpine-os-ss-ranked`
 
-Estimated software development effort, schedule, team size, and cost for **`alpine-os-ss-ranked`** (sanitized Alpine Linux 3.24.4 OS repository, scripts, configs, security tooling setup, and documentation), including deduplicated comparison with its companion project **[alpine-tui-desktop](https://github.com/Mr-Kumar-Abhishek/alpine-tui-desktop)**.
+## 1. Project Overview & Scope
+
+| Attribute | Value |
+| :--- | :--- |
+| **Project** | `alpine-os-ss-ranked` |
+| **Description** | Sanitized Alpine Linux 3.24.4 (`aarch64`) OS copy: hardening configs, OpenRC services, security tools, custom projects, Git LFS binaries & full rootfs snapshot |
+| **Repository** | https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked |
+| **Companion Project** | https://github.com/Mr-Kumar-Abhishek/alpine-tui-desktop |
+| **Author** | Abhishek Kumar (`mr.kumar.abhishek@outlook.in`) |
+| **Excluded From SLOC** | `.git/` metadata, Git LFS payloads (`binaries/`), external `v1.0-snapshot` rootfs release archive |
+| **Deduplication Policy** | Unique figures exclude embedded `projects/alpine-tui-desktop/` and mirrored `usr/local/share/man/` |
+| **Exchange Rate Used** | 85 INR per 1 USD *(indicative)* |
 
 ---
 
-## Methodology
+## 2. Methodology & LaTeX/MathJax Formulas
 
-All models compute development effort in **person-months** ($\text{PM}$), schedule in **months** ($T$), average team size ($P$), and estimated cost ($C$) from thousands of source lines of code ($\text{KSLOC} = \text{SLOC} / 1000$):
+### A. Model Equations
 
-| Model | Effort ($\text{PM}$) | Schedule ($T$, months) | Avg. Team Size ($P$) |
-| :--- | :--- | :--- | :--- |
-| **Basic COCOMO 81 (Organic)** | $E = 2.4 \times \text{KSLOC}^{1.05}$ | $T = 2.5 \times E^{0.38}$ | $P = E / T$ |
-| **Basic COCOMO 81 (Semi-Detached)** *(best fit for OS hardening, OpenRC, security tooling)* | $E = 3.0 \times \text{KSLOC}^{1.12}$ | $T = 2.5 \times E^{0.35}$ | $P = E / T$ |
-| **COCOMO II (Post-Architecture Nominal)** | $E = 2.94 \times \text{KSLOC}^{1.0997}$ | $T = 3.67 \times E^{0.3179}$ | $P = E / T$ |
+| Model | Effort $E$ (Person-Months) | Schedule $T$ (Months) | Avg. Team Size $P$ | Best Fit |
+| :--- | :--- | :--- | :--- | :--- |
+| **Basic COCOMO 81 (Organic)** | $E = 2.4 \cdot K^{1.05}$ | $T = 2.5 \cdot E^{0.38}$ | $P = E / T$ | Small cohesive teams |
+| **Basic COCOMO 81 (Semi-Detached)** | $E = 3.0 \cdot K^{1.12}$ | $T = 2.5 \cdot E^{0.35}$ | $P = E / T$ | **OS hardening, OpenRC & systems tooling** |
+| **COCOMO II (Post-Architecture Nominal)** | $E = 2.94 \cdot K^{1.0997}$ | $T = 3.67 \cdot E^{0.3179}$ | $P = E / T$ | Modern post-architecture baseline |
 
-**Cost Formula (`scc` / `sloccount` standard baseline):**
+### B. Derived Financial, Depreciation & Efficiency Equations
 
 $$
-\text{Cost} = \frac{E}{12} \times S_{\text{annual}} \times F_{\text{overhead}}
+\begin{aligned}
+K &= \frac{\mathrm{SLOC}}{1000} \\[6pt]
+C_{\mathrm{COCOMO}} &= \frac{E}{12} \times S_{\mathrm{annual}} \times F_{\mathrm{overhead}} \\[6pt]
+D_{\mathrm{monthly}} &= \frac{C_{\mathrm{HW}}}{L_{\mathrm{months}}} = \frac{30{,}000 + 50{,}000}{36} = 2{,}222\ \mathrm{INR/mo} \\[6pt]
+C_{\mathrm{direct}}(m) &= C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m\right) \\[6pt]
+R_{\mathrm{leverage}} &= \frac{C_{\mathrm{COCOMO}}}{C_{\mathrm{direct}}}
+\end{aligned}
 $$
 
-where $S_{\text{annual}} = 56{,}286\ \text{USD/yr}$ and $F_{\text{overhead}} = 2.4$, yielding $135{,}086\ \text{USD/yr}$ ($\approx 11{,}257\ \text{USD/PM}$).
+### C. Parameter Definitions
 
-- **Exclusions:** `.git/` metadata, Git LFS binary payloads under `binaries/`, and the external `v1.0-snapshot` rootfs release archive.
-- **Deduplication Note:** Because `alpine-os-ss-ranked` embeds a snapshot of `projects/alpine-tui-desktop/` and mirrors custom man pages into `usr/local/share/man/`, metrics below are reported for both the **full repository** and the **deduplicated unique footprint**.
+| Symbol | Meaning | Value / Unit |
+| :--- | :--- | :--- |
+| $K$ | Thousands of source lines of code ($\mathrm{KSLOC}$) | $\mathrm{SLOC} / 1000$ |
+| $E$ | Estimated engineering effort | Person-Months ($\mathrm{PM}$) |
+| $T$ | Estimated calendar schedule | Months ($\mathrm{mo}$) |
+| $P$ | Average staffing level | Engineers ($E / T$) |
+| $S_{\mathrm{annual}}$ | Standard annual developer salary (`scc` / `sloccount`) | 56,286 USD/yr |
+| $F_{\mathrm{overhead}}$ | Standard organizational overhead factor | 2.40 |
+| $S_{\mathrm{loaded}}$ | Loaded annual engineering rate (salary × overhead) | 135,086 USD/yr (11,257 USD/PM) |
+| $C_{\mathrm{LLM}}$ | Total Pro LLM tool spend *(shared across both projects)* | 30,000 INR (353 USD) |
+| $C_{\mathrm{HW}}$ | Combined CapEx of 2 laptops (30,000 + 50,000 INR) | 80,000 INR (941 USD) |
+| $L_{\mathrm{months}}$ | Standard IT hardware straight-line useful life (0% salvage) | 36 months (3 years) |
+| $m$ | Project horizon in months | 1.00 / 5.63 / 7.89 / 36.00 mo |
 
 ---
 
-## Source Lines of Code (SLOC) Breakdown
+## 3. Source Lines of Code (SLOC) Breakdown
 
-### 1. `alpine-os-ss-ranked` — Deduplicated Unique Footprint *(excl. embedded `alpine-tui-desktop` & mirrored `usr/local/share/man`)*
+### A. `alpine-os-ss-ranked` — Deduplicated Unique Footprint
 
-| Language / Category | Files | Total Lines | Blank | Comments | SLOC |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Man Pages (`roff`: `.1`, `.5`, `.7`, `.8`) | 92 | 5,130 | 22 | 2 | **5,106** |
-| Shell Scripts (`.sh`, OpenRC init/hooks) | 15 | 2,699 | 292 | 136 | **2,271** |
-| Manifests / Package Lists | 5 | 1,270 | 0 | 0 | **1,270** |
-| Python (`generate-manpages.py`) | 1 | 483 | 13 | 7 | **463** |
-| Config / INI (`.conf`, `.template`) | 7 | 1,528 | 108 | 1,321 | **99** |
-| Shell / Dotfiles | 5 | 107 | 14 | 13 | **80** |
-| System Config (`/etc/*`) | 8 | 90 | 8 | 16 | **66** |
-| Markdown (`README.md`) | 1 | 67 | 17 | 0 | **50** |
-| **Total Unique (All Tracked Text)** | **134** | **11,374** | **474** | **1,495** | **9,405** |
-| **Unique Code, Scripts & Configs Only** | **36** | **4,907** | **435** | **1,493** | **2,979** |
-
-### 2. Portfolio Comparison (`alpine-os-ss-ranked` & `alpine-tui-desktop`)
-
-| Scope | Files | Total Lines | Blank | Comments | **All Text SLOC** | **Code/Script/Config SLOC** |
+| Language / Category | Files | Total Lines | Blank | Comments | SLOC | Share of Unique SLOC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `alpine-tui-desktop` (standalone) | 19 | 5,091 | 411 | 71 | **4,609** | **4,067** |
-| `alpine-os-ss-ranked` (deduplicated unique) | 134 | 11,374 | 474 | 1,495 | **9,405** | **2,979** |
-| `alpine-os-ss-ranked` (full raw repo) | 252 | 24,235 | 1,247 | 1,569 | **21,419** | **7,046** |
+| Man Pages (`roff`: `.1`, `.5`, `.7`, `.8`) | 92 | 5,130 | 22 | 2 | **5,106** | 54.3% |
+| Shell Scripts (`.sh`, OpenRC init/hooks) | 15 | 2,699 | 292 | 136 | **2,271** | 24.1% |
+| Manifests / Package Lists | 5 | 1,270 | 0 | 0 | **1,270** | 13.5% |
+| Python (`generate-manpages.py`) | 1 | 483 | 13 | 7 | **463** | 4.9% |
+| Config / INI (`.conf`, `.template`) | 7 | 1,528 | 108 | 1,321 | **99** | 1.1% |
+| Shell / Dotfiles | 5 | 107 | 14 | 13 | **80** | 0.9% |
+| System Config (`/etc/*`) | 8 | 90 | 8 | 16 | **66** | 0.7% |
+| Markdown (`README.md`) | 1 | 67 | 17 | 0 | **50** | 0.5% |
+| **Total Unique (All Tracked Text)** | **134** | **11,374** | **474** | **1,495** | **9,405** | **100.0%** |
+| **Unique Code, Scripts & Configs Only** | **36** | **4,907** | **435** | **1,493** | **2,979** | **31.7%** |
+
+### B. Portfolio Comparison (`alpine-os-ss-ranked` & `alpine-tui-desktop`)
+
+| Scope | Files | Total Lines | Blank | Comments | All Text SLOC | Code/Script/Config SLOC |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `alpine-tui-desktop` *(standalone)* | 19 | 5,091 | 411 | 71 | **4,609** | **4,067** |
+| `alpine-os-ss-ranked` *(deduplicated unique)* | 134 | 11,374 | 474 | 1,495 | **9,405** | **2,979** |
+| `alpine-os-ss-ranked` *(full raw repo)* | 252 | 24,235 | 1,247 | 1,569 | **21,419** | **7,046** |
 | **Combined Deduplicated Portfolio** | **153** | **16,465** | **885** | **1,566** | **14,014** | **7,046** |
 
 ---
 
-## COCOMO Estimates
+## 4. COCOMO Effort, Schedule & Cost Estimates
 
 ### A. Code, Scripts & Configs Only *(Recommended Engineering View)*
 
-| Scope | KSLOC | Model | Effort (Person-Months) | Schedule (Months) | Avg. Team Size | Estimated Cost |
-| :--- | ---: | :--- | ---: | ---: | ---: | ---: |
-| `alpine-os-ss-ranked` *(unique)* | 2.979 | COCOMO 81 Organic | 7.55 PM | 5.39 mo | 1.40 | $84,999 |
-| | 2.979 | **COCOMO 81 Semi-Detached** | **10.19 PM** | **5.63 mo** | **1.81** | **$114,686** |
-| | 2.979 | COCOMO II Nominal | 9.77 PM | 7.57 mo | 1.29 | $109,929 |
-| **Combined Deduplicated** *(incl. `alpine-tui-desktop`)* | **7.046** | COCOMO 81 Organic | **18.64 PM** | **7.60 mo** | **2.45** | **$209,885** |
-| | **7.046** | **COCOMO 81 Semi-Detached** | **26.72 PM** | **7.89 mo** | **3.38** | **$300,779** |
-| | **7.046** | COCOMO II Nominal | **25.17 PM** | **10.23 mo** | **2.46** | **$283,309** |
+| Scope | $K$ ($\mathrm{KSLOC}$) | Model | Effort $E$ ($\mathrm{PM}$) | Schedule $T$ ($\mathrm{mo}$) | Team Size $P$ | Est. Cost (USD) | Est. Cost (INR) |
+| :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| `alpine-os-ss-ranked` *(unique)* | 2.979 | COCOMO 81 Organic | 7.55 | 5.39 | 1.40 | 84,999 | 72,24,915 |
+| `alpine-os-ss-ranked` *(unique)* | **2.979** | **COCOMO 81 Semi-Detached** | **10.19** | **5.63** | **1.81** | **114,686** | **97,48,310** |
+| `alpine-os-ss-ranked` *(unique)* | 2.979 | COCOMO II Nominal | 9.77 | 7.57 | 1.29 | 109,929 | 93,43,965 |
+| **Combined Deduplicated** | 7.046 | COCOMO 81 Organic | 18.64 | 7.60 | 2.45 | 209,885 | 1,78,40,225 |
+| **Combined Deduplicated** | **7.046** | **COCOMO 81 Semi-Detached** | **26.72** | **7.89** | **3.38** | **300,779** | **2,55,66,215** |
+| **Combined Deduplicated** | 7.046 | COCOMO II Nominal | 25.17 | 10.23 | 2.46 | 283,309 | 2,40,81,265 |
 
 ### B. All Tracked Text *(Including Man Pages, Docs & Manifests)*
 
-| Scope | KSLOC | Model | Effort (Person-Months) | Schedule (Months) | Avg. Team Size | Estimated Cost |
-| :--- | ---: | :--- | ---: | ---: | ---: | ---: |
-| `alpine-os-ss-ranked` *(unique)* | 9.405 | COCOMO 81 Organic | 25.25 PM | 8.53 mo | 2.96 | $284,229 |
-| | 9.405 | **COCOMO 81 Semi-Detached** | **36.92 PM** | **8.84 mo** | **4.18** | **$415,636** |
-| | 9.405 | COCOMO II Nominal | 34.57 PM | 11.32 mo | 3.05 | $389,207 |
-| `alpine-os-ss-ranked` *(full raw repo)* | 21.419 | COCOMO 81 Organic | 59.92 PM | 11.84 mo | 5.06 | $674,498 |
-| | 21.419 | **COCOMO 81 Semi-Detached** | **92.81 PM** | **12.21 mo** | **7.60** | **$1,044,833** |
-| | 21.419 | COCOMO II Nominal | 85.47 PM | 15.10 mo | 5.66 | $962,183 |
-| **Combined Deduplicated** *(incl. `alpine-tui-desktop`)* | **14.014** | COCOMO 81 Organic | **38.38 PM** | **10.00 mo** | **3.84** | **$432,048** |
-| | **14.014** | **COCOMO 81 Semi-Detached** | **57.71 PM** | **10.34 mo** | **5.58** | **$649,683** |
-| | **14.014** | COCOMO II Nominal | **53.61 PM** | **13.02 mo** | **4.12** | **$603,465** |
+| Scope | $K$ ($\mathrm{KSLOC}$) | Model | Effort $E$ ($\mathrm{PM}$) | Schedule $T$ ($\mathrm{mo}$) | Team Size $P$ | Est. Cost (USD) | Est. Cost (INR) |
+| :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| `alpine-os-ss-ranked` *(unique)* | 9.405 | COCOMO 81 Organic | 25.25 | 8.53 | 2.96 | 284,229 | 2,41,59,465 |
+| `alpine-os-ss-ranked` *(unique)* | **9.405** | **COCOMO 81 Semi-Detached** | **36.92** | **8.84** | **4.18** | **415,636** | **3,53,29,060** |
+| `alpine-os-ss-ranked` *(unique)* | 9.405 | COCOMO II Nominal | 34.57 | 11.32 | 3.05 | 389,207 | 3,30,82,595 |
+| `alpine-os-ss-ranked` *(full raw)* | 21.419 | COCOMO 81 Organic | 59.92 | 11.84 | 5.06 | 674,498 | 5,73,32,330 |
+| `alpine-os-ss-ranked` *(full raw)* | **21.419** | **COCOMO 81 Semi-Detached** | **92.81** | **12.21** | **7.60** | **1,044,833** | **8,88,10,805** |
+| `alpine-os-ss-ranked` *(full raw)* | 21.419 | COCOMO II Nominal | 85.47 | 15.10 | 5.66 | 962,183 | 8,17,85,555 |
+| **Combined Deduplicated** | 14.014 | COCOMO 81 Organic | 38.38 | 10.00 | 3.84 | 432,048 | 3,67,24,080 |
+| **Combined Deduplicated** | **14.014** | **COCOMO 81 Semi-Detached** | **57.71** | **10.34** | **5.58** | **649,683** | **5,52,23,055** |
+| **Combined Deduplicated** | 14.014 | COCOMO II Nominal | 53.61 | 13.02 | 4.12 | 603,465 | 5,12,94,525 |
 
 ---
 
-## Pro LLM Tool Cost, Hardware Depreciation & AI-Assisted Efficiency
+## 5. Pro LLM Tool Cost & Laptop Depreciation
 
-Actual direct tooling and hardware costs across both companion projects (`alpine-tui-desktop` + `alpine-os-ss-ranked`) consist of:
+### A. Hardware Depreciation Schedule (3-Year Straight-Line, 0% Salvage)
 
-1. **Pro LLM Tooling:** **₹30,000 INR** (≈ \$353 USD at an indicative rate of ₹85/USD)
-2. **Hardware Depreciation (2 Laptops):** Laptop 1 (**₹30,000 INR**) + Laptop 2 (**₹50,000 INR**) = **₹80,000 INR** (≈ \$941 USD) combined CapEx, depreciated straight-line over a standard **3-year (36-month)** IT useful life (0% salvage value):
-
-$$
-D_{\text{monthly}} = \frac{30{,}000 + 50{,}000}{36} = 2{,}222\ \text{INR/mo}\ (\approx 26\ \text{USD/mo}), \qquad D_{\text{annual}} = 26{,}667\ \text{INR/yr}\ (\approx 314\ \text{USD/yr})
-$$
-
-$$
-C_{\text{direct}}(m) = C_{\text{LLM}} + \left(D_{\text{monthly}} \times m\right), \qquad \text{Efficiency Ratio} = \frac{\text{Cost}_{\text{COCOMO}}}{C_{\text{direct}}}
-$$
-
-### Hardware Depreciation Breakdown (3-Year Straight-Line)
-
-| Asset | Purchase Price (INR) | Annual Depreciation (INR/yr) | Monthly Depreciation (INR/mo) | Monthly Approx. USD |
-| :--- | ---: | ---: | ---: | ---: |
-| Laptop 1 | ₹30,000 | ₹10,000 | ₹833 | \$9.80 |
-| Laptop 2 | ₹50,000 | ₹16,667 | ₹1,389 | \$16.34 |
-| **Combined (2 Laptops)** | **₹80,000** | **₹26,667** | **₹2,222** | **\$26.14** |
-
-### Total Cost Comparison (LLM + Laptop Depreciation vs. COCOMO 81 Semi-Detached)
-
-| Scope & Horizon | LLM Cost (INR) | Hardware Depr. (INR) | Total Direct Spend (INR) | Approx. USD (₹85/USD) | COCOMO 81 Semi-Detached + Direct | Cost Leverage ($\text{Cost}_{\text{COCOMO}} / C_{\text{direct}}$) |
+| Asset | CapEx (INR) | CapEx (USD) | Annual Depr. (INR/yr) | Monthly Depr. (INR/mo) | Monthly Depr. (USD/mo) | Daily Depr. (INR/day) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `alpine-os-ss-ranked` *(unique, 1-mo sprint, 42.3% share)* | ₹12,684 | ₹939 | **₹13,623** | **\$160** | \$114,846 | **~716x** *(99.86% savings)* |
-| `alpine-os-ss-ranked` *(unique, 5.63-mo COCOMO sched.)* | ₹12,684 | ₹12,511 | **₹25,195** | **\$296** | \$114,982 | **~387x** *(99.74% savings)* |
-| `alpine-tui-desktop` *(1-mo sprint, 57.7% share)* | ₹17,316 | ₹1,283 | **₹18,599** | **\$219** | \$162,751 | **~743x** *(99.87% savings)* |
-| **Combined Deduplicated — 1-Month Actual Sprint** *(Code)* | **₹30,000** | **₹2,222** | **₹32,222** | **\$379** | **\$301,158** | **~793x** *(99.87% savings)* |
-| **Combined Deduplicated — COCOMO Schedule** *(7.89 mo, Code)* | **₹30,000** | **₹17,533** | **₹47,533** | **\$559** | **\$301,338** | **~538x** *(99.81% savings)* |
-| **Combined Deduplicated — Full 100% CapEx Upper Bound** *(Code)* | **₹30,000** | **₹80,000** | **₹1,10,000** | **\$1,294** | **\$302,073** | **~232x** *(99.57% savings)* |
+| Laptop 1 | 30,000 | 353 | 10,000 | 833 | 9.80 | 28 |
+| Laptop 2 | 50,000 | 588 | 16,667 | 1,389 | 16.34 | 46 |
+| **Combined (2 Laptops)** | **80,000** | **941** | **26,667** | **2,222** | **26.14** | **74** |
+
+### B. Pro LLM Allocation Across Companion Projects
+
+| Project | Unique Code/Config SLOC | Allocation Share | Allocated LLM Cost (INR) | Allocated LLM Cost (USD) |
+| :--- | ---: | ---: | ---: | ---: |
+| `alpine-tui-desktop` | 4,067 | 57.7% | 17,316 | 204 |
+| **`alpine-os-ss-ranked`** *(unique)* | **2,979** | **42.3%** | **12,684** | **149** |
+| **Combined Total** | **7,046** | **100.0%** | **30,000** | **353** |
+
+### C. Direct Spend vs. COCOMO 81 Semi-Detached Benchmark (Code, Scripts & Configs)
+
+| Scope & Horizon | LLM Cost (INR) | Hardware Depr. (INR) | Total Direct (INR) | Total Direct (USD) | COCOMO + Direct (USD) | Leverage $R$ | Direct Savings |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `alpine-os-ss-ranked` *(unique, 1-mo, 42.3% share)* | 12,684 | 939 | **13,623** | **160** | 114,846 | **716x** | 99.86% |
+| `alpine-os-ss-ranked` *(unique, 5.63-mo COCOMO sched.)* | 12,684 | 12,511 | **25,195** | **296** | 114,982 | **387x** | 99.74% |
+| `alpine-tui-desktop` *(1-mo, 57.7% share)* | 17,316 | 1,283 | **18,599** | **219** | 162,751 | **743x** | 99.87% |
+| **Combined — 1-Month Actual Sprint** | **30,000** | **2,222** | **32,222** | **379** | **301,158** | **793x** | **99.87%** |
+| **Combined — COCOMO Schedule** *(7.89 mo)* | **30,000** | **17,533** | **47,533** | **559** | **301,338** | **538x** | **99.81%** |
+| **Combined — Full 100% CapEx Upper Bound** | **30,000** | **80,000** | **1,10,000** | **1,294** | **302,073** | **232x** | **99.57%** |
 
 ---
 
-## Summary
+## 6. Executive Summary
 
-- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months** (~\$115k) under COCOMO 81 Semi-Detached (`36.92 PM` / ~\$416k including unique `man-db` pages and manifests), with a 1-month direct tooling + laptop depreciation share of **₹13,623 INR** (≈ \$160 USD).
-- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months** (~7.9 months, ~\$301k) under COCOMO 81 Semi-Detached (`57.71 PM` / ~\$650k including all unique documentation and manifests). Combining **₹30,000 INR** Pro LLM tooling with **3-year straight-line depreciation on two laptops (₹30,000 + ₹50,000 = ₹80,000 CapEx → ₹2,222/month)** yields **₹32,222 INR** (≈ \$379 USD) for a 1-month sprint (**~793x** leverage), **₹47,533 INR** (≈ \$559 USD) across the 7.89-month COCOMO-equivalent schedule (**~538x** leverage), or **₹1,10,000 INR** (≈ \$1,294 USD) even if expensing 100% of both laptops upfront (**~232x** leverage).
+| Key Metric | `alpine-os-ss-ranked` *(Unique)* | Combined Deduplicated Portfolio |
+| :--- | ---: | ---: |
+| **Code / Scripts / Configs SLOC** | 2,979 | 7,046 |
+| **All Tracked Text SLOC** | 9,405 | 14,014 |
+| **COCOMO 81 Semi-Detached Effort (Code)** | 10.19 PM (5.63 mo) | 26.72 PM (7.89 mo) |
+| **Traditional COCOMO Cost Benchmark (Code)** | 114,686 USD (97,48,310 INR) | 300,779 USD (2,55,66,215 INR) |
+| **Actual Direct Cost (1-Mo Sprint: LLM + 2-Laptop Depr.)** | 13,623 INR (160 USD) | 32,222 INR (379 USD) |
+| **Actual Direct Cost (COCOMO-Schedule Depr.)** | 25,195 INR (296 USD) | 47,533 INR (559 USD) |
+| **Actual Direct Cost (100% Full CapEx Upper Bound)** | 46,507 INR (547 USD) | 1,10,000 INR (1,294 USD) |
+| **Direct Cost Leverage ($R$, 1-Mo / COCOMO-Sched / CapEx)** | **716x / 387x / 210x** | **793x / 538x / 232x** |

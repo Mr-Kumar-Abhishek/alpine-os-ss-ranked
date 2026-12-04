@@ -1,0 +1,5 @@
+# Track large compiled binaries and snapshot archives with Git LFS
+binaries/** filter=lfs diff=lfs merge=lfs -text
+*.tar.zst filter=lfs diff=lfs merge=lfs -text
+*.tar.xz filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,39 @@
+# Secrets, keys, credentials, and auth tokens (never commit)
+.ssh/
+*id_rsa*
+*id_ed25519*
+*id_ecdsa*
+*id_dsa*
+authorized_keys
+known_hosts
+*.pem
+*.key
+*_host_key*
+hosts.yml
+shadow
+shadow-
+gshadow
+gshadow-
+
+# Antigravity / agy & conversation history (never commit)
+.gemini/
+*antigravity*
+agy
+agy.*
+
+# Shell & tool histories, logs, and runtime databases
+.*_history
+*.log
+*.log.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Build & editor artifacts
+*.o
+*.swp
+*.swo
+*~
+.DS_Store
+__pycache__/
+*.pyc

@@ -65,3 +65,9 @@ cd alpine-os-ss-ranked
 sudo sh scripts/restore.sh                # Core OS, configs, projects, man pages, custom binaries
 sudo sh scripts/restore.sh --with-sectools # Also rebuild /opt/sectools (Go/Python/Ruby tools)
 ```
+
+---
+
+## Engineering Metrics
+
+See [COCOMO_REPORT.md](COCOMO_REPORT.md) for the full SLOC breakdown and COCOMO 81 / COCOMO II effort, schedule, and cost estimates for `alpine-os-ss-ranked` and the combined deduplicated portfolio with `alpine-tui-desktop`.

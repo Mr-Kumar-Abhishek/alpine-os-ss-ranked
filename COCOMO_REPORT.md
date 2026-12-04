@@ -6,13 +6,22 @@ Estimated software development effort, schedule, team size, and cost for **`alpi
 
 ## Methodology
 
-| Model | Effort Formula (Person-Months) | Schedule Formula (Months) | Avg. Team Size |
-| :--- | :--- | :--- | :--- |
-| **Basic COCOMO 81 (Organic)** | `2.4 * (KSLOC ^ 1.05)` | `2.5 * (Effort ^ 0.38)` | `Effort / Schedule` |
-| **Basic COCOMO 81 (Semi-Detached)** *(best fit for OS hardening, OpenRC, security tooling)* | `3.0 * (KSLOC ^ 1.12)` | `2.5 * (Effort ^ 0.35)` | `Effort / Schedule` |
-| **COCOMO II (Post-Architecture Nominal)** | `2.94 * (KSLOC ^ 1.0997)` | `3.67 * (Effort ^ 0.3179)` | `Effort / Schedule` |
+All models compute development effort in **person-months** ($\text{PM}$), schedule in **months** ($T$), average team size ($P$), and estimated cost ($C$) from thousands of source lines of code ($\text{KSLOC} = \text{SLOC} / 1000$):
 
-- **Cost Baseline (`scc` / `sloccount` standard):** `$56,286/year * 2.4 overhead = $135,086/year` (`~$11,257/person-month`)
+| Model | Effort ($\text{PM}$) | Schedule ($T$, months) | Avg. Team Size ($P$) |
+| :--- | :--- | :--- | :--- |
+| **Basic COCOMO 81 (Organic)** | $E = 2.4 \times \text{KSLOC}^{1.05}$ | $T = 2.5 \times E^{0.38}$ | $P = E / T$ |
+| **Basic COCOMO 81 (Semi-Detached)** *(best fit for OS hardening, OpenRC, security tooling)* | $E = 3.0 \times \text{KSLOC}^{1.12}$ | $T = 2.5 \times E^{0.35}$ | $P = E / T$ |
+| **COCOMO II (Post-Architecture Nominal)** | $E = 2.94 \times \text{KSLOC}^{1.0997}$ | $T = 3.67 \times E^{0.3179}$ | $P = E / T$ |
+
+**Cost Formula (`scc` / `sloccount` standard baseline):**
+
+$$
+\text{Cost} = \frac{E}{12} \times S_{\text{annual}} \times F_{\text{overhead}}
+$$
+
+where $S_{\text{annual}} = 56{,}286\ \text{USD/yr}$ and $F_{\text{overhead}} = 2.4$, yielding $135{,}086\ \text{USD/yr}$ ($\approx 11{,}257\ \text{USD/PM}$).
+
 - **Exclusions:** `.git/` metadata, Git LFS binary payloads under `binaries/`, and the external `v1.0-snapshot` rootfs release archive.
 - **Deduplication Note:** Because `alpine-os-ss-ranked` embeds a snapshot of `projects/alpine-tui-desktop/` and mirrors custom man pages into `usr/local/share/man/`, metrics below are reported for both the **full repository** and the **deduplicated unique footprint**.
 
@@ -77,5 +86,5 @@ Estimated software development effort, schedule, team size, and cost for **`alpi
 
 ## Summary
 
-- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months (~$115k)** under COCOMO 81 Semi-Detached (`36.92 PM` / `~$416k` including unique `man-db` pages and manifests).
-- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months (~7.9 months, ~$301k)** under COCOMO 81 Semi-Detached (`57.71 PM` / `~$650k` including all unique documentation and manifests).
+- **Unique OS customization & automation code (`alpine-os-ss-ranked` excluding `alpine-tui-desktop`):** `2.979 KSLOC` of shell, Python, and system configs → **10.19 person-months** (~\$115k) under COCOMO 81 Semi-Detached (`36.92 PM` / ~\$416k including unique `man-db` pages and manifests).
+- **Combined deduplicated engineering footprint (`alpine-tui-desktop` + `alpine-os-ss-ranked`):** `7.046 KSLOC` of code/scripts/configs → **26.72 person-months** (~7.9 months, ~\$301k) under COCOMO 81 Semi-Detached (`57.71 PM` / ~\$650k including all unique documentation and manifests).

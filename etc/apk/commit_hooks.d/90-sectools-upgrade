@@ -1,0 +1,43 @@
+#!/bin/sh
+# /etc/apk/commit_hooks.d/90-sectools-upgrade
+# Native Alpine apk-tools post-commit hook: automatically upgrades manual (non-apk)
+# security tool installations whenever `apk upgrade` commits package upgrades.
+
+PHASE="${1:-}"
+[ "$PHASE" = "post-commit" ] || exit 0
+
+# Prevent recursion when invoked from sectools-upgrade itself
+[ "${SECTOOLS_UPGRADE_ACTIVE:-0}" = "1" ] && exit 0
+
+CONF_FILE="/etc/conf.d/sectools-upgrade"
+HOOK_ENABLED="1"
+HOOK_MODE="foreground"
+LOG_FILE="/var/log/sectools-upgrade.log"
+
+[ -f "$CONF_FILE" ] && . "$CONF_FILE"
+[ "$HOOK_ENABLED" = "1" ] || exit 0
+
+# Trigger only for `apk upgrade` transactions (do not slow down `apk add` / `apk del`)
+APK_CMDLINE=""
+if [ -r "/proc/${PPID}/cmdline" ]; then
+  APK_CMDLINE="$(tr '\0' ' ' < "/proc/${PPID}/cmdline" 2>/dev/null || true)"
+fi
+
+case " $APK_CMDLINE " in
+  *" upgrade "*) ;;
+  *) exit 0 ;;
+esac
+
+UPGRADER="/usr/local/bin/sectools-upgrade"
+[ -x "$UPGRADER" ] || exit 0
+
+if [ "$HOOK_MODE" = "background" ]; then
+  echo "* [90-sectools-upgrade] Launching manual tool upgrades in background (log: $LOG_FILE)..."
+  SECTOOLS_UPGRADE_ACTIVE=1 setsid "$UPGRADER" manual </dev/null >>"$LOG_FILE" 2>&1 &
+else
+  echo "* [90-sectools-upgrade] Upgrading manual (non-apk) security installations..."
+  SECTOOLS_UPGRADE_ACTIVE=1 "$UPGRADER" manual || true
+fi
+
+# Never fail an apk transaction due to an upstream network hiccup in manual tools
+exit 0

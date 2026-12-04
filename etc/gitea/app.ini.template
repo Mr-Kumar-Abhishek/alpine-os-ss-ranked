@@ -1,0 +1,52 @@
+# Local Gitea configuration
+# Reference: https://docs.gitea.com/administration/config-cheat-sheet
+APP_NAME = Local Gitea
+RUN_USER = userland
+RUN_MODE = prod
+WORK_PATH = /var/lib/gitea
+
+[repository]
+ROOT = /var/lib/gitea/git
+DEFAULT_BRANCH = main
+SCRIPT_TYPE = sh
+
+[server]
+PROTOCOL = http
+DOMAIN = 127.0.0.1
+HTTP_ADDR = 127.0.0.1
+HTTP_PORT = 3000
+ROOT_URL = http://127.0.0.1:3000/
+STATIC_ROOT_PATH = /usr/share/webapps/gitea
+APP_DATA_PATH = /var/lib/gitea/data
+LFS_START_SERVER = true
+LFS_JWT_SECRET = REPLACE_ME_LFS_JWT_SECRET
+DISABLE_SSH = true
+OFFLINE_MODE = true
+
+[database]
+DB_TYPE = sqlite3
+PATH = /var/lib/gitea/db/gitea.db
+SSL_MODE = disable
+
+[security]
+INSTALL_LOCK = true
+SECRET_KEY = REPLACE_ME_SECRET_KEY
+INTERNAL_TOKEN = REPLACE_ME_INTERNAL_TOKEN
+
+[oauth2]
+JWT_SECRET = REPLACE_ME_JWT_SECRET
+
+[service]
+DISABLE_REGISTRATION = false
+ALLOW_ONLY_INTERNAL_REGISTRATION = true
+REQUIRE_SIGNIN_VIEW = false
+ENABLE_CAPTCHA = false
+
+[session]
+PROVIDER = file
+PROVIDER_CONFIG = /var/lib/gitea/data/sessions
+
+[log]
+ROOT_PATH = /var/log/gitea
+MODE = file
+LEVEL = Info

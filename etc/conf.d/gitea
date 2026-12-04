@@ -1,0 +1,9 @@
+# Configuration for /etc/init.d/gitea
+ENABLED="0"
+GITEA_BIN="/usr/bin/gitea"
+GITEA_WORK_DIR="/var/lib/gitea"
+GITEA_CONFIG="/etc/gitea/app.ini"
+GITEA_CUSTOM="/var/lib/gitea/custom"
+PID_FILE="/var/run/gitea.pid"
+LOG_FILE="/var/log/gitea/service.log"
+GITEA_URL="http://127.0.0.1:3000"

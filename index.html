@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>alpine-os-ss-ranked — Hardened Alpine Linux 3.24.4 Cybersecurity &amp; Dev Workstation</title>
+  <meta name="description" content="Sanitized Alpine Linux 3.24.4 (aarch64/musl) workstation: 870 APK packages, native C11 TUI desktop, 4-layer Kali/Parrot CLI security toolkit, real-time ClamAV/rkhunter daemon, local Gitea forge, and full rootfs snapshot." />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0e1523;
+      --surface-2: #152035;
+      --border: #22324f;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --sky: #0ea5e9;
+      --mint: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at 80% 0%, #0d2137 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .brand {
+      font-family: var(--mono); font-weight: 700; font-size: 1rem;
+      color: var(--sky); display: flex; align-items: center; gap: 8px;
+    }
+    .brand span { color: var(--text); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    header.hero { padding: 64px 0 42px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      font-family: var(--mono); font-size: 0.76rem; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--sky);
+    }
+    .badge.mint { color: var(--mint); border-color: rgba(16,185,129,0.35); }
+    .badge.amber { color: var(--amber); border-color: rgba(245,158,11,0.35); }
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 3.2rem);
+      line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    h1 span { color: var(--sky); font-family: var(--mono); }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 820px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--sky); text-decoration: none; }
+    .btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      border-color: transparent; color: #041018;
+    }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+    }
+    .stat-val { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--mint); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    section { padding: 52px 0; border-top: 1px solid rgba(34,50,79,0.55); }
+    h2 { font-size: 1.65rem; margin-bottom: 10px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.12rem; margin: 24px 0 10px; color: var(--sky); }
+    .sub { color: var(--muted); margin-bottom: 22px; max-width: 820px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px;
+    }
+    .card h4 { font-family: var(--mono); color: var(--mint); font-size: 0.96rem; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.9rem; }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--text); font-weight: 600; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight td { background: rgba(16,185,129,0.09); font-weight: 600; }
+
+    /* Toolkit Explorer */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      font-family: var(--mono); font-size: 0.78rem; padding: 6px 12px; border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill:hover { color: var(--text); border-color: var(--sky); }
+    .pill.active { background: var(--sky); color: #041018; border-color: transparent; font-weight: 700; }
+    .search-box {
+      margin-left: auto; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 7px 12px; font-family: var(--mono);
+      font-size: 0.84rem; min-width: 220px;
+    }
+    .tool-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: var(--mono); font-size: 0.8rem; padding: 5px 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      color: #cbd5e1;
+    }
+    .chip small { color: var(--sky); margin-left: 6px; font-size: 0.7rem; }
+
+    /* Restore Tabs */
+    .tab-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .rtab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .rtab.active { background: var(--mint); color: #041018; border-color: transparent; }
+    .code-wrap { position: relative; margin: 10px 0 18px; }
+    pre {
+      background: #05080f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 15px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--surface-2); color: var(--sky); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 10px; font-family: var(--mono); font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--sky); }
+    .hidden { display: none; }
+
+    .math-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 20px; overflow-x: auto; margin: 16px 0;
+    }
+
+    footer {
+      padding: 36px 0 54px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">▲ <span>alpine-os-ss-ranked</span></a>
+      <div class="nav-links">
+        <a href="#contrast">vs. Stock Alpine</a>
+        <a href="#toolkit">SecTools</a>
+        <a href="#hardening">Hardening &amp; Privacy</a>
+        <a href="#restore">Restore</a>
+        <a href="#cocomo">COCOMO Report</a>
+        <a href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">os-desktop</a>
+        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Alpine Linux 3.24.4 • aarch64 / musl</span>
+        <span class="badge mint">189,379 Audited Entries • 0 Leaked Secrets</span>
+        <span class="badge amber">Git LFS + v1.0-snapshot Release (3.08 GiB zstd)</span>
+      </div>
+      <h1><span>alpine-os-ss-ranked</span> — Hardened TUI Cybersecurity &amp; Dev OS</h1>
+      <p class="lead">
+        A complete, privacy-sanitized copy of a customized Alpine Linux workstation: native C11 <code>os-desktop</code> TUI,
+        4-layer Kali/Parrot CLI security suite, real-time <code>inotifywait</code> malware daemon, CIS/Lynis hardening,
+        offline local Gitea forge, polyglot compilers, and 95+ custom <code>man-db</code> pages.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v1.0-snapshot">Download v1.0-snapshot RootFS (3.08 GiB)</a>
+        <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">Browse Git Repository</a>
+        <a class="btn" href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">Explore os-desktop TUI →</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-val">870</div><div class="stat-lbl">Installed APK Packages (263 in world)</div></div>
+        <div class="stat"><div class="stat-val">3.08 GiB</div><div class="stat-lbl">Compressed zstd RootFS (7.15 GiB raw)</div></div>
+        <div class="stat"><div class="stat-val">95+</div><div class="stat-lbl">Custom Offline man-db Pages (1/5/7/8)</div></div>
+        <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">SSH Keys, Tokens, Shadow or agy Files</div></div>
+        <div class="stat"><div class="stat-val">~793x</div><div class="stat-lbl">Direct Cost Leverage vs. COCOMO</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="contrast">
+    <div class="container">
+      <h2>Regular Stock Alpine Linux vs. <code>alpine-os-ss-ranked</code></h2>
+      <p class="sub">Preserving Alpine's <code>musl</code> + OpenRC efficiency while upgrading from a ~8 MB minimal container base into a complete, defense-in-depth engineering workstation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>Regular Alpine Linux (Stock Base)</th><th><code>alpine-os-ss-ranked</code> (This OS)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Footprint &amp; Packages</strong></td><td>~8 MB rootfs, ~15–20 base packages</td><td><strong>7.15 GiB</strong> rootfs (3.08 GiB zstd), <strong>870 APK packages</strong> (263 explicit in <code>apk-world</code>)</td></tr>
+            <tr><td><strong>User Interface</strong></td><td>Plain BusyBox <code>ash</code> prompt; no desktop or TUI</td><td>Native C11 <strong><code>os-desktop</code></strong> TUI (<code>libncursesw</code>/<code>libpanelw</code>) auto-launching on Bash login with 8 workspaces + POSIX PTY</td></tr>
+            <tr><td><strong>Hardening &amp; Defense</strong></td><td>Minimal base, default <code>umask 022</code>, no FIM/AV/IDS, no module blacklists</td><td><strong><code>umask 027</code></strong>, SHA-512 password policy, core dumps disabled, kernel modules blacklisted, <strong>AIDE</strong> SHA-256/512, <strong>Lynis</strong>, <strong>Trivy</strong>, <strong>ClamAV</strong>, <strong>rkhunter</strong>, <strong>chkrootkit</strong></td></tr>
+            <tr><td><strong>Real-Time Malware Watch</strong></td><td>None</td><td>OpenRC <strong><code>file-watch-scanner</code></strong> daemon (<code>inotifywait</code>) scanning every newly created file with premature-termination resilience</td></tr>
+            <tr><td><strong>Security Toolkit</strong></td><td>None (0 tools, 0 wordlists)</td><td><strong>4-layer Kali/Parrot CLI suite</strong> (<code>apk</code> + Go + Python venv + Ruby/Metasploit/ExploitDB/SecLists/PayloadsAllTheThings)</td></tr>
+            <tr><td><strong>Dev Toolchains &amp; Forge</strong></td><td>None</td><td>C/C++, Go, Rust, Python 3, Ruby, Perl, <code>git-lfs</code>, <code>gh</code> 2.97.0, plus local loopback-only <strong>Gitea</strong> forge (<code>127.0.0.1:3000</code>)</td></tr>
+            <tr><td><strong>Offline Documentation</strong></td><td>Omitted by default</td><td>Full <strong><code>man-db</code></strong> + <code>-doc</code> packages + <strong>95+ custom man pages</strong> searchable in <code>os-desktop --man</code></td></tr>
+            <tr><td><strong>Lifecycle &amp; Upgrades</strong></td><td>Manual <code>apk upgrade</code> only</td><td>Unified <code>sectools-upgrade</code> / <code>apk-upgrade-all</code> + automatic <code>90-sectools-upgrade</code> APK commit hook</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="container">
+      <h2>Interactive 4-Layer Security Toolkit Explorer</h2>
+      <p class="sub">Unified across native Alpine <code>apk</code> packages, <code>/opt/sectools/go/bin</code>, isolated <code>/opt/sectools/venv</code>, and Ruby/Git frameworks — all symlinked in <code>/usr/local/bin</code> and documented in <code>sectools(7)</code>.</p>
+      <div class="filter-bar">
+        <button class="pill active" data-cat="all">All Categories</button>
+        <button class="pill" data-cat="recon">Recon &amp; Net</button>
+        <button class="pill" data-cat="web">Web / API / TLS</button>
+        <button class="pill" data-cat="exploit">Exploit &amp; AD</button>
+        <button class="pill" data-cat="pass">Passwords</button>
+        <button class="pill" data-cat="traffic">Traffic &amp; Proxy</button>
+        <button class="pill" data-cat="re">RE &amp; Forensics</button>
+        <button class="pill" data-cat="defense">Host Defense</button>
+        <input class="search-box" id="tool-search" type="search" placeholder="Filter tools (e.g. nuclei, r2)..." />
+      </div>
+      <div class="tool-chips" id="tool-list"></div>
+    </div>
+  </section>
+
+  <section id="hardening">
+    <div class="container">
+      <h2>Hardening Controls &amp; Public Sanitization Guarantee</h2>
+      <p class="sub">Audited across all <strong>189,379</strong> archive entries and all tracked repository files before public release.</p>
+      <div class="grid">
+        <div class="card">
+          <h4>System Hardening (/etc)</h4>
+          <ul>
+            <li>Restrictive <code>umask 027</code> in <code>/etc/profile</code> and <code>/etc/login.defs</code></li>
+            <li>SHA-512 password hashing (5k–10k rounds) + <code>libpwquality</code></li>
+            <li>Core dumps disabled (<code>ulimit -c 0</code> &amp; <code>limits.conf</code>)</li>
+            <li>Blacklisted modules: <code>usb-storage</code>, <code>dccp</code>, <code>sctp</code>, <code>rds</code>, <code>tipc</code></li>
+            <li>AIDE SHA-256/512 FIM across <code>/etc</code> and system <code>bin</code> dirs</li>
+            <li>Authorized-use legal banners in <code>/etc/issue</code> &amp; <code>issue.net</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Excluded Keys, Tokens &amp; History</h4>
+          <ul>
+            <li>All SSH keys: <code>~/.ssh/*</code>, <code>/etc/dropbear/*_host_key*</code>, <code>/etc/ssh/*_key*</code></li>
+            <li>All <code>agy</code> / Antigravity binaries, config, cache &amp; <code>~/.gemini/</code> chat logs</li>
+            <li>GitHub CLI tokens: <code>~/.config/gh/</code> &amp; <code>~/.local/state/gh/</code></li>
+            <li>Password hashes: <code>/etc/shadow*</code> &amp; <code>/etc/gshadow*</code></li>
+            <li>Shell/tool histories, <code>/var/log/*</code>, Gitea DB/sessions &amp; user caches</li>
+            <li>Virtual &amp; Android host mounts (<code>/proc</code>, <code>/sys</code>, <code>/dev</code>, <code>/sdcard</code>, <code>/support</code>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Sanitized Templates &amp; Guards</h4>
+          <ul>
+            <li><code>/etc/gitea/app.ini</code> secrets replaced with <code>REPLACE_ME_*</code> placeholders</li>
+            <li><code>scripts/restore.sh</code> auto-generates fresh cryptographic Gitea secrets via <code>openssl rand</code></li>
+            <li><code>ANTIGRAVITY_CONVERSATION_ID</code> stripped from sanitized <code>.bashrc</code></li>
+            <li>Verified <strong>0</strong> forbidden path hits across <code>189,379</code> tar entries</li>
+            <li>Verified SHA-256 checksums published in <code>SHA256SUMS.txt</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="restore">
+    <div class="container">
+      <h2>How to Restore</h2>
+      <p class="sub">Choose between a ready-to-extract full rootfs snapshot (including 4.6 GiB <code>/opt/sectools</code>) or a clean reproducible build from Git.</p>
+      <div class="tab-row">
+        <button class="rtab active" data-rtab="rootfs">Option A: Full RootFS Snapshot (v1.0-snapshot)</button>
+        <button class="rtab" data-rtab="git">Option B: Reproducible Git + restore.sh</button>
+      </div>
+      <div id="pane-rootfs" class="code-wrap">
+        <button class="copy-btn" data-copy="cmd-rootfs">Copy</button>
+        <pre id="cmd-rootfs"># 1. Download all v1.0-snapshot assets via gh CLI
+gh release download v1.0-snapshot --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked
+
+# 2. Verify SHA-256 checksums
+sha256sum -c SHA256SUMS.txt
+
+# 3. Recombine split archive and extract into target rootfs
+mkdir -p /path/to/new-rootfs
+cat alpine-os-ss-ranked-rootfs.tar.zst.part* | zstd -d | sudo tar --numeric-owner -xpf - -C /path/to/new-rootfs
+
+# 4. Set fresh local passwords (since /etc/shadow is intentionally excluded)
+#    and regenerate SSH host keys / Gitea secrets if needed</pre>
+      </div>
+      <div id="pane-git" class="code-wrap hidden">
+        <button class="copy-btn" data-copy="cmd-git">Copy</button>
+        <pre id="cmd-git">git lfs install
+git clone https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked.git
+cd alpine-os-ss-ranked
+
+# Restore APK packages, /etc hardening, dotfiles, projects, man pages &amp; Git LFS binaries:
+sudo sh scripts/restore.sh
+
+# Or also rebuild the full /opt/sectools Go/Python/Ruby security layers:
+sudo sh scripts/restore.sh --with-sectools</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="cocomo">
+    <div class="container">
+      <h2>COCOMO Engineering Report &amp; Total Cost Analysis</h2>
+      <p class="sub">Deduplicated portfolio metrics across <code>alpine-os-ss-ranked</code> and <code>alpine-tui-desktop</code>, including <strong>30,000 INR</strong> Pro LLM tooling and 3-year straight-line depreciation on 2 laptops (<strong>30,000 + 50,000 = 80,000 INR</strong> CapEx → <strong>2,222 INR/mo</strong>).</p>
+
+      <div class="math-box">
+        $$
+        \begin{aligned}
+        K &= \frac{\mathrm{SLOC}}{1000}, \qquad C_{\mathrm{COCOMO}} = \frac{E}{12} \times S_{\mathrm{annual}} \times F_{\mathrm{overhead}} \\[6pt]
+        D_{\mathrm{monthly}} &= \frac{30{,}000 + 50{,}000}{36} = 2{,}222\ \mathrm{INR/mo}, \qquad C_{\mathrm{direct}}(m) = C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m\right) \\[6pt]
+        R_{\mathrm{leverage}} &= \frac{C_{\mathrm{COCOMO}}}{C_{\mathrm{direct}}}
+        \end{aligned}
+        $$
+      </div>
+
+      <h3>A. COCOMO 81 &amp; COCOMO II Estimates (Code, Scripts &amp; Configs Only)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th class="num">$K$ ($\mathrm{KSLOC}$)</th>
+              <th>Model</th>
+              <th class="num">Effort $E$ ($\mathrm{PM}$)</th>
+              <th class="num">Schedule $T$ ($\mathrm{mo}$)</th>
+              <th class="num">Team $P$</th>
+              <th class="num">Est. Cost (USD)</th>
+              <th class="num">Est. Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">2.979</td><td>COCOMO 81 Organic</td><td class="num">7.55</td><td class="num">5.39</td><td class="num">1.40</td><td class="num">84,999</td><td class="num">72,24,915</td></tr>
+            <tr class="highlight"><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">2.979</td><td>COCOMO 81 Semi-Detached</td><td class="num">10.19</td><td class="num">5.63</td><td class="num">1.81</td><td class="num">114,686</td><td class="num">97,48,310</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">2.979</td><td>COCOMO II Nominal</td><td class="num">9.77</td><td class="num">7.57</td><td class="num">1.29</td><td class="num">109,929</td><td class="num">93,43,965</td></tr>
+            <tr><td>Combined Deduplicated Portfolio</td><td class="num">7.046</td><td>COCOMO 81 Organic</td><td class="num">18.64</td><td class="num">7.60</td><td class="num">2.45</td><td class="num">209,885</td><td class="num">1,78,40,225</td></tr>
+            <tr class="highlight"><td>Combined Deduplicated Portfolio</td><td class="num">7.046</td><td>COCOMO 81 Semi-Detached</td><td class="num">26.72</td><td class="num">7.89</td><td class="num">3.38</td><td class="num">300,779</td><td class="num">2,55,66,215</td></tr>
+            <tr><td>Combined Deduplicated Portfolio</td><td class="num">7.046</td><td>COCOMO II Nominal</td><td class="num">25.17</td><td class="num">10.23</td><td class="num">2.46</td><td class="num">283,309</td><td class="num">2,40,81,265</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. Direct Spend (Pro LLM + 2-Laptop Depreciation) vs. COCOMO 81 Semi-Detached</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scope &amp; Horizon</th>
+              <th class="num">LLM (INR)</th>
+              <th class="num">Laptop Depr. (INR)</th>
+              <th class="num">Total Direct (INR)</th>
+              <th class="num">Total Direct (USD)</th>
+              <th class="num">Leverage $R$</th>
+              <th class="num">Savings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique, 1-mo, 42.3% share)</td><td class="num">12,684</td><td class="num">939</td><td class="num">13,623</td><td class="num">160</td><td class="num">716x</td><td class="num">99.86%</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique, 5.63-mo COCOMO sched.)</td><td class="num">12,684</td><td class="num">12,511</td><td class="num">25,195</td><td class="num">296</td><td class="num">387x</td><td class="num">99.74%</td></tr>
+            <tr class="highlight"><td>Combined — 1-Month Actual Sprint</td><td class="num">30,000</td><td class="num">2,222</td><td class="num">32,222</td><td class="num">379</td><td class="num">793x</td><td class="num">99.87%</td></tr>
+            <tr><td>Combined — COCOMO Schedule (7.89 mo)</td><td class="num">30,000</td><td class="num">17,533</td><td class="num">47,533</td><td class="num">559</td><td class="num">538x</td><td class="num">99.81%</td></tr>
+            <tr><td>Combined — Full 100% CapEx Upper Bound</td><td class="num">30,000</td><td class="num">80,000</td><td class="num">1,10,000</td><td class="num">1,294</td><td class="num">232x</td><td class="num">99.57%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/blob/main/COCOMO_REPORT.md">Read the full Markdown COCOMO_REPORT.md on GitHub →</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-row">
+      <div>Built &amp; published by <strong>Abhishek Kumar</strong> (<code>mr.kumar.abhishek@outlook.in</code>)</div>
+      <div>
+        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">GitHub Repo</a> ·
+        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v1.0-snapshot">v1.0-snapshot Release</a> ·
+        <a href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">alpine-tui-desktop</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TOOLS = [
+      ['nmap','recon'],['masscan','recon'],['naabu','recon'],['arp-scan','recon'],['arping','recon'],
+      ['fping','recon'],['nbtscan','recon'],['dig','recon'],['whois','recon'],['dnsenum','recon'],
+      ['dnsrecon','recon'],['dnsx','recon'],['fierce','recon'],['recon-ng','recon'],['subfinder','recon'],
+      ['amass','recon'],['assetfinder','recon'],['snmpwalk','recon'],['ldapsearch','recon'],['smbclient','recon'],
+      ['enum4linux-ng','recon'],['sherlock','recon'],['holehe','recon'],
+      ['nuclei','web'],['httpx','web'],['katana','web'],['ffuf','web'],['gobuster','web'],['dirsearch','web'],
+      ['sqlmap','web'],['nikto','web'],['dalfox','web'],['commix','web'],['wafw00f','web'],['whatweb','web'],
+      ['wpscan','web'],['arjun','web'],['jwt_tool','web'],['hakrawler','web'],['gau','web'],['waybackurls','web'],
+      ['httprobe','web'],['uro','web'],['qsreplace','web'],['anew','web'],['gf','web'],['interactsh-client','web'],
+      ['sslscan','web'],['sslyze','web'],['testssl.sh','web'],['httpie','web'],['xh','web'],['websocat','web'],
+      ['msfconsole','exploit'],['msfvenom','exploit'],['msfdb','exploit'],['searchsploit','exploit'],
+      ['impacket','exploit'],['secretsdump.py','exploit'],['ntlmrelayx.py','exploit'],['responder','exploit'],
+      ['evil-winrm','exploit'],['kerbrute','exploit'],['certipy','exploit'],['coercer','exploit'],
+      ['bloodhound-python','exploit'],['ldapdomaindump','exploit'],['PEASS-ng','exploit'],
+      ['hydra','pass'],['john','pass'],['hashid','pass'],['name-that-hash','pass'],['SecLists','pass'],['PayloadsAllTheThings','pass'],
+      ['tcpdump','traffic'],['tshark','traffic'],['ngrep','traffic'],['tcpflow','traffic'],['tcpreplay','traffic'],
+      ['scapy','traffic'],['mitmproxy','traffic'],['proxychains4','traffic'],['tor','traffic'],['torsocks','traffic'],
+      ['openvpn','traffic'],['wireguard','traffic'],['chisel','traffic'],['iodine','traffic'],['stunnel','traffic'],
+      ['socat','traffic'],['iftop','traffic'],['nethogs','traffic'],['iptraf-ng','traffic'],['bandwhich','traffic'],
+      ['radare2','re'],['gdb-multiarch','re'],['pwntools','re'],['checksec','re'],['ROPgadget','re'],['yara','re'],
+      ['sleuthkit','re'],['testdisk','re'],['volatility3','re'],['strace','re'],['ltrace','re'],['exiftool','re'],
+      ['zsteg','re'],['patchelf','re'],['upx','re'],['bvi','re'],['nasm','re'],
+      ['file-watch-scanner','defense'],['clamscan','defense'],['rkhunter','defense'],['chkrootkit','defense'],
+      ['aide','defense'],['lynis','defense'],['trivy','defense'],['gitleaks','defense'],['trufflehog','defense'],['bandit','defense']
+    ];
+    let currentCat = 'all';
+    const listEl = document.getElementById('tool-list');
+    const searchEl = document.getElementById('tool-search');
+    function renderTools() {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      listEl.innerHTML = '';
+      TOOLS.filter(([name, cat]) => (currentCat === 'all' || cat === currentCat) && (!q || name.toLowerCase().includes(q) || cat.includes(q)))
+        .forEach(([name, cat]) => {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.innerHTML = `${name}<small>${cat}</small>`;
+          listEl.appendChild(span);
+        });
+    }
+    document.querySelectorAll('.pill').forEach(p => {
+      p.addEventListener('click', () => {
+        currentCat = p.dataset.cat;
+        document.querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x === p));
+        renderTools();
+      });
+    });
+    searchEl.addEventListener('input', renderTools);
+    renderTools();
+
+    document.querySelectorAll('.rtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.rtab;
+        document.querySelectorAll('.rtab').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('pane-rootfs').classList.toggle('hidden', key !== 'rootfs');
+        document.getElementById('pane-git').classList.toggle('hidden', key !== 'git');
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        await navigator.clipboard.writeText(el.textContent);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = orig), 1400);
+      });
+    });
+  </script>
+</body>
+</html>

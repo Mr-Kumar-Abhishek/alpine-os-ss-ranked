@@ -1,0 +1,25 @@
+.TH "IMPACKET" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+impacket \- overview of installed Impacket network protocol and Active Directory CLI scripts
+.SH SYNOPSIS
+.B <script>.py [OPTIONS]
+.SH DESCRIPTION
+Impacket provides 50+ CLI scripts symlinked into /usr/local/bin for SMB, MSRPC, Kerberos, LDAP, MSSQL, WMI, and NTLM auditing: secretsdump.py, psexec.py, wmiexec.py, smbexec.py, smbclient.py, ntlmrelayx.py, GetNPUsers.py, GetUserSPNs.py, ticketer.py, getTGT.py, getST.py, lookupsid.py, rpcdump.py, samrdump.py, mssqlclient.py, smbserver.py, and more.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/).
+Run \fBimpacket \-\-help\fR (or \fBimpacket \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+ls /opt/sectools/venv/bin/*.py
+.EE
+.RE
+.PP
+.RS
+.EX
+GetNPUsers.py corp.local/ -usersfile users.txt -dc-ip 10.0.0.5 -no-pass
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

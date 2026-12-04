@@ -1,0 +1,28 @@
+.TH "ENUM4LINUX-NG" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+enum4linux\-ng \- next\-generation Windows/Samba SMB, RPC, and LDAP enumeration tool
+.SH SYNOPSIS
+.B enum4linux\-ng [OPTIONS] TARGET
+.SH DESCRIPTION
+Enum4linux\-ng enumerates SMB shares, users, groups, OS info, password policies, and RID cycling against Windows and Samba hosts with JSON/YAML output.
+.PP
+Installed via: Git clone (/opt/sectools/enum4linux\-ng, wrapper /usr/local/bin/enum4linux\-ng).
+Run \fBenum4linux\-ng \-\-help\fR (or \fBenum4linux\-ng \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+enum4linux-ng -A 10.0.0.10
+.EE
+.RE
+.PP
+.RS
+.EX
+enum4linux-ng -A -u user -p pass 10.0.0.10 -oJ report
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/enum4linux\-ng
+.SH SEE ALSO
+.BR sectools (7)

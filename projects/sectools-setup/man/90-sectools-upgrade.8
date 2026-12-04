@@ -1,0 +1,86 @@
+.TH 90-SECTOOLS-UPGRADE 8 "2026-12-03" "Alpine Security Tools" "System Administration"
+.SH NAME
+90-sectools-upgrade \- Alpine apk-tools post-commit hook for upgrading manual security installations
+.SH SYNOPSIS
+.I /etc/apk/commit_hooks.d/90-sectools-upgrade
+{\fBpre-commit\fR|\fBpost-commit\fR}
+.SH DESCRIPTION
+.I /etc/apk/commit_hooks.d/90-sectools-upgrade
+is a native Alpine
+.B apk-tools 3.x
+commit hook that automatically runs
+.B sectools-upgrade manual
+whenever
+.B apk upgrade
+commits package updates.
+.SH BEHAVIOR & SAFEGUARDS
+.IP \(bu 2
+.B Phase filtering:
+Exits immediately during
+.B pre-commit
+and acts only during
+.BR post-commit .
+.IP \(bu 2
+.B Command filtering:
+Inspects
+.I /proc/$PPID/cmdline
+and triggers only for
+.B apk upgrade
+transactions. Ordinary
+.B apk add
+and
+.B apk del
+commands are skipped so package installations remain fast.
+.IP \(bu 2
+.B Recursion guard:
+Skips execution when
+.B SECTOOLS_UPGRADE_ACTIVE=1
+is set in the environment (preventing loops when
+.B sectools-upgrade all
+calls
+.BR "apk upgrade" ).
+.IP \(bu 2
+.B Non-blocking exit status:
+Always returns exit code
+.B 0
+so an upstream GitHub or network hiccup never causes
+.B apk
+to fail a system transaction.
+.IP \(bu 2
+.B No-op apk transactions:
+Alpine
+.B apk-tools
+invokes commit hooks only when at least one Alpine package is modified. To force
+upgrading manual installations even when no Alpine packages changed, run
+.B sectools-upgrade
+or
+.BR apk-upgrade-all .
+.SH MANAGEMENT
+.PP
+.RS
+.EX
+sectools-upgrade hook status
+sectools-upgrade hook disable
+sectools-upgrade hook enable
+.EE
+.RE
+.SH FILES
+.TP
+.I /etc/apk/commit_hooks.d/90-sectools-upgrade
+Installed executable commit hook.
+.TP
+.I /etc/conf.d/sectools-upgrade
+Configuration file controlling
+.B HOOK_ENABLED
+and
+.BR HOOK_MODE .
+.TP
+.I /var/log/sectools-upgrade.log
+Upgrade log file (used in
+.B background
+mode and recorded on every run).
+.SH SEE ALSO
+.BR sectools-upgrade (8),
+.BR sectools-upgrade.conf (5),
+.BR apk-upgrade-all (8),
+.BR sectools (7)

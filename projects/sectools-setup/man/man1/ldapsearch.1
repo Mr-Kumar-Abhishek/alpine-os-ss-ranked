@@ -1,0 +1,19 @@
+.TH "LDAPSEARCH" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+ldapsearch \- LDAP directory search and enumeration CLI client
+.SH SYNOPSIS
+.B ldapsearch [OPTIONS] [FILTER] [ATTRIBUTES...]
+.SH DESCRIPTION
+Ldapsearch queries LDAP and Active Directory servers for naming contexts, users, groups, and directory entries.
+.PP
+Installed via: Alpine apk / openldap\-clients (/usr/bin/ldapsearch).
+Run \fBldapsearch \-\-help\fR (or \fBldapsearch \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+ldapsearch -x -H ldap://10.0.0.5 -s base namingcontexts
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

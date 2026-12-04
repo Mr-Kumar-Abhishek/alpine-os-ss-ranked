@@ -1,0 +1,28 @@
+.TH "RESPONDER" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+responder \- LLMNR, NBT\-NS, and mDNS poisoner and credential capture server
+.SH SYNOPSIS
+.B responder \-I INTERFACE [OPTIONS]
+.SH DESCRIPTION
+Responder poisons link\-local name resolution protocols and serves rogue SMB, HTTP, LDAP, MSSQL, and WPAD listeners to capture NTLMv1/v2 hashes.
+.PP
+Installed via: Git clone (/opt/sectools/Responder, wrapper /usr/local/bin/responder).
+Run \fBresponder \-\-help\fR (or \fBresponder \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+sudo responder -I eth0 -A   # analyze-only mode
+.EE
+.RE
+.PP
+.RS
+.EX
+sudo responder -I eth0 -wd
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/Responder
+.SH SEE ALSO
+.BR sectools (7)

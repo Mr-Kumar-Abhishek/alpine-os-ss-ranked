@@ -1,0 +1,25 @@
+.TH "MITMPROXY" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+mitmproxy \- interactive TLS\-capable intercepting HTTP/HTTPS proxy
+.SH SYNOPSIS
+.B mitmproxy [OPTIONS]  |  mitmdump [OPTIONS]  |  mitmweb [OPTIONS]
+.SH DESCRIPTION
+Mitmproxy intercepts, inspects, modifies, and replays HTTP/1, HTTP/2, HTTP/3, and WebSocket traffic from the terminal.
+.PP
+Installed via: Alpine apk (/usr/bin/mitmproxy).
+Run \fBmitmproxy \-\-help\fR (or \fBmitmproxy \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+mitmproxy -p 8080
+.EE
+.RE
+.PP
+.RS
+.EX
+mitmdump -p 8080 -w capture.mitm
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,152 @@
+.TH GITEA 8 "2026-12-02" "Alpine Security Tools" "System Administration"
+.SH NAME
+gitea \- local self-hosted Git service and administration commands
+.SH SYNOPSIS
+.B /etc/init.d/gitea
+{\fBstart\fR|\fBstop\fR|\fBrestart\fR|\fBreload\fR|\fBstatus\fR|\fBlogs\fR [\fIN\fR]}
+.br
+.B gitea
+.I SUBCOMMAND
+[\fB\-\-config\fR \fI/etc/gitea/app.ini\fR]
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B gitea
+runs a local self-hosted Git server (version 1.25.4) backed by SQLite3 and
+bound exclusively to loopback
+.RB ( http://127.0.0.1:3000 )
+in offline mode for local project hosting.
+.PP
+The init service script
+.I /etc/init.d/gitea
+manages the server as a detached background daemon via
+.BR setsid (1),
+running under the
+.B userland
+account (automatically dropping privileges via
+.B su
+when invoked with
+.BR sudo ).
+.SH SERVICE COMMANDS
+.TP
+.B /etc/init.d/gitea start
+Start Gitea as a detached background daemon and wait until the HTTP API
+.RB ( /api/v1/version )
+is ready.
+.TP
+.B /etc/init.d/gitea stop
+Send
+.B SIGTERM
+to the running daemon (falling back to
+.B SIGKILL
+if needed) and remove the PID file.
+.TP
+.BR "/etc/init.d/gitea restart" ", " "/etc/init.d/gitea reload"
+Stop and restart the daemon to apply changes in
+.IR /etc/gitea/app.ini .
+.TP
+.B /etc/init.d/gitea status
+Display the daemon PID state and query
+.I http://127.0.0.1:3000/api/v1/version
+to verify HTTP readiness.
+.TP
+.BI "/etc/init.d/gitea logs" " [N]"
+Show the last
+.I N
+lines (default 30) of
+.IR /var/log/gitea/service.log .
+.SH COMMON CLI ADMINISTRATION COMMANDS
+When running
+.B gitea
+CLI commands directly, set
+.B GITEA_WORK_DIR=/var/lib/gitea
+and pass
+.BR "\-\-config /etc/gitea/app.ini" .
+.TP
+.B gitea admin user create
+Create a local Gitea user or administrator account without opening the web UI.
+.TP
+.B gitea admin user list
+List all registered local Gitea accounts.
+.TP
+.B gitea admin user change\-password
+Reset an existing user's password.
+.TP
+.B gitea generate secret \fITYPE\fR
+Generate cryptographic secrets
+.RB ( SECRET_KEY ", " INTERNAL_TOKEN ", " JWT_SECRET ", " LFS_JWT_SECRET ).
+.TP
+.B gitea doctor check
+Run built-in health and configuration consistency checks.
+.TP
+.B gitea dump
+Create a full zip archive backup of the database, repositories, and config.
+.SH FILES
+.TP
+.I /etc/gitea/app.ini
+Main Gitea server configuration (mode 0640; see
+.BR gitea\-app.ini (5)).
+.TP
+.I /etc/conf.d/gitea
+Init service environment overrides (binary path, work dir, PID/log paths, URL).
+.TP
+.I /etc/init.d/gitea
+Init service script (workspace copy in
+.IR /home/userland/projects/gitea\-tools/service/gitea ).
+.TP
+.I /var/lib/gitea/db/gitea.db
+SQLite3 database file (excluded from
+.BR file\-watch\-scanner (8)
+to avoid WAL churn loops).
+.TP
+.I /var/lib/gitea/git/
+Bare Git repositories hosted by Gitea.
+.TP
+.I /var/lib/gitea/data/
+Gitea sessions, avatars, LFS objects, and attachments.
+.TP
+.I /var/log/gitea/
+Gitea application and service logs.
+.TP
+.I /var/run/gitea.pid
+Running daemon PID file.
+.SH EXAMPLES
+Start and verify the local Gitea daemon:
+.PP
+.RS
+.EX
+/etc/init.d/gitea start
+/etc/init.d/gitea status
+.EE
+.RE
+.PP
+Create a local administrator account via CLI:
+.PP
+.RS
+.EX
+GITEA_WORK_DIR=/var/lib/gitea gitea admin user create \\
+  --config /etc/gitea/app.ini --admin \\
+  --username myuser --password 'StrongPassword!' --email myuser@localhost
+.EE
+.RE
+.PP
+Run Gitea health diagnostics:
+.PP
+.RS
+.EX
+GITEA_WORK_DIR=/var/lib/gitea gitea doctor check --config /etc/gitea/app.ini
+.EE
+.RE
+.PP
+Back up local Gitea repositories and SQLite database:
+.PP
+.RS
+.EX
+GITEA_WORK_DIR=/var/lib/gitea gitea dump --config /etc/gitea/app.ini -f /tmp/gitea-backup.zip
+.EE
+.RE
+.SH SEE ALSO
+.BR gitea\-app.ini (5),
+.BR gitea\-new\-project (1),
+.BR file\-watch\-scanner (8),
+.BR scanner.conf (5),
+.BR git (1)

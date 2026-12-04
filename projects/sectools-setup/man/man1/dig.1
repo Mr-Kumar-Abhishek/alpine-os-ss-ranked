@@ -1,0 +1,25 @@
+.TH "DIG" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+dig \- DNS lookup and query utility (BIND tools)
+.SH SYNOPSIS
+.B dig [@SERVER] [NAME] [TYPE] [OPTIONS]
+.SH DESCRIPTION
+Dig queries DNS name servers for A, AAAA, MX, TXT, NS, SOA, and AXFR records for DNS diagnostics and reconnaissance.
+.PP
+Installed via: Alpine apk / bind\-tools (/usr/bin/dig).
+Run \fBdig \-\-help\fR (or \fBdig \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+dig example.com ANY +short
+.EE
+.RE
+.PP
+.RS
+.EX
+dig @1.1.1.1 example.com TXT
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

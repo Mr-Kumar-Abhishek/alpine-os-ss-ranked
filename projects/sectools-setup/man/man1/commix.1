@@ -1,0 +1,19 @@
+.TH "COMMIX" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+commix \- automated all\-in\-one OS command injection and exploitation tool
+.SH SYNOPSIS
+.B commix \-u URL [OPTIONS]
+.SH DESCRIPTION
+Commix automates detection and exploitation of OS command injection vulnerabilities in web applications.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/commix).
+Run \fBcommix \-\-help\fR (or \fBcommix \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+commix -u 'http://target/ping.php?ip=127.0.0.1'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

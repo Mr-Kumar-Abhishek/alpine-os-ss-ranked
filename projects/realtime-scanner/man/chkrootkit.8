@@ -1,0 +1,94 @@
+.TH CHKROOTKIT 8 "2026-12-02" "Alpine Security Tools" "System Administration"
+.SH NAME
+chkrootkit \- locally check for signs of a rootkit
+.SH SYNOPSIS
+.B chkrootkit
+[\fB\-h\fR]
+[\fB\-V\fR]
+[\fB\-q\fR]
+[\fB\-x\fR]
+[\fB\-r\fR \fIDIR\fR]
+[\fB\-p\fR \fIDIR1:DIR2\fR]
+[\fB\-n\fR]
+[\fITEST\fR ...]
+.SH DESCRIPTION
+.B chkrootkit
+checks local system binaries, network interfaces, log files, and known malware
+paths for signs of rootkit infection.
+.PP
+On this system,
+.I /usr/local/bin/chkrootkit
+is a wrapper script that invokes the locally compiled
+.B aarch64
+musl binaries stored in
+.IR /usr/local/lib/chkrootkit/ .
+.SH OPTIONS
+.TP
+.B \-h
+Display help message and exit.
+.TP
+.B \-V
+Print version information.
+.TP
+.B \-q
+Quiet mode: only display infected or suspicious findings.
+.TP
+.B \-x
+Expert mode: inspect additional strings and raw command output.
+.TP
+.BI \-r " DIR"
+Use
+.I DIR
+as the root directory for scanning.
+.TP
+.BI \-p " DIR1:DIR2"
+Specify external trusted command paths used during checks.
+.TP
+.B \-n
+Skip NFS-mounted filesystems.
+.TP
+.I TEST ...
+Run only the named check(s) (for example:
+.BR aliens ", " asp ", " bindshell ", " sniffer ", " scalper ", " slapper ).
+.SH ALPINE / PROOT NOTES
+.IP \(bu 2
+On Alpine Linux,
+.I /bin/login
+and
+.I /sbin/nologin
+are symlinks to
+.IR /bin/busybox ,
+which may produce expected BusyBox string false positives.
+.IP \(bu 2
+The
+.B lkm
+test invokes
+.B chkproc
+to probe all PIDs under
+.IR /proc ,
+which can stall inside proot containers. Run specific test groups or use
+.BR file-watch-scanner (8)
+to exclude
+.BR lkm .
+.SH FILES
+.TP
+.I /usr/local/bin/chkrootkit
+Wrapper entrypoint on
+.BR PATH .
+.TP
+.I /usr/local/lib/chkrootkit/
+Main script and compiled helper binaries
+.RB ( chkproc ", " chkdirs ", " chklastlog ", " chkwtmp ", " ifpromisc ", " strings-static ", " chkutmp ).
+.SH EXAMPLES
+Run a quiet scan of core rootkit and worm checks:
+.PP
+.RS
+.EX
+sudo chkrootkit -q aliens asp bindshell rexedcs sniffer w55808 scalper slapper
+.EE
+.RE
+.SH SEE ALSO
+.BR rkhunter (8),
+.BR clamscan (1),
+.BR file-watch-scanner (8),
+.BR lynis (8)

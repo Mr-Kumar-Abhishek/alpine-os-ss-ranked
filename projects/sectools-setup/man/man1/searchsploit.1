@@ -1,0 +1,36 @@
+.TH "SEARCHSPLOIT" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+searchsploit \- command\-line search tool for Exploit\-DB archive
+.SH SYNOPSIS
+.B searchsploit [OPTIONS] TERM1 [TERM2...]
+.SH DESCRIPTION
+SearchSploit searches the local offline Exploit\-DB mirror (/opt/sectools/exploitdb) for public exploits, shellcodes, and papers.
+.PP
+Installed via: Git clone (/opt/sectools/exploitdb, config ~/.searchsploit_rc).
+Run \fBsearchsploit \-\-help\fR (or \fBsearchsploit \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+searchsploit apache 2.4
+.EE
+.RE
+.PP
+.RS
+.EX
+searchsploit -m 50383
+.EE
+.RE
+.PP
+.RS
+.EX
+searchsploit --cve 2021-44228
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/exploitdb
+.TP
+.I ~/.searchsploit_rc
+.SH SEE ALSO
+.BR sectools (7)

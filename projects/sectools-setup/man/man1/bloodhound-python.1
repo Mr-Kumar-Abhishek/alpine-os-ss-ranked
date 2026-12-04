@@ -1,0 +1,19 @@
+.TH "BLOODHOUND-PYTHON" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+bloodhound\-python \- Python\-based Active Directory ingestor for BloodHound
+.SH SYNOPSIS
+.B bloodhound\-python \-d DOMAIN \-u USER \-p PASS \-c all [OPTIONS]
+.SH DESCRIPTION
+BloodHound.py collects Active Directory users, groups, computers, ACLs, sessions, and trusts remotely over LDAP/SMB/RPC for BloodHound graph analysis.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/bloodhound\-python).
+Run \fBbloodhound\-python \-\-help\fR (or \fBbloodhound\-python \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+bloodhound-python -d corp.local -u alice -p 'Pass123!' -ns 10.0.0.5 -c all
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

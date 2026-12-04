@@ -1,0 +1,25 @@
+.TH "EVIL-WINRM" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+evil\-winrm \- WinRM shell for Windows pentesting and post\-exploitation
+.SH SYNOPSIS
+.B evil\-winrm \-i IP \-u USER {\-p PASS|\-H NTLM_HASH} [OPTIONS]
+.SH DESCRIPTION
+Evil\-WinRM connects to Windows Remote Management (ports 5985/5986) with PowerShell execution, file upload/download, pass\-the\-hash, and script loading.
+.PP
+Installed via: Ruby gem (/usr/bin/evil\-winrm).
+Run \fBevil\-winrm \-\-help\fR (or \fBevil\-winrm \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+evil-winrm -i 10.0.0.10 -u Administrator -H <NT_HASH>
+.EE
+.RE
+.PP
+.RS
+.EX
+evil-winrm -i 10.0.0.10 -u user -p 'Pass123!' -S
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

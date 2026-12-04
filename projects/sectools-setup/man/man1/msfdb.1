@@ -1,0 +1,28 @@
+.TH "MSFDB" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+msfdb \- Metasploit Framework database management utility
+.SH SYNOPSIS
+.B msfdb {init|reinit|delete|start|stop|restart|status} [OPTIONS]
+.SH DESCRIPTION
+Msfdb initializes and manages the PostgreSQL backend database used by Metasploit Framework for storing workspaces, hosts, services, and loot.
+.PP
+Installed via: Metasploit Framework (/opt/sectools/metasploit\-framework, wrapper /usr/local/bin/msfdb).
+Run \fBmsfdb \-\-help\fR (or \fBmsfdb \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+msfdb status
+.EE
+.RE
+.PP
+.RS
+.EX
+msfdb --help
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/metasploit\-framework
+.SH SEE ALSO
+.BR sectools (7)

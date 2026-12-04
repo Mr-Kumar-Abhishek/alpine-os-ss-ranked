@@ -1,0 +1,19 @@
+.TH "COERCER" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+coercer \- automatically coerce Windows servers to authenticate to an arbitrary host
+.SH SYNOPSIS
+.B coercer {scan|coerce|fuzz} \-t TARGET [OPTIONS]
+.SH DESCRIPTION
+Coercer audits and triggers Windows RPC authentication coercion methods (MS\-RPRN, MS\-EFSR, MS\-DFSNM, etc.) for NTLM relay assessment.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/coercer).
+Run \fBcoercer \-\-help\fR (or \fBcoercer \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+coercer scan -t 10.0.0.10 -u user -p 'Pass123!' -d corp.local
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

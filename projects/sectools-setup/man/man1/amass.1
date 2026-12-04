@@ -1,0 +1,25 @@
+.TH "AMASS" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+amass \- OWASP in\-depth attack surface mapping and external asset discovery
+.SH SYNOPSIS
+.B amass {enum|intel} [OPTIONS]
+.SH DESCRIPTION
+OWASP Amass performs network mapping of attack surfaces and external asset discovery via OSINT, DNS enumeration, and active recon.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/amass).
+Run \fBamass \-\-help\fR (or \fBamass \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+amass enum -passive -d example.com
+.EE
+.RE
+.PP
+.RS
+.EX
+amass intel -org 'Example Corp'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

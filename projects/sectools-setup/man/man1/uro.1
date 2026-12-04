@@ -1,0 +1,19 @@
+.TH "URO" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+uro \- declutter and deduplicate URL lists for security testing
+.SH SYNOPSIS
+.B uro [OPTIONS]
+.SH DESCRIPTION
+Uro filters noisy, repetitive, or static\-asset URLs from recon output (such as gau/waybackurls/katana) to focus fuzzing and scanning.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/uro).
+Run \fBuro \-\-help\fR (or \fBuro \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+cat urls.txt | uro > clean_urls.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

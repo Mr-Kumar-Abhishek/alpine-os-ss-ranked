@@ -1,0 +1,34 @@
+.TH "NUCLEI" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+nuclei \- template\-based fast vulnerability scanner
+.SH SYNOPSIS
+.B nuclei \-u URL | \-l LIST [OPTIONS]
+.SH DESCRIPTION
+Nuclei scans targets across HTTP, DNS, TCP, SSL, and network protocols using YAML community and custom vulnerability templates.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/nuclei).
+Run \fBnuclei \-\-help\fR (or \fBnuclei \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+nuclei -ut
+.EE
+.RE
+.PP
+.RS
+.EX
+nuclei -u https://target -severity medium,high,critical
+.EE
+.RE
+.PP
+.RS
+.EX
+nuclei -l live_hosts.txt -t cves/
+.EE
+.RE
+.SH FILES
+.TP
+.I ~/nuclei\-templates
+.SH SEE ALSO
+.BR sectools (7)

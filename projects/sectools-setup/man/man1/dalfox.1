@@ -1,0 +1,25 @@
+.TH "DALFOX" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+dalfox \- fast parameter analysis and XSS scanning tool
+.SH SYNOPSIS
+.B dalfox {url|file|pipe|sxss} [TARGET] [OPTIONS]
+.SH DESCRIPTION
+Dalfox analyzes URL parameters, DOM sinks, and reflection contexts to automatically discover and verify XSS vulnerabilities.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/dalfox).
+Run \fBdalfox \-\-help\fR (or \fBdalfox \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+dalfox url 'https://target/search?q=test'
+.EE
+.RE
+.PP
+.RS
+.EX
+cat urls.txt | dalfox pipe --silence
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

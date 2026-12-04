@@ -1,0 +1,19 @@
+.TH "QSREPLACE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+qsreplace \- replace query string parameter values in URLs from stdin
+.SH SYNOPSIS
+.B qsreplace [\-a] [NEW_VALUE]
+.SH DESCRIPTION
+Qsreplace accepts URLs on stdin and replaces all query parameter values with a payload or marker for fuzzing/XSS/SSRF testing.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/qsreplace).
+Run \fBqsreplace \-\-help\fR (or \fBqsreplace \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+cat urls.txt | qsreplace 'FUZZ'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,25 @@
+.TH "JOHN" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+john \- John the Ripper offline password hash cracker
+.SH SYNOPSIS
+.B john [OPTIONS] PASSWORD_FILES
+.SH DESCRIPTION
+John the Ripper audits password strength by cracking Unix crypt, NTLM, Kerberos, ZIP, SSH key, and hundreds of other hash formats.
+.PP
+Installed via: Alpine apk (/usr/bin/john).
+Run \fBjohn \-\-help\fR (or \fBjohn \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+john --wordlist=/usr/share/wordlists/seclists/Passwords/Common-Credentials/10-million-password-list-top-10000.txt hashes.txt
+.EE
+.RE
+.PP
+.RS
+.EX
+john --show hashes.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

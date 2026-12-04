@@ -1,0 +1,28 @@
+.TH "PROXYCHAINS4" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+proxychains4 \- redirect TCP connections through SOCKS4, SOCKS5, or HTTP proxies
+.SH SYNOPSIS
+.B proxychains4 [\-f CONFIG] COMMAND [ARGS...]
+.SH DESCRIPTION
+ProxyChains\-NG forces dynamically linked applications to route TCP connections through chained SOCKS/HTTP proxies (e.g. Tor or SSH/Chisel).
+.PP
+Installed via: Alpine apk (/usr/bin/proxychains4).
+Run \fBproxychains4 \-\-help\fR (or \fBproxychains4 \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+proxychains4 nmap -sT -Pn 10.10.10.10
+.EE
+.RE
+.PP
+.RS
+.EX
+proxychains4 -q curl https://ifconfig.me
+.EE
+.RE
+.SH FILES
+.TP
+.I /etc/proxychains/proxychains.conf
+.SH SEE ALSO
+.BR sectools (7)

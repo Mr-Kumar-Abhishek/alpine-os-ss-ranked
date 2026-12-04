@@ -1,0 +1,25 @@
+.TH "XXD" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+xxd \- make a hex dump of a file or convert a hex dump back to binary
+.SH SYNOPSIS
+.B xxd [OPTIONS] [INFILE [OUTFILE]]
+.SH DESCRIPTION
+Xxd creates hex dumps of binary files, generates C include arrays, and reverses hex dumps back into binary payloads.
+.PP
+Installed via: Alpine apk (/usr/bin/xxd).
+Run \fBxxd \-\-help\fR (or \fBxxd \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+xxd -l 64 binary
+.EE
+.RE
+.PP
+.RS
+.EX
+echo '414243' | xxd -r -p
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

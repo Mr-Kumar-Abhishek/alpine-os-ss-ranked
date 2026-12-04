@@ -1,0 +1,19 @@
+.TH "SOPS" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+sops \- Secrets OPerationS editor for encrypted YAML, JSON, ENV, and INI files
+.SH SYNOPSIS
+.B sops [OPTIONS] FILE
+.SH DESCRIPTION
+SOPS encrypts values in structured configuration files using age, PGP, AWS KMS, GCP KMS, or Azure Key Vault.
+.PP
+Installed via: Alpine apk (/usr/bin/sops).
+Run \fBsops \-\-help\fR (or \fBsops \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+sops --encrypt --age <PUBKEY> secrets.yaml > secrets.enc.yaml
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

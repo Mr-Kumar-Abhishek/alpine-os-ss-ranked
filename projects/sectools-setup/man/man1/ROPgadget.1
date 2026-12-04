@@ -1,0 +1,25 @@
+.TH "ROPGADGET" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+ROPgadget \- search ELF/PE/Mach\-O binaries for Return\-Oriented Programming gadgets
+.SH SYNOPSIS
+.B ROPgadget \-\-binary FILE [OPTIONS]
+.SH DESCRIPTION
+ROPgadget locates ROP/JOP/SYS gadgets inside binaries across x86, x64, ARM, and AArch64 architectures and can generate ROP chains.
+.PP
+Installed via: Alpine apk (/usr/bin/ROPgadget).
+Run \fBROPgadget \-\-help\fR (or \fBROPgadget \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+ROPgadget --binary ./target
+.EE
+.RE
+.PP
+.RS
+.EX
+ROPgadget --binary ./target --ropchain
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,22 @@
+.TH "MSFRPCD" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+msfrpcd \- Metasploit Framework RPC daemon
+.SH SYNOPSIS
+.B msfrpcd \-P PASSWORD [OPTIONS]
+.SH DESCRIPTION
+Msfrpcd starts the Metasploit MessagePack RPC service allowing external clients and automation tools to control msfconsole.
+.PP
+Installed via: Metasploit Framework (/opt/sectools/metasploit\-framework, wrapper /usr/local/bin/msfrpcd).
+Run \fBmsfrpcd \-\-help\fR (or \fBmsfrpcd \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+msfrpcd -P secret -a 127.0.0.1 -p 55553
+.EE
+.RE
+.SH FILES
+.TP
+.I /opt/sectools/metasploit\-framework
+.SH SEE ALSO
+.BR sectools (7)

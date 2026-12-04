@@ -1,0 +1,25 @@
+.TH "SMBCLIENT" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+smbclient \- FTP\-like client to access SMB/CIFS shares on Windows and Samba
+.SH SYNOPSIS
+.B smbclient //SERVER/SHARE | \-L SERVER [OPTIONS]
+.SH DESCRIPTION
+Smbclient lists and interacts with SMB/CIFS shares, supporting anonymous null sessions, domain credentials, and file transfer.
+.PP
+Installed via: Alpine apk / samba\-client (/usr/bin/smbclient).
+Run \fBsmbclient \-\-help\fR (or \fBsmbclient \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+smbclient -L //10.0.0.10 -N
+.EE
+.RE
+.PP
+.RS
+.EX
+smbclient //10.0.0.10/Share -U user
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

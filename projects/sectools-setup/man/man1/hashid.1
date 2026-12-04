@@ -1,0 +1,19 @@
+.TH "HASHID" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+hashid \- identify different types of cryptographic and password hashes
+.SH SYNOPSIS
+.B hashid [OPTIONS] HASH_OR_FILE
+.SH DESCRIPTION
+HashID analyzes hash length, character set, and prefix signatures to identify candidate hash algorithms and John/Hashcat modes.
+.PP
+Installed via: Python venv (/opt/sectools/venv/bin/hashid).
+Run \fBhashid \-\-help\fR (or \fBhashid \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+hashid -m -j '$6$rounds=5000$...'
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

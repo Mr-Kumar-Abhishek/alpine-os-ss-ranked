@@ -1,0 +1,49 @@
+.TH APK-UPGRADE-ALL 8 "2026-12-03" "Alpine Security Tools" "System Administration"
+.SH NAME
+apk-upgrade-all \- upgrade all Alpine apk packages and all manually installed security tools in one command
+.SH SYNOPSIS
+.B apk-upgrade-all
+[\fIARGS\fR...]
+.SH DESCRIPTION
+.B apk-upgrade-all
+is a direct symlink to
+.BR sectools-upgrade (8)
+that upgrades Alpine Linux
+.B apk
+packages together with all manually installed (non-apk) security tools, wordlists,
+and Nuclei templates in a single pass.
+.PP
+Unlike running
+.B sudo apk upgrade
+alone (which only triggers
+.I /etc/apk/commit_hooks.d/90-sectools-upgrade
+when at least one Alpine package has an update),
+.B apk-upgrade-all
+always runs both
+.B apk update && apk upgrade
+and every manual upgrade layer configured in
+.IR /etc/conf.d/sectools-upgrade .
+.SH EXAMPLES
+.PP
+.RS
+.EX
+apk-upgrade-all
+apk-upgrade-all status
+apk-upgrade-all manual
+apk-upgrade-all lynis trivy nuclei
+.EE
+.RE
+.SH FILES
+.TP
+.I /usr/local/bin/apk-upgrade-all
+Symlink to
+.IR /home/userland/projects/sectools-setup/sectools-upgrade.sh .
+.TP
+.I /etc/conf.d/sectools-upgrade
+Upgrade configuration file (see
+.BR sectools-upgrade.conf (5)).
+.SH SEE ALSO
+.BR sectools-upgrade (8),
+.BR sectools-upgrade.conf (5),
+.BR 90-sectools-upgrade (8),
+.BR sectools (7)

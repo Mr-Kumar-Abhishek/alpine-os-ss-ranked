@@ -1,0 +1,96 @@
+.TH SECTOOLS-UPGRADE.CONF 5 "2026-12-03" "Alpine Security Tools" "File Formats"
+.SH NAME
+sectools-upgrade.conf \- configuration and release-tracking files for sectools-upgrade and its Alpine apk commit hook
+.SH SYNOPSIS
+.I /etc/conf.d/sectools-upgrade
+.br
+.I /opt/sectools/.release-versions
+.SH DESCRIPTION
+.I /etc/conf.d/sectools-upgrade
+is a POSIX shell configuration file sourced by
+.BR sectools-upgrade (8),
+.BR apk-upgrade-all (8),
+and the Alpine
+.B apk-tools
+post-commit hook
+.BR 90-sectools-upgrade (8).
+.SH CONFIGURATION VARIABLES
+.TP
+.B HOOK_ENABLED
+Set to
+.B "1"
+to automatically upgrade manual installations after
+.B apk upgrade
+commits package changes, or
+.B "0"
+to disable the hook. Can also be toggled with
+.BR "sectools-upgrade hook enable|disable" .
+.TP
+.B HOOK_MODE
+Controls how
+.I /etc/apk/commit_hooks.d/90-sectools-upgrade
+invokes manual upgrades:
+.RS
+.TP
+.B foreground
+Runs
+.B sectools-upgrade manual
+inline right after
+.B apk upgrade
+commits (default).
+.TP
+.B background
+Detaches via
+.BR setsid (1)
+and appends output to
+.BR LOG_FILE .
+.RE
+.TP
+.B MANUAL_LAYERS
+Space-separated list of manual upgrade layers executed by
+.B sectools-upgrade manual
+and by the
+.B apk
+post-commit hook. Default:
+.EX
+lynis trivy aide chkrootkit rkhunter clamav git wordlists go python ruby metasploit nuclei man
+.EE
+.TP
+.B LOG_FILE
+Path to the persistent upgrade log (default:
+.IR /var/log/sectools-upgrade.log ).
+.TP
+.B LOCK_FILE
+Exclusive
+.BR flock (1)
+lock preventing concurrent upgrade runs (default:
+.IR /var/run/sectools-upgrade.lock ).
+.TP
+.B TOOLS_USER
+Unprivileged user account owning
+.I /opt/sectools
+and Nuclei templates (default:
+.BR userland ).
+.TP
+.B TOOLS_HOME
+Home directory for
+.B TOOLS_USER
+(default:
+.IR /home/userland ).
+.TP
+.B SECTOOLS_DIR
+Base directory containing Go, Python venv, Metasploit, Git tools, and wordlists (default:
+.IR /opt/sectools ).
+.SH RELEASE TRACKING FILE (/opt/sectools/.release-versions)
+A simple
+.I key=value
+file storing the currently installed GitHub release tag (e.g.,
+.BR gh_nuclei=v3.11.1 )
+for prebuilt ARM64 release binaries so
+.B sectools-upgrade go
+skips unchanged releases immediately.
+.SH SEE ALSO
+.BR sectools-upgrade (8),
+.BR apk-upgrade-all (8),
+.BR 90-sectools-upgrade (8),
+.BR sectools (7)

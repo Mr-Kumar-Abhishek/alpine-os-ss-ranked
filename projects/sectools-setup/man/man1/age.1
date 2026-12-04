@@ -1,0 +1,25 @@
+.TH "AGE" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+age \- simple, modern, and secure file encryption tool
+.SH SYNOPSIS
+.B age [\-r RECIPIENT | \-p] [\-o OUTPUT] [INPUT]  |  age \-d [\-i KEY] [INPUT]
+.SH DESCRIPTION
+Age encrypts and decrypts files with small explicit keys, passphrases, or SSH keys without legacy PGP complexity.
+.PP
+Installed via: Alpine apk (/usr/bin/age).
+Run \fBage \-\-help\fR (or \fBage \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+age-keygen -o key.txt
+.EE
+.RE
+.PP
+.RS
+.EX
+age -r age1... -o secret.age secret.txt
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

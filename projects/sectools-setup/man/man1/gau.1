@@ -1,0 +1,25 @@
+.TH "GAU" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+gau \- fetch known URLs from AlienVault OTX, Wayback Machine, Common Crawl, and URLScan
+.SH SYNOPSIS
+.B gau [OPTIONS] [DOMAIN...]
+.SH DESCRIPTION
+GetAllUrls (gau) pulls archived URLs for target domains from public threat intelligence and web archive sources.
+.PP
+Installed via: Go binary (/opt/sectools/go/bin/gau).
+Run \fBgau \-\-help\fR (or \fBgau \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+gau example.com
+.EE
+.RE
+.PP
+.RS
+.EX
+echo example.com | gau --threads 5 --blacklist png,jpg,css
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

@@ -1,0 +1,19 @@
+.TH "WEBSOCAT" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+websocat \- netcat/curl\-like CLI client and server for WebSockets
+.SH SYNOPSIS
+.B websocat [OPTIONS] ADDR1 [ADDR2]
+.SH DESCRIPTION
+Websocat connects to WebSocket servers, listens for WebSocket connections, and bridges WebSockets with TCP/stdio for API and pentest work.
+.PP
+Installed via: Alpine apk (/usr/bin/websocat).
+Run \fBwebsocat \-\-help\fR (or \fBwebsocat \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+websocat wss://echo.websocket.events
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

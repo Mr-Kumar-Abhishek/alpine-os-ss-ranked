@@ -1,0 +1,19 @@
+.TH "FFUF" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+ffuf \- fast web fuzzer written in Go
+.SH SYNOPSIS
+.B ffuf \-u URL/FUZZ \-w WORDLIST [OPTIONS]
+.SH DESCRIPTION
+Fuzz Faster U Fool (ffuf) is a high\-speed HTTP fuzzer for directory discovery, vhost enumeration, parameter fuzzing, and header brute\-forcing.
+.PP
+Installed via: Alpine apk (/usr/bin/ffuf).
+Run \fBffuf \-\-help\fR (or \fBffuf \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+ffuf -u http://target/FUZZ -w /usr/share/wordlists/seclists/Discovery/Web-Content/common.txt -mc 200,301,302
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

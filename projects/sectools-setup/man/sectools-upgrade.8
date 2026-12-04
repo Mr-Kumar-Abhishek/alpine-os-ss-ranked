@@ -1,0 +1,116 @@
+.TH SECTOOLS-UPGRADE 8 "2026-12-03" "Alpine Security Tools" "System Administration"
+.SH NAME
+sectools-upgrade \- unified upgrader and Alpine apk commit hook for all manual security tool installations
+.SH SYNOPSIS
+.B sectools-upgrade
+[\fBall\fR|\fBmanual\fR|\fBstatus\fR|\fB--check\fR|\fBhook\fR {\fBstatus\fR|\fBenable\fR|\fBdisable\fR}|\fILAYER\fR...]
+.br
+.B apk-upgrade-all
+[\fIARGS\fR...]
+.SH DESCRIPTION
+.B sectools-upgrade
+keeps both Alpine Linux
+.B apk
+packages and every manually installed (non-apk) security tool up to date through a
+single unified interface and a native
+.BR apk (8)
+post-commit hook at
+.IR /etc/apk/commit_hooks.d/90-sectools-upgrade .
+.PP
+When
+.B sudo apk upgrade
+commits Alpine package upgrades, the post-commit hook automatically invokes
+.B sectools-upgrade manual
+(skipping
+.B apk add
+and
+.B apk del
+transactions so ordinary package installations remain fast). Because
+.B apk
+only executes commit hooks when an Alpine transaction modifies at least one package,
+run
+.B sectools-upgrade
+(or
+.BR apk-upgrade-all )
+directly whenever you want to guarantee both Alpine packages and all manual tools
+are upgraded in one pass.
+.SH COMMANDS
+.TP
+.B all
+Run
+.B apk update && apk upgrade
+followed by all configured manual installation layers (default when invoked with no arguments).
+.TP
+.B manual
+Upgrade all manually installed tools without running
+.BR apk .
+.TP
+.BR status ", " --check
+Read-only audit showing Alpine version, hook status, installed versions/commits of every
+manual tool, and pending
+.B apk upgrade --simulate
+output.
+.TP
+.B hook {status|enable|disable}
+Inspect or toggle
+.B HOOK_ENABLED
+in
+.IR /etc/conf.d/sectools-upgrade .
+.SH LAYERS
+Individual layers can be passed in any order:
+.BR apk ,
+.BR lynis ,
+.BR trivy ,
+.BR aide ,
+.BR chkrootkit ,
+.BR rkhunter ,
+.BR clamav ,
+.BR git ,
+.BR wordlists ,
+.BR go ,
+.BR python ,
+.BR ruby ,
+.BR metasploit ,
+.BR nuclei ,
+.BR man .
+.SH FILES
+.TP
+.I /etc/conf.d/sectools-upgrade
+Configuration controlling
+.BR HOOK_ENABLED ,
+.BR HOOK_MODE
+.RB ( foreground
+or
+.BR background ),
+and
+.BR MANUAL_LAYERS .
+.TP
+.I /etc/apk/commit_hooks.d/90-sectools-upgrade
+Native
+.B apk-tools
+post-commit hook executed on
+.B apk upgrade
+transactions.
+.TP
+.I /opt/sectools/.release-versions
+Tracks installed GitHub release tags for prebuilt ARM64 binaries to skip unnecessary re-downloads.
+.TP
+.I /var/log/sectools-upgrade.log
+Upgrade log file.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+sectools-upgrade status
+sectools-upgrade all
+sectools-upgrade lynis trivy nuclei
+sectools-upgrade hook disable
+.EE
+.RE
+.SH SEE ALSO
+.BR apk-upgrade-all (8),
+.BR sectools-upgrade.conf (5),
+.BR 90-sectools-upgrade (8),
+.BR sectools (7),
+.BR file-watch-scanner (8),
+.BR gitea (8)

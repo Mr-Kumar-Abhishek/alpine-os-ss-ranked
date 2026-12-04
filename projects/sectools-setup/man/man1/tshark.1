@@ -1,0 +1,25 @@
+.TH "TSHARK" 1 "2026-12-03" "Alpine Security Tools" "User Commands"
+.SH NAME
+tshark \- terminal\-based Wireshark network protocol analyzer
+.SH SYNOPSIS
+.B tshark [OPTIONS]
+.SH DESCRIPTION
+TShark captures live packet data or reads pcap/pcapng files and decodes hundreds of network protocols with Wireshark display filters.
+.PP
+Installed via: Alpine apk (/usr/bin/tshark).
+Run \fBtshark \-\-help\fR (or \fBtshark \-h\fR) for the complete list of flags and subcommands.
+.SH EXAMPLES
+.PP
+.RS
+.EX
+tshark -r capture.pcap -Y 'http.request'
+.EE
+.RE
+.PP
+.RS
+.EX
+sudo tshark -i any -w out.pcap
+.EE
+.RE
+.SH SEE ALSO
+.BR sectools (7)

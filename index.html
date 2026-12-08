@@ -557,7 +557,7 @@
             <li><code>/etc/gitea/app.ini</code> secrets replaced with <code>REPLACE_ME_*</code> placeholders</li>
             <li><code>scripts/restore.sh</code> auto-generates fresh cryptographic Gitea secrets via <code>openssl rand</code></li>
             <li><code>ANTIGRAVITY_CONVERSATION_ID</code> stripped from sanitized <code>.bashrc</code></li>
-            <li>Verified <strong>0</strong> forbidden path hits across <code>189,379</code> tar entries</li>
+            <li>Verified <strong>0</strong> forbidden path hits across <code>185,155</code> SquashFS entries (<code>/home/userland</code> strictly <code>Documents/</code>, <code>.bashrc</code>, <code>.bash_profile</code>; <code>/root</code> empty)</li>
             <li>Verified SHA-256 checksums published in <code>SHA256SUMS.txt</code></li>
           </ul>
         </div>
@@ -568,7 +568,7 @@
   <section id="restore">
     <div class="container">
       <h2>How to Restore</h2>
-      <p class="sub">Choose between a ready-to-extract full rootfs snapshot (including 4.6 GiB <code>/opt/sectools</code>) or a clean reproducible build from Git.</p>
+      <p class="sub">Choose between the bootable UEFI ARM64 ISO (<code>v2.0-iso</code>, containing the full <code>/live/filesystem.squashfs</code> with 4.6 GiB <code>/opt/sectools</code>) or a clean reproducible build from Git.</p>
       <div class="tab-row">
         <button class="rtab active" data-rtab="rootfs">Option A: Bootable UEFI ARM64 ISO (v2.0-iso)</button>
         <button class="rtab" data-rtab="git">Option B: Reproducible Git + restore.sh</button>
@@ -620,7 +620,30 @@ sudo sh scripts/restore.sh --with-sectools</pre>
         $$
       </div>
 
-      <h3>A. COCOMO 81 &amp; COCOMO II Estimates (Code, Scripts &amp; Configs Only)</h3>
+      <h3>A. Updated SLOC Breakdown (<code>v2.0-iso</code> &amp; Deduplicated Portfolio)</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th class="num">Files</th>
+              <th class="num">Total Lines</th>
+              <th class="num">Blank</th>
+              <th class="num">Comments</th>
+              <th class="num">All Text SLOC</th>
+              <th class="num">Code/Script/Config SLOC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>alpine-tui-desktop</code> (standalone)</td><td class="num">19</td><td class="num">5,091</td><td class="num">411</td><td class="num">71</td><td class="num">4,609</td><td class="num">4,067</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (deduplicated unique)</td><td class="num">134</td><td class="num">12,259</td><td class="num">572</td><td class="num">1,512</td><td class="num">10,175</td><td class="num">3,554</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (full raw repo)</td><td class="num">252</td><td class="num">25,120</td><td class="num">1,345</td><td class="num">1,586</td><td class="num">22,189</td><td class="num">7,621</td></tr>
+            <tr class="highlight"><td>Combined Deduplicated Portfolio</td><td class="num">153</td><td class="num">17,350</td><td class="num">983</td><td class="num">1,583</td><td class="num">14,784</td><td class="num">7,621</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. COCOMO 81 &amp; COCOMO II Estimates (Code, Scripts &amp; Configs Only)</h3>
       <div class="table-responsive">
         <table>
           <thead>
@@ -646,7 +669,31 @@ sudo sh scripts/restore.sh --with-sectools</pre>
         </table>
       </div>
 
-      <h3>B. Direct Spend (Pro LLM + 2-Laptop Depreciation) vs. COCOMO 81 Semi-Detached</h3>
+      <h3>C. All Tracked Text COCOMO Estimates (Including Man Pages, Docs &amp; Manifests)</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th class="num">$K$ ($\mathrm{KSLOC}$)</th>
+              <th>Model</th>
+              <th class="num">Effort $E$ ($\mathrm{PM}$)</th>
+              <th class="num">Schedule $T$ ($\mathrm{mo}$)</th>
+              <th class="num">Team $P$</th>
+              <th class="num">Est. Cost (USD)</th>
+              <th class="num">Est. Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">10.175</td><td>COCOMO 81 Semi-Detached</td><td class="num">40.32</td><td class="num">9.12</td><td class="num">4.42</td><td class="num">453,931</td><td class="num">3,85,84,135</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (full raw)</td><td class="num">22.189</td><td>COCOMO 81 Semi-Detached</td><td class="num">96.56</td><td class="num">12.38</td><td class="num">7.80</td><td class="num">1,086,991</td><td class="num">9,23,94,235</td></tr>
+            <tr class="highlight"><td>Combined Deduplicated Portfolio</td><td class="num">14.784</td><td>COCOMO 81 Semi-Detached</td><td class="num">61.28</td><td class="num">10.56</td><td class="num">5.80</td><td class="num">689,793</td><td class="num">5,86,32,405</td></tr>
+            <tr><td>Combined Deduplicated Portfolio</td><td class="num">14.784</td><td>COCOMO II Nominal</td><td class="num">56.85</td><td class="num">13.26</td><td class="num">4.29</td><td class="num">640,026</td><td class="num">5,44,02,210</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>D. Direct Spend (Pro LLM + 2-Laptop Depreciation) vs. COCOMO 81 Semi-Detached</h3>
       <div class="table-responsive">
         <table>
           <thead>

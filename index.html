@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>alpine-os-ss-ranked — Hardened Alpine Linux 3.24.4 Cybersecurity &amp; Dev Workstation</title>
-  <meta name="description" content="Sanitized Alpine Linux 3.24.4 (aarch64/musl) workstation: 870 APK packages, native C11 TUI desktop, 4-layer Kali/Parrot CLI security toolkit, real-time ClamAV/rkhunter daemon, local Gitea forge, and full rootfs snapshot." />
+  <meta name="description" content="Sanitized Alpine Linux 3.24.4 (aarch64/musl) workstation: 995 APK packages, native C11 TUI desktop, 4-layer Kali/Parrot CLI security toolkit, real-time ClamAV/rkhunter daemon, local Gitea forge, and bootable UEFI ARM64 ISO." />
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
@@ -456,8 +456,8 @@
     <div class="container">
       <div class="badge-row">
         <span class="badge">Alpine Linux 3.24.4 • aarch64 / musl</span>
-        <span class="badge mint">189,379 Audited Entries • 0 Leaked Secrets</span>
-        <span class="badge amber">Git LFS + v1.0-snapshot Release (3.08 GiB zstd)</span>
+        <span class="badge mint">185,155 Audited Entries • Clean Home • 0 Leaked Secrets</span>
+        <span class="badge amber">Git LFS + v2.0-iso Bootable UEFI ARM64 ISO (3.32 GiB)</span>
       </div>
       <h1><span>alpine-os-ss-ranked</span> — Hardened TUI Cybersecurity &amp; Dev OS</h1>
       <p class="lead">
@@ -466,17 +466,17 @@
         offline local Gitea forge, polyglot compilers, and 95+ custom <code>man-db</code> pages.
       </p>
       <div class="cta-row">
-        <a class="btn primary" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v1.0-snapshot">Download v1.0-snapshot RootFS (3.08 GiB)</a>
+        <a class="btn primary" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v2.0-iso">Download v2.0-iso Bootable ISO (3.32 GiB)</a>
         <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">Browse Git Repository</a>
         <a class="btn" href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">Explore os-desktop TUI →</a>
       </div>
 
       <div class="stats">
-        <div class="stat"><div class="stat-val">870</div><div class="stat-lbl">Installed APK Packages (263 world)</div></div>
-        <div class="stat"><div class="stat-val">3.08 GiB</div><div class="stat-lbl">zstd RootFS (7.15 GiB raw)</div></div>
+        <div class="stat"><div class="stat-val">995</div><div class="stat-lbl">Installed APK Packages (270 world)</div></div>
+        <div class="stat"><div class="stat-val">3.32 GiB</div><div class="stat-lbl">Bootable UEFI ISO (7.82 GiB raw)</div></div>
         <div class="stat"><div class="stat-val">95+</div><div class="stat-lbl">Custom man-db Pages (1/5/7/8)</div></div>
         <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">SSH Keys, Tokens or agy Files</div></div>
-        <div class="stat"><div class="stat-val">~793x</div><div class="stat-lbl">Direct Cost Leverage vs. COCOMO</div></div>
+        <div class="stat"><div class="stat-val">~866x</div><div class="stat-lbl">Direct Cost Leverage vs. COCOMO</div></div>
       </div>
     </div>
   </header>
@@ -489,7 +489,7 @@
         <table>
           <thead><tr><th>Dimension</th><th>Regular Alpine Linux (Stock Base)</th><th><code>alpine-os-ss-ranked</code> (This OS)</th></tr></thead>
           <tbody>
-            <tr><td><strong>Footprint &amp; Packages</strong></td><td>~8 MB rootfs, ~15–20 base packages</td><td><strong>7.15 GiB</strong> rootfs (3.08 GiB zstd), <strong>870 APK packages</strong> (263 explicit in <code>apk-world</code>)</td></tr>
+            <tr><td><strong>Footprint &amp; Packages</strong></td><td>~8 MB rootfs, ~15–20 base packages</td><td><strong>7.82 GiB</strong> rootfs (3.28 GiB zstd SquashFS in 3.32 GiB bootable <code>.iso</code>), <strong>995 APK packages</strong> (270 explicit in <code>apk-world</code>)</td></tr>
             <tr><td><strong>User Interface</strong></td><td>Plain BusyBox <code>ash</code> prompt; no desktop or TUI</td><td>Native C11 <strong><code>os-desktop</code></strong> TUI (<code>libncursesw</code>/<code>libpanelw</code>) auto-launching on Bash login with 8 workspaces + POSIX PTY</td></tr>
             <tr><td><strong>Hardening &amp; Defense</strong></td><td>Minimal base, default <code>umask 022</code>, no FIM/AV/IDS, no module blacklists</td><td><strong><code>umask 027</code></strong>, SHA-512 password policy, core dumps disabled, kernel modules blacklisted, <strong>AIDE</strong> SHA-256/512, <strong>Lynis</strong>, <strong>Trivy</strong>, <strong>ClamAV</strong>, <strong>rkhunter</strong>, <strong>chkrootkit</strong></td></tr>
             <tr><td><strong>Real-Time Malware Watch</strong></td><td>None</td><td>OpenRC <strong><code>file-watch-scanner</code></strong> daemon (<code>inotifywait</code>) scanning every newly created file with premature-termination resilience</td></tr>
@@ -527,7 +527,7 @@
   <section id="hardening">
     <div class="container">
       <h2>Hardening Controls &amp; Public Sanitization Guarantee</h2>
-      <p class="sub">Audited across all <strong>189,379</strong> archive entries and all tracked repository files before public release.</p>
+      <p class="sub">Audited across all <strong>185,155</strong> SquashFS rootfs entries and all tracked repository files before public release (<code>/home/userland</code> strictly allowlisted to empty <code>Documents/</code>, <code>.bashrc</code>, and <code>.bash_profile</code>; <code>/root</code> empty).</p>
       <div class="grid grid-cards">
         <div class="card">
           <h4>System Hardening (/etc)</h4>
@@ -570,23 +570,25 @@
       <h2>How to Restore</h2>
       <p class="sub">Choose between a ready-to-extract full rootfs snapshot (including 4.6 GiB <code>/opt/sectools</code>) or a clean reproducible build from Git.</p>
       <div class="tab-row">
-        <button class="rtab active" data-rtab="rootfs">Option A: Full RootFS Snapshot (v1.0-snapshot)</button>
+        <button class="rtab active" data-rtab="rootfs">Option A: Bootable UEFI ARM64 ISO (v2.0-iso)</button>
         <button class="rtab" data-rtab="git">Option B: Reproducible Git + restore.sh</button>
       </div>
       <div id="pane-rootfs" class="code-wrap">
         <button class="copy-btn" data-copy="cmd-rootfs">Copy</button>
-        <pre id="cmd-rootfs"># 1. Download all v1.0-snapshot assets via gh CLI
-gh release download v1.0-snapshot --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked
+        <pre id="cmd-rootfs"># 1. Download all v2.0-iso assets via gh CLI
+gh release download v2.0-iso --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked
 
-# 2. Verify SHA-256 checksums
+# 2. Recombine split parts into the full bootable .iso &amp; verify SHA-256 checksums
+cat alpine-os-ss-ranked-v2.0-aarch64.iso.part* &gt; alpine-os-ss-ranked-v2.0-aarch64.iso
 sha256sum -c SHA256SUMS.txt
 
-# 3. Recombine split archive and extract into target rootfs
-mkdir -p /path/to/new-rootfs
-cat alpine-os-ss-ranked-rootfs.tar.zst.part* | zstd -d | sudo tar --numeric-owner -xpf - -C /path/to/new-rootfs
+# 3a. Boot in a UEFI ARM64 VM (QEMU / UTM / KVM):
+qemu-system-aarch64 -M virt -cpu cortex-a72 -m 4096 -nographic \
+  -bios /usr/share/AAVMF/AAVMF_CODE.fd -cdrom alpine-os-ss-ranked-v2.0-aarch64.iso
 
-# 4. Set fresh local passwords (since /etc/shadow is intentionally excluded)
-#    and regenerate SSH host keys / Gitea secrets if needed</pre>
+# 3b. Or extract the SquashFS rootfs for UserLAnd / chroot / proot:
+xorriso -osirrox on -indev alpine-os-ss-ranked-v2.0-aarch64.iso -extract /live/filesystem.squashfs ./filesystem.squashfs
+sudo unsquashfs -d /path/to/new-rootfs ./filesystem.squashfs</pre>
       </div>
       <div id="pane-git" class="code-wrap hidden">
         <button class="copy-btn" data-copy="cmd-git">Copy</button>
@@ -634,12 +636,12 @@ sudo sh scripts/restore.sh --with-sectools</pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">2.979</td><td>COCOMO 81 Organic</td><td class="num">7.55</td><td class="num">5.39</td><td class="num">1.40</td><td class="num">84,999</td><td class="num">72,24,915</td></tr>
-            <tr class="highlight"><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">2.979</td><td>COCOMO 81 Semi-Detached</td><td class="num">10.19</td><td class="num">5.63</td><td class="num">1.81</td><td class="num">114,686</td><td class="num">97,48,310</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">2.979</td><td>COCOMO II Nominal</td><td class="num">9.77</td><td class="num">7.57</td><td class="num">1.29</td><td class="num">109,929</td><td class="num">93,43,965</td></tr>
-            <tr><td>Combined Deduplicated Portfolio</td><td class="num">7.046</td><td>COCOMO 81 Organic</td><td class="num">18.64</td><td class="num">7.60</td><td class="num">2.45</td><td class="num">209,885</td><td class="num">1,78,40,225</td></tr>
-            <tr class="highlight"><td>Combined Deduplicated Portfolio</td><td class="num">7.046</td><td>COCOMO 81 Semi-Detached</td><td class="num">26.72</td><td class="num">7.89</td><td class="num">3.38</td><td class="num">300,779</td><td class="num">2,55,66,215</td></tr>
-            <tr><td>Combined Deduplicated Portfolio</td><td class="num">7.046</td><td>COCOMO II Nominal</td><td class="num">25.17</td><td class="num">10.23</td><td class="num">2.46</td><td class="num">283,309</td><td class="num">2,40,81,265</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.554</td><td>COCOMO 81 Organic</td><td class="num">9.09</td><td class="num">5.78</td><td class="num">1.57</td><td class="num">102,305</td><td class="num">86,95,925</td></tr>
+            <tr class="highlight"><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.554</td><td>COCOMO 81 Semi-Detached</td><td class="num">12.41</td><td class="num">6.04</td><td class="num">2.06</td><td class="num">139,751</td><td class="num">1,18,78,835</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.554</td><td>COCOMO II Nominal</td><td class="num">11.86</td><td class="num">8.06</td><td class="num">1.47</td><td class="num">133,476</td><td class="num">1,13,45,460</td></tr>
+            <tr><td>Combined Deduplicated Portfolio</td><td class="num">7.621</td><td>COCOMO 81 Organic</td><td class="num">20.25</td><td class="num">7.84</td><td class="num">2.58</td><td class="num">227,905</td><td class="num">1,93,71,925</td></tr>
+            <tr class="highlight"><td>Combined Deduplicated Portfolio</td><td class="num">7.621</td><td>COCOMO 81 Semi-Detached</td><td class="num">29.17</td><td class="num">8.14</td><td class="num">3.58</td><td class="num">328,401</td><td class="num">2,79,14,085</td></tr>
+            <tr><td>Combined Deduplicated Portfolio</td><td class="num">7.621</td><td>COCOMO II Nominal</td><td class="num">27.43</td><td class="num">10.52</td><td class="num">2.61</td><td class="num">308,835</td><td class="num">2,62,50,975</td></tr>
           </tbody>
         </table>
       </div>
@@ -659,11 +661,11 @@ sudo sh scripts/restore.sh --with-sectools</pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique, 1-mo, 42.3% share)</td><td class="num">12,684</td><td class="num">939</td><td class="num">13,623</td><td class="num">160</td><td class="num">716x</td><td class="num">99.86%</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique, 5.63-mo COCOMO sched.)</td><td class="num">12,684</td><td class="num">12,511</td><td class="num">25,195</td><td class="num">296</td><td class="num">387x</td><td class="num">99.74%</td></tr>
-            <tr class="highlight"><td>Combined — 1-Month Actual Sprint</td><td class="num">30,000</td><td class="num">2,222</td><td class="num">32,222</td><td class="num">379</td><td class="num">793x</td><td class="num">99.87%</td></tr>
-            <tr><td>Combined — COCOMO Schedule (7.89 mo)</td><td class="num">30,000</td><td class="num">17,533</td><td class="num">47,533</td><td class="num">559</td><td class="num">538x</td><td class="num">99.81%</td></tr>
-            <tr><td>Combined — Full 100% CapEx Upper Bound</td><td class="num">30,000</td><td class="num">80,000</td><td class="num">1,10,000</td><td class="num">1,294</td><td class="num">232x</td><td class="num">99.57%</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique, 1-mo, 46.6% share)</td><td class="num">13,990</td><td class="num">1,036</td><td class="num">15,026</td><td class="num">177</td><td class="num">791x</td><td class="num">99.87%</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique, 6.04-mo COCOMO sched.)</td><td class="num">13,990</td><td class="num">13,415</td><td class="num">27,405</td><td class="num">322</td><td class="num">433x</td><td class="num">99.77%</td></tr>
+            <tr class="highlight"><td>Combined — 1-Month Actual Sprint</td><td class="num">30,000</td><td class="num">2,222</td><td class="num">32,222</td><td class="num">379</td><td class="num">866x</td><td class="num">99.88%</td></tr>
+            <tr><td>Combined — COCOMO Schedule (8.14 mo)</td><td class="num">30,000</td><td class="num">18,091</td><td class="num">48,091</td><td class="num">566</td><td class="num">580x</td><td class="num">99.83%</td></tr>
+            <tr><td>Combined — Full 100% CapEx Upper Bound</td><td class="num">30,000</td><td class="num">80,000</td><td class="num">1,10,000</td><td class="num">1,294</td><td class="num">254x</td><td class="num">99.61%</td></tr>
           </tbody>
         </table>
       </div>
@@ -676,7 +678,7 @@ sudo sh scripts/restore.sh --with-sectools</pre>
       <div>Built &amp; published by <strong>Abhishek Kumar</strong> (<code>mr.kumar.abhishek@outlook.in</code>)</div>
       <div>
         <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">GitHub Repo</a> ·
-        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v1.0-snapshot">v1.0-snapshot Release</a> ·
+        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v2.0-iso">v2.0-iso Release</a> ·
         <a href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">alpine-tui-desktop</a>
       </div>
     </div>

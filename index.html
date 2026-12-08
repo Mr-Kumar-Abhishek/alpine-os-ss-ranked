@@ -444,6 +444,7 @@
         <a href="#contrast">vs. Stock Alpine</a>
         <a href="#toolkit">SecTools</a>
         <a href="#hardening">Hardening</a>
+        <a href="#releases">Releases</a>
         <a href="#restore">Restore</a>
         <a href="#cocomo">COCOMO</a>
         <a href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">os-desktop</a>
@@ -561,6 +562,84 @@
             <li>Verified SHA-256 checksums published in <code>SHA256SUMS.txt</code></li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="releases">
+    <div class="container">
+      <h2>Releases — <code>v2.0-iso</code> (Latest)</h2>
+      <p class="sub">Sanitized, bootable UEFI <code>aarch64</code> ISO 9660 / Rock Ridge / Joliet image of Alpine Linux 3.24.4 (<code>ALPINE_SS_OS</code>) — split into two GitHub-compatible parts with full SHA-256 verification.</p>
+
+      <div class="badge-row" style="margin-bottom:1rem;">
+        <span class="badge mint">Latest Release: v2.0-iso</span>
+        <span class="badge">3.32 GiB Bootable ISO (3.28 GiB zstd SquashFS)</span>
+        <span class="badge amber">UEFI ARM64 • El Torito • Live OverlayFS</span>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset / Image</th>
+              <th class="num">Size</th>
+              <th>SHA-256 Digest</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>alpine-os-ss-ranked-v2.0-aarch64.iso.part00</code></td>
+              <td class="num">1.76 GiB</td>
+              <td><code>b107679ca5a284013c83a655af3fcfa8e6f711fb507eb69f58ec262787658acb</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v2.0-iso/alpine-os-ss-ranked-v2.0-aarch64.iso.part00">Download</a></td>
+            </tr>
+            <tr>
+              <td><code>alpine-os-ss-ranked-v2.0-aarch64.iso.part01</code></td>
+              <td class="num">1.57 GiB</td>
+              <td><code>8269a1150371805d326acbacfc631438da5ba8bfa37bb9821f5d060a6dff3acc</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v2.0-iso/alpine-os-ss-ranked-v2.0-aarch64.iso.part01">Download</a></td>
+            </tr>
+            <tr>
+              <td><code>SHA256SUMS.txt</code></td>
+              <td class="num">323 B</td>
+              <td><code>fedfe4ab8740099d28bb30208a6724b89a5bba72b9fad4c53432270f48a68ea3</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v2.0-iso/SHA256SUMS.txt">Download</a></td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>Reassembled:</strong> <code>alpine-os-ss-ranked-v2.0-aarch64.iso</code></td>
+              <td class="num"><strong>3.32 GiB</strong></td>
+              <td><code>501d73411bef2e77b76b78c6ae2625898b34d01b1bed4c78eb6fcc44bd9baf72</code></td>
+              <td><code>cat ...part* &gt; ...iso</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cards" style="margin-top:1.25rem;">
+        <div class="card">
+          <h4>ISO Structure (<code>ALPINE_SS_OS</code>)</h4>
+          <ul>
+            <li><code>/boot/vmlinuz-virt</code> — Alpine Linux <code>7.3.7-1-virt</code> (<code>aarch64</code>) kernel</li>
+            <li><code>/boot/initramfs-live</code> — Live ISO9660 + SquashFS + OverlayFS initramfs (51 modules)</li>
+            <li><code>/EFI/BOOT/BOOTAA64.EFI</code> &amp; <code>/boot/grub/efiboot.img</code> — UEFI ARM64 GRUB 2.16</li>
+            <li><code>/live/filesystem.squashfs</code> — 3.28 GiB zstd SquashFS (995 APK packages, <code>os-desktop</code>, <code>/opt/sectools</code>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Verified Clean-Home Audit</h4>
+          <ul>
+            <li><strong><code>/home/userland</code> (5 entries only):</strong> empty <code>Documents/</code>, sanitized <code>.bashrc</code> (with <code>os-desktop</code> login autostart), and <code>.bash_profile</code></li>
+            <li><strong><code>/root</code>:</strong> strictly empty directory (0 files)</li>
+            <li><strong>0 forbidden paths</strong> across all <code>185,155</code> SquashFS entries</li>
+            <li>System helper scripts relocated under <code>/usr/local/lib/alpine-os/</code> &amp; <code>/etc/searchsploit_rc</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-row" style="margin-top:1.25rem;">
+        <a class="btn primary" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v2.0-iso">Open v2.0-iso on GitHub Releases</a>
+        <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases">View All Releases</a>
       </div>
     </div>
   </section>

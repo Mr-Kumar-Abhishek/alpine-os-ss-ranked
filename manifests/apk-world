@@ -34,6 +34,7 @@ cadaver
 cadaver-doc
 capstone
 cargo
+chromium
 clamav
 clamav-db
 clamav-doc
@@ -48,6 +49,7 @@ diffutils
 dnsenum
 dnsenum-doc
 dnsrecon
+dosfstools
 dropbear
 elfutils
 elfutils-doc
@@ -76,6 +78,7 @@ github-cli-bash-completion
 github-cli-doc
 gmp-dev
 go
+grub-efi
 htop
 htop-doc
 httpie
@@ -107,6 +110,7 @@ libtool
 libxml2-dev
 libxslt-dev
 linux-headers
+linux-virt
 lsof
 lsof-doc
 ltrace
@@ -118,6 +122,7 @@ masscan
 masscan-doc
 mesa-gl
 mitmproxy
+mtools
 mtr
 mtr-doc
 mtree-portable
@@ -206,6 +211,7 @@ socat-doc
 socat-scripts
 sops
 sqlite-dev
+squashfs-tools
 sshpass
 sshpass-doc
 sslscan
@@ -250,6 +256,7 @@ wireless-tools-doc
 x11vnc
 xh
 xh-doc
+xorriso
 xsetroot
 xterm
 xvfb

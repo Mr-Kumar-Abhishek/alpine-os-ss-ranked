@@ -2,18 +2,24 @@
 # Create a sanitized, full-OS rootfs tar.zst archive (chunked into <= 1800 MiB
 # parts if needed for GitHub Release asset limits).
 #
-# Uses Python 3 tarfile (PAX format) streamed into zstd so it works reliably on
-# BusyBox Alpine without requiring GNU tar, preserves symlinks/hardlinks/modes,
-# enforces strict path exclusions, and injects sanitized overlays in-memory.
+# Enforces a strict clean-home allowlist:
+#   - /home/userland contains ONLY an empty Documents/ directory, sanitized
+#     .bashrc, and .bash_profile (no projects, caches, keys, or tool configs).
+#   - /root is strictly empty.
+#   - Custom OS helper scripts (realtime-scanner, gitea-tools, sectools-setup)
+#     are placed in /usr/local/lib/alpine-os so all /usr/local/bin symlinks
+#     and OpenRC services work cleanly with an empty home directory.
 set -eu
 
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+REPO_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 OUT_DIR="${1:-/tmp/alpine-os-snapshot}"
 ARCHIVE_BASE="alpine-os-ss-ranked-rootfs.tar.zst"
 CHUNK_SIZE="1800M"
 
 mkdir -p "$OUT_DIR"
 
-python3 - "$OUT_DIR/$ARCHIVE_BASE" <<'PYEOF'
+python3 - "$OUT_DIR/$ARCHIVE_BASE" "$REPO_DIR" <<'PYEOF'
 import io
 import os
 import re
@@ -23,56 +29,55 @@ import sys
 import tarfile
 
 out_path = sys.argv[1]
+repo_dir = sys.argv[2]
 
-# Only archive real Alpine Linux OS directories (never Android/virtual mounts)
-TOP_DIRS = ["bin", "etc", "home", "lib", "media", "opt", "root", "sbin", "srv", "usr", "var"]
+# Only archive real Alpine Linux OS directories (never /home, /root, or Android/virtual mounts)
+TOP_DIRS = ["bin", "boot", "etc", "lib", "media", "opt", "sbin", "srv", "usr", "var"]
+
 EMPTY_STUB_DIRS = [
-    ("dev", 0o755),
-    ("mnt", 0o755),
-    ("proc", 0o555),
-    ("run", 0o755),
-    ("sys", 0o555),
-    ("tmp", 0o1777),
-    ("var/log", 0o755),
-    ("var/tmp", 0o1777),
-    ("var/cache/apk", 0o755),
-    ("var/lib/gitea/db", 0o750),
-    ("var/lib/gitea/data", 0o750),
+    ("dev", 0o755, 0, 0),
+    ("mnt", 0o755, 0, 0),
+    ("proc", 0o555, 0, 0),
+    ("run", 0o755, 0, 0),
+    ("sys", 0o555, 0, 0),
+    ("tmp", 0o1777, 0, 0),
+    ("root", 0o700, 0, 0),
+    ("home", 0o755, 0, 0),
+    ("home/userland", 0o750, 2000, 2000),
+    ("home/userland/Documents", 0o750, 2000, 2000),
+    ("var/log", 0o755, 0, 0),
+    ("var/tmp", 0o1777, 0, 0),
+    ("var/cache/apk", 0o755, 0, 0),
+    ("var/quarantine", 0o700, 0, 0),
+    ("var/lib/gitea/db", 0o750, 0, 0),
+    ("var/lib/gitea/data", 0o750, 0, 0),
+    ("var/lib/gitea/git", 0o750, 0, 0),
 ]
 
-# Exact relative paths (no leading slash) excluded completely (including descendants)
 EXCLUDED_PREFIXES = (
     "etc/shadow",
     "etc/shadow-",
     "etc/gshadow",
     "etc/gshadow-",
     "etc/gitea/app.ini",
-    "var/lib/gitea/db/",
-    "var/lib/gitea/data/",
-    "var/log/",
-    "var/cache/apk/",
-    "var/tmp/",
-    "home/userland/.ssh",
-    "home/userland/.gemini",
-    "home/userland/.local/bin/agy",
-    "home/userland/.local/state/gh",
-    "home/userland/.config/antigravity",
-    "home/userland/.config/gh",
-    "home/userland/.config/subfinder/uuid.txt",
-    "home/userland/.cache/",
-    "home/userland/.bash_history",
-    "home/userland/.bashrc",
-    "home/userland/.msf4/logs/",
-    "home/userland/.msf4/history",
-    "home/userland/scopedStorage",
-    "home/userland/sdcard",
-    "home/userland/projects/alpine-os-ss-ranked",
-    "root/.ssh",
-    "root/.bash_history",
-    "root/.cache/",
+    "etc/conf.d/file-watch-scanner",
+    "etc/init.d/file-watch-scanner",
+    "etc/searchsploit_rc",
+    "var/lib/gitea/db",
+    "var/lib/gitea/data",
+    "var/lib/gitea/git",
+    "var/log",
+    "var/cache/apk",
+    "var/tmp",
+    "var/quarantine",
+    "usr/local/lib/alpine-os",
+    "usr/local/bin/file-watch-scanner",
+    "usr/local/bin/gitea-new-project",
+    "usr/local/bin/sectools-upgrade",
+    "usr/local/bin/apk-upgrade-all",
 )
 
-# Forbidden basename patterns anywhere under /etc/dropbear, /etc/ssh, /home, /root
+
 def is_excluded(relpath: str) -> bool:
     for pref in EXCLUDED_PREFIXES:
         if pref.endswith("/"):
@@ -83,20 +88,9 @@ def is_excluded(relpath: str) -> bool:
                 return True
 
     base = os.path.basename(relpath)
-    if relpath.startswith("home/userland/.local/bin/") and base.startswith("agy"):
-        return True
     if relpath.startswith("etc/dropbear/") and "_host_key" in base:
         return True
     if relpath.startswith("etc/ssh/") and "_key" in base:
-        return True
-    if (relpath.startswith("home/") or relpath.startswith("root/")) and (
-        base in ("authorized_keys", "known_hosts")
-        or base.startswith("id_rsa")
-        or base.startswith("id_ed25519")
-        or base.startswith("id_ecdsa")
-        or base.startswith("id_dsa")
-        or base.endswith("_history")
-    ):
         return True
     return False
 
@@ -112,10 +106,16 @@ for key in ("SECRET_KEY", "INTERNAL_TOKEN", "JWT_SECRET", "LFS_JWT_SECRET"):
         flags=re.MULTILINE,
     )
 
-with open("/home/userland/.bashrc", "r", encoding="utf-8") as f:
-    bashrc = "".join(
-        line for line in f if "ANTIGRAVITY_CONVERSATION_ID" not in line
-    )
+with open(os.path.join(repo_dir, "home/.bashrc"), "r", encoding="utf-8") as f:
+    bashrc = f.read()
+with open(os.path.join(repo_dir, "home/.bash_profile"), "r", encoding="utf-8") as f:
+    bash_profile = f.read()
+with open(os.path.join(repo_dir, "etc/conf.d/file-watch-scanner"), "r", encoding="utf-8") as f:
+    fws_confd = f.read()
+with open(os.path.join(repo_dir, "etc/init.d/file-watch-scanner"), "r", encoding="utf-8") as f:
+    fws_initd = f.read()
+with open(os.path.join(repo_dir, "etc/searchsploit_rc"), "r", encoding="utf-8") as f:
+    searchsploit_rc = f.read()
 
 zstd = subprocess.Popen(
     ["zstd", "-T4", "-3", "-f", "-o", out_path],
@@ -129,6 +129,16 @@ error_count = 0
 
 try:
     with tarfile.open(fileobj=zstd.stdin, mode="w|", format=tarfile.PAX_FORMAT) as tf:
+        def add_dir(arcname: str, mode: int, uid: int = 0, gid: int = 0):
+            ti = tarfile.TarInfo(name=arcname)
+            ti.type = tarfile.DIRTYPE
+            ti.mode = mode
+            ti.uid = uid
+            ti.gid = gid
+            ti.uname = ""
+            ti.gname = ""
+            tf.addfile(ti)
+
         def add_bytes(arcname: str, data: bytes, mode: int, uid: int = 0, gid: int = 0):
             ti = tarfile.TarInfo(name=arcname)
             ti.size = len(data)
@@ -139,16 +149,38 @@ try:
             ti.gname = ""
             tf.addfile(ti, io.BytesIO(data))
 
-        # Add empty mountpoint stub directories
-        for d, mode in EMPTY_STUB_DIRS:
-            ti = tarfile.TarInfo(name=d)
-            ti.type = tarfile.DIRTYPE
-            ti.mode = mode
+        def add_symlink(arcname: str, target: str):
+            ti = tarfile.TarInfo(name=arcname)
+            ti.type = tarfile.SYMTYPE
+            ti.linkname = target
+            ti.mode = 0o777
             ti.uid = 0
             ti.gid = 0
             ti.uname = ""
             ti.gname = ""
             tf.addfile(ti)
+
+        def add_tree(src_root: str, dst_rel: str):
+            global file_count
+            for dirpath, dirnames, filenames in os.walk(src_root):
+                dirnames[:] = sorted(d for d in dirnames if d not in (".git", "__pycache__"))
+                rel = os.path.relpath(dirpath, src_root)
+                arc_dir = dst_rel if rel == "." else f"{dst_rel}/{rel}"
+                add_dir(arc_dir, 0o755, 0, 0)
+                file_count += 1
+                for fname in sorted(filenames):
+                    if fname.endswith((".o", ".pyc")):
+                        continue
+                    full = os.path.join(dirpath, fname)
+                    st = os.lstat(full)
+                    arc = f"{arc_dir}/{fname}"
+                    if stat.S_ISLNK(st.st_mode):
+                        add_symlink(arc, os.readlink(full))
+                    elif stat.S_ISREG(st.st_mode):
+                        with open(full, "rb") as fp:
+                            data = fp.read()
+                        add_bytes(arc, data, stat.S_IMODE(st.st_mode), 0, 0)
+                    file_count += 1
 
         def walk_and_add(full_path: str, rel_path: str):
             global file_count, skipped_count, error_count
@@ -191,10 +223,7 @@ try:
                     error_count += 1
                     return
                 for name in entries:
-                    walk_and_add(
-                        os.path.join(full_path, name),
-                        f"{rel_path}/{name}",
-                    )
+                    walk_and_add(os.path.join(full_path, name), f"{rel_path}/{name}")
                 return
 
             if stat.S_ISREG(mode):
@@ -223,9 +252,25 @@ try:
             if os.path.exists(full):
                 walk_and_add(full, top)
 
-        # Inject sanitized overrides
+        for d, mode, uid, gid in EMPTY_STUB_DIRS:
+            add_dir(d, mode, uid, gid)
+
+        # Inject sanitized system configs & clean home terminal configuration only
         add_bytes("etc/gitea/app.ini", gitea_ini.encode("utf-8"), 0o600, 0, 0)
+        add_bytes("etc/conf.d/file-watch-scanner", fws_confd.encode("utf-8"), 0o644, 0, 0)
+        add_bytes("etc/init.d/file-watch-scanner", fws_initd.encode("utf-8"), 0o755, 0, 0)
+        add_bytes("etc/searchsploit_rc", searchsploit_rc.encode("utf-8"), 0o644, 0, 0)
         add_bytes("home/userland/.bashrc", bashrc.encode("utf-8"), 0o644, 2000, 2000)
+        add_bytes("home/userland/.bash_profile", bash_profile.encode("utf-8"), 0o644, 2000, 2000)
+
+        # Install system helper scripts in /usr/local/lib/alpine-os and point /usr/local/bin symlinks there
+        add_dir("usr/local/lib/alpine-os", 0o755, 0, 0)
+        for proj in ("realtime-scanner", "gitea-tools", "sectools-setup"):
+            add_tree(os.path.join(repo_dir, "projects", proj), f"usr/local/lib/alpine-os/{proj}")
+        add_symlink("usr/local/bin/file-watch-scanner", "/usr/local/lib/alpine-os/realtime-scanner/file-watch-scanner.sh")
+        add_symlink("usr/local/bin/gitea-new-project", "/usr/local/lib/alpine-os/gitea-tools/gitea-new-project.sh")
+        add_symlink("usr/local/bin/sectools-upgrade", "/usr/local/lib/alpine-os/sectools-setup/sectools-upgrade.sh")
+        add_symlink("usr/local/bin/apk-upgrade-all", "/usr/local/lib/alpine-os/sectools-setup/sectools-upgrade.sh")
 finally:
     zstd.stdin.close()
     rc = zstd.wait()
@@ -238,7 +283,6 @@ PYEOF
 SIZE_BYTES="$(wc -c < "$OUT_DIR/$ARCHIVE_BASE")"
 echo "==> Archive created: $OUT_DIR/$ARCHIVE_BASE ($SIZE_BYTES bytes)"
 
-# GitHub Releases allows max 2 GiB per file; split into 1800 MiB chunks if > 1.85 GiB
 MAX_SINGLE=1986422374
 if [ "$SIZE_BYTES" -gt "$MAX_SINGLE" ]; then
     echo "==> Splitting archive into $CHUNK_SIZE parts for GitHub Release compatibility..."

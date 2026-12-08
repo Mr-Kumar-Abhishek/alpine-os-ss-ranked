@@ -57,6 +57,7 @@ cp "$REPO_DIR/etc/gitconfig" /etc/gitconfig
 cp "$REPO_DIR/etc/aide/aide.conf" /etc/aide/aide.conf
 cp "$REPO_DIR/etc/rkhunter.conf" /etc/rkhunter.conf
 chmod 600 /etc/rkhunter.conf
+cp "$REPO_DIR/etc/searchsploit_rc" /etc/searchsploit_rc
 
 install -m 755 "$REPO_DIR/etc/apk/commit_hooks.d/90-sectools-upgrade" /etc/apk/commit_hooks.d/90-sectools-upgrade
 cp "$REPO_DIR/etc/conf.d/file-watch-scanner" /etc/conf.d/file-watch-scanner
@@ -80,28 +81,27 @@ if [ ! -f /etc/gitea/app.ini ]; then
     chmod 600 /etc/gitea/app.ini
 fi
 
-# 3. User dotfiles and desktop config
-echo "==> [3/7] Installing dotfiles into $TARGET_HOME"
-install -d "$TARGET_HOME/.config" "$TARGET_HOME/projects"
+# 3. Clean user home (empty Documents/ + terminal configuration only)
+echo "==> [3/7] Installing terminal dotfiles and empty Documents/ into $TARGET_HOME"
+install -d -m 750 "$TARGET_HOME/Documents"
 cp "$REPO_DIR/home/.bashrc" "$TARGET_HOME/.bashrc"
 cp "$REPO_DIR/home/.bash_profile" "$TARGET_HOME/.bash_profile"
-cp "$REPO_DIR/home/.config/os-desktop.conf" "$TARGET_HOME/.config/os-desktop.conf"
-cp "$REPO_DIR/home/.searchsploit_rc" "$TARGET_HOME/.searchsploit_rc"
 
-# 4. Projects
-echo "==> [4/7] Restoring custom projects into $TARGET_HOME/projects"
-for proj in alpine-tui-desktop realtime-scanner gitea-tools sectools-setup; do
+# 4. System helper scripts under /usr/local/lib/alpine-os (keeps $TARGET_HOME clean)
+echo "==> [4/7] Installing custom OS scripts into /usr/local/lib/alpine-os"
+install -d /usr/local/lib/alpine-os
+for proj in realtime-scanner gitea-tools sectools-setup; do
     if [ -d "$REPO_DIR/projects/$proj" ]; then
-        rm -rf "$TARGET_HOME/projects/$proj"
-        cp -a "$REPO_DIR/projects/$proj" "$TARGET_HOME/projects/$proj"
+        rm -rf "/usr/local/lib/alpine-os/$proj"
+        cp -a "$REPO_DIR/projects/$proj" "/usr/local/lib/alpine-os/$proj"
     fi
 done
 
 # 5. Build/install os-desktop and install custom binaries
 echo "==> [5/7] Installing custom binaries into /usr/local/bin"
 install -d /usr/local/bin /usr/local/share/man
-if [ -f "$TARGET_HOME/projects/alpine-tui-desktop/Makefile" ] && command -v cc >/dev/null 2>&1; then
-    make -C "$TARGET_HOME/projects/alpine-tui-desktop" clean all install || true
+if [ -f "$REPO_DIR/projects/alpine-tui-desktop/Makefile" ] && command -v cc >/dev/null 2>&1; then
+    make -C "$REPO_DIR/projects/alpine-tui-desktop" clean all install || true
 fi
 for bin in trivy aide rkhunter; do
     if [ -f "$REPO_DIR/binaries/$bin" ]; then
@@ -111,9 +111,10 @@ done
 if [ -f "$REPO_DIR/binaries/chkrootkit-wrapper" ]; then
     install -m 755 "$REPO_DIR/binaries/chkrootkit-wrapper" /usr/local/bin/chkrootkit
 fi
-ln -sf "$TARGET_HOME/projects/realtime-scanner/file-watch-scanner.sh" /usr/local/bin/file-watch-scanner
-ln -sf "$TARGET_HOME/projects/gitea-tools/gitea-new-project.sh" /usr/local/bin/gitea-new-project
-ln -sf "$TARGET_HOME/projects/sectools-setup/sectools-upgrade.sh" /usr/local/bin/sectools-upgrade
+ln -sf /usr/local/lib/alpine-os/realtime-scanner/file-watch-scanner.sh /usr/local/bin/file-watch-scanner
+ln -sf /usr/local/lib/alpine-os/gitea-tools/gitea-new-project.sh /usr/local/bin/gitea-new-project
+ln -sf /usr/local/lib/alpine-os/sectools-setup/sectools-upgrade.sh /usr/local/bin/sectools-upgrade
+ln -sf /usr/local/lib/alpine-os/sectools-setup/sectools-upgrade.sh /usr/local/bin/apk-upgrade-all
 
 # 6. Man pages
 echo "==> [6/7] Installing custom man pages and updating mandb"
@@ -123,17 +124,16 @@ command -v mandb >/dev/null 2>&1 && mandb -q || true
 # 7. Optional full /opt/sectools installation
 if [ "$WITH_SECTOOLS" -eq 1 ]; then
     echo "==> [7/7] Running sectools-setup installers (--with-sectools)"
-    sh "$TARGET_HOME/projects/sectools-setup/install-go-tools.sh"
-    sh "$TARGET_HOME/projects/sectools-setup/install-python-tools.sh"
-    sh "$TARGET_HOME/projects/sectools-setup/install-ruby-git-tools.sh"
+    sh /usr/local/lib/alpine-os/sectools-setup/install-go-tools.sh
+    sh /usr/local/lib/alpine-os/sectools-setup/install-python-tools.sh
+    sh /usr/local/lib/alpine-os/sectools-setup/install-ruby-git-tools.sh
 else
     echo "==> [7/7] Skipping /opt/sectools rebuild (pass --with-sectools to install Go/Python/Ruby security tools)"
 fi
 
 if id "$TARGET_USER" >/dev/null 2>&1; then
     chown -R "$TARGET_USER" "$TARGET_HOME/.bashrc" "$TARGET_HOME/.bash_profile" \
-        "$TARGET_HOME/.config/os-desktop.conf" "$TARGET_HOME/.searchsploit_rc" \
-        "$TARGET_HOME/projects" 2>/dev/null || true
+        "$TARGET_HOME/Documents" 2>/dev/null || true
 fi
 
-echo "==> Done! For a byte-for-byte full rootfs (including /opt/sectools), extract the v1.0-snapshot GitHub Release."
+echo "==> Done! For a full sanitized OS image (including /opt/sectools), download the latest ISO GitHub Release."

@@ -5,7 +5,7 @@ GetUserSPNs.py -> /opt/sectools/venv/bin/GetUserSPNs.py
 addcomputer.py -> /opt/sectools/venv/bin/addcomputer.py
 amass -> /opt/sectools/go/bin/amass
 anew -> /opt/sectools/go/bin/anew
-apk-upgrade-all -> /home/userland/projects/sectools-setup/sectools-upgrade.sh
+apk-upgrade-all -> /usr/local/lib/alpine-os/sectools-setup/sectools-upgrade.sh
 arjun -> /opt/sectools/venv/bin/arjun
 assetfinder -> /opt/sectools/go/bin/assetfinder
 atexec.py -> /opt/sectools/venv/bin/atexec.py
@@ -28,7 +28,7 @@ enum4linux-ng -> /opt/sectools/bin/enum4linux-ng
 esentutl.py -> /opt/sectools/venv/bin/esentutl.py
 exchanger.py -> /opt/sectools/venv/bin/exchanger.py
 fierce -> /opt/sectools/venv/bin/fierce
-file-watch-scanner -> /home/userland/projects/realtime-scanner/file-watch-scanner.sh
+file-watch-scanner -> /usr/local/lib/alpine-os/realtime-scanner/file-watch-scanner.sh
 findDelegation.py -> /opt/sectools/venv/bin/findDelegation.py
 futurize -> /opt/sectools/venv/bin/futurize
 gau -> /opt/sectools/go/bin/gau
@@ -37,7 +37,7 @@ getPac.py -> /opt/sectools/venv/bin/getPac.py
 getST.py -> /opt/sectools/venv/bin/getST.py
 getTGT.py -> /opt/sectools/venv/bin/getTGT.py
 gf -> /opt/sectools/go/bin/gf
-gitea-new-project -> /home/userland/projects/gitea-tools/gitea-new-project.sh
+gitea-new-project -> /usr/local/lib/alpine-os/gitea-tools/gitea-new-project.sh
 gitleaks -> /opt/sectools/go/bin/gitleaks
 gobuster -> /opt/sectools/go/bin/gobuster
 goldenPac.py -> /opt/sectools/venv/bin/goldenPac.py
@@ -97,7 +97,7 @@ sambaPipe.py -> /opt/sectools/venv/bin/sambaPipe.py
 samrdump.py -> /opt/sectools/venv/bin/samrdump.py
 searchsploit -> /opt/sectools/exploitdb/searchsploit
 secretsdump.py -> /opt/sectools/venv/bin/secretsdump.py
-sectools-upgrade -> /home/userland/projects/sectools-setup/sectools-upgrade.sh
+sectools-upgrade -> /usr/local/lib/alpine-os/sectools-setup/sectools-upgrade.sh
 services.py -> /opt/sectools/venv/bin/services.py
 sherlock -> /opt/sectools/venv/bin/sherlock
 smbclient.py -> /opt/sectools/venv/bin/smbclient.py

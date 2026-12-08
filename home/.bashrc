@@ -1,4 +1,4 @@
-export PATH="/home/userland/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Auto-launch Alpine OS Desktop (os-desktop) once on top-level interactive TTY login
 _os_desktop_autostart() {

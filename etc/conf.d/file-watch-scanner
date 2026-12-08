@@ -1,6 +1,6 @@
 # Configuration for /etc/init.d/file-watch-scanner
 SCANNER_BIN="/usr/local/bin/file-watch-scanner"
-CONFIG_FILE="/home/userland/projects/realtime-scanner/scanner.conf"
+CONFIG_FILE="/usr/local/lib/alpine-os/realtime-scanner/scanner.conf"
 PID_FILE="/var/run/file-watch-scanner.pid"
 INOTIFY_PID_FILE="/tmp/file-watch-scanner.inotify.pid"
 LOG_FILE="/var/log/file-watch-scanner.log"

@@ -1,9 +1,0 @@
-# Build artifacts
-*.o
-os-desktop
-
-# Editor / OS temp files
-*.swp
-*.swo
-*~
-.DS_Store

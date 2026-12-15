@@ -17,7 +17,7 @@ A native C11 full-OS terminal desktop environment for Alpine Linux built directl
 - **Arrows (`Up`/`Down`/`Left`/`Right`)**: Navigate lists, directories, categories, man sections, horizontal/vertical viewer scrolling, text-input cursors, and modal buttons.
 - **Tab / Shift-Tab**: Cycle workspaces globally; cycle buttons/fields inside modals and `[ Choose App ]`.
 - **Escape (`Esc`, 25ms fast delay)**: Close any modal/viewer immediately or clear active filters/clipboard.
-- **Ctrl shortcuts**: `Ctrl+Left`/`Right`/`PgUp`/`PgDn` (workspaces), `Ctrl+N`/`P`/`D`/`U` (move/page), `Ctrl+A` (Choose App), `Ctrl+E` (Files), `Ctrl+F` (filter/search), `Ctrl+R` (refresh), `Ctrl+K` (command palette), `Ctrl+T` (shell), `Ctrl+L` (redraw), `Ctrl+G` (help), `Ctrl+Q`/`X` (quit; XON/XOFF disabled).
+- **Ctrl shortcuts**: `Ctrl+Left`/`Right`/`PgUp`/`PgDn` (workspaces), `Ctrl+N`/`P`/`D`/`U` (move/page), `Ctrl+A` (Choose App), `Ctrl+E` (Files), `Ctrl+F` (filter/search), `Ctrl+R` (refresh), `Ctrl+K` (command palette), `Ctrl+T` (Terminal), `Ctrl+B` (suspend to bash), `Ctrl+L` (redraw), `Ctrl+G` (help), `Ctrl+Q`/`X` (quit; XON/XOFF disabled).
 - **Alt shortcuts**: `Alt+1`–`7` / `Alt+Left`/`Right` (workspaces), `Alt+Up`/`Down` (scroll preview), `Alt+A` (Choose App), `Alt+O`/`F`/`T`/`M`/`S`/`P`/`Y` (jump to workspace), `Alt+H` (help), `Alt+Q`/`X` (quit).
 
 ## Build & Install
@@ -30,11 +30,16 @@ sudo mandb -q
 ## Usage
 ```bash
 os-desktop           # Launch desktop (or: desktop-tui)
+os-desktop --resume  # Resume on the last active workspace tab
 os-desktop --files   # Start directly in the built-in File Manager
 os-desktop --man     # Start directly in the interactive man-db browser
 os-desktop --term    # Start directly in the built-in PTY Terminal
+tui                  # Return to TUI from bash (suspended, Tab 8 PTY, or top-level)
 man os-desktop       # Read full manual page
 ```
+
+## Engineering Metrics
+See [COCOMO_REPORT.md](COCOMO_REPORT.md) for the SLOC breakdown and COCOMO 81 / COCOMO II effort, schedule, and cost estimates (`4,067` code/build SLOC, `4,609` total SLOC).
 
 ## Author
 Abhishek Kumar <mr.kumar.abhishek@outlook.in>

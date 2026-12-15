@@ -88,9 +88,23 @@ def is_excluded(relpath: str) -> bool:
                 return True
 
     base = os.path.basename(relpath)
+    low = relpath.lower()
     if relpath.startswith("etc/dropbear/") and "_host_key" in base:
         return True
     if relpath.startswith("etc/ssh/") and "_key" in base:
+        return True
+    if (
+        "/.ssh" in relpath
+        or "/.gnupg" in relpath
+        or "/.gemini" in relpath
+        or relpath.startswith((".gemini", ".ssh", ".gnupg"))
+        or "antigravity-cli" in low
+        or "antigravity/brain" in low
+        or ".system_generated/logs" in low
+        or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
+        or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
+        or "gh/hosts.yml" in relpath
+    ):
         return True
     return False
 
@@ -278,6 +292,41 @@ finally:
         sys.exit(rc)
 
 print(f"Archived {file_count} entries (excluded/skipped: {skipped_count}, unreadable: {error_count})")
+PYEOF
+
+echo "==> Auditing rootfs snapshot for strict clean-home & zero-leak compliance..."
+python3 - "$OUT_DIR/$ARCHIVE_BASE" <<'PYEOF'
+import subprocess
+import sys
+
+archive_path = sys.argv[1]
+out = subprocess.check_output(["tar", "-I", "zstd", "-tf", archive_path], text=True)
+paths = [line.strip().lstrip("./").rstrip("/") for line in out.splitlines() if line.strip()]
+forbidden = []
+for p in paths:
+    low = p.lower()
+    base = p.rsplit("/", 1)[-1]
+    if (
+        p in ("etc/shadow", "etc/shadow-", "etc/gshadow", "etc/gshadow-")
+        or (p.startswith("etc/dropbear/") and "_host_key" in p)
+        or (p.startswith("etc/ssh/") and "_key" in p)
+        or "/.ssh" in p
+        or "/.gnupg" in p
+        or "/.gemini" in p
+        or "antigravity-cli" in low
+        or "antigravity/brain" in low
+        or ".system_generated/logs" in low
+        or ("antigravity" in low and not p.startswith("usr/lib/python"))
+        or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
+        or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
+        or ".bash_history" in p
+        or "gh/hosts.yml" in p
+    ):
+        forbidden.append(p)
+if forbidden:
+    print("FAIL: forbidden paths found in snapshot:", forbidden[:20], file=sys.stderr)
+    sys.exit(1)
+print(f"SNAPSHOT AUDIT PASSED: {len(paths)} entries verified, Forbidden paths: 0")
 PYEOF
 
 SIZE_BYTES="$(wc -c < "$OUT_DIR/$ARCHIVE_BASE")"

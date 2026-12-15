@@ -30,3 +30,23 @@ _os_desktop_autostart() {
 }
 _os_desktop_autostart
 unset -f _os_desktop_autostart
+
+# Return to Alpine OS Desktop (os-desktop) from bash
+tui() {
+    if [ "${OS_DESKTOP_SUSPENDED:-}" = "1" ]; then
+        exit 0
+    fi
+    if [ "${OS_DESKTOP_ACTIVE:-}" = "1" ] && [ -n "${OS_DESKTOP_PID:-}" ]; then
+        kill -USR1 "$OS_DESKTOP_PID" 2>/dev/null && return 0
+    fi
+    if command -v os-desktop >/dev/null 2>&1; then
+        OS_DESKTOP_ACTIVE=1 os-desktop --resume "$@"
+    else
+        echo "os-desktop not found in PATH" >&2
+        return 1
+    fi
+}
+alias back-tui='tui'
+if [[ $- == *i* ]] && [ -t 0 ]; then
+    bind -x '"\et": "tui"' 2>/dev/null || true
+fi

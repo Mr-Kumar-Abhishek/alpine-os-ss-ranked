@@ -22,7 +22,7 @@ set -eu
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 REPO_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 OUT_DIR="${1:-/tmp/alpine-os-iso}"
-VERSION="${2:-v2.0}"
+VERSION="${2:-v2.1}"
 REUSE_SQUASHFS="${3:-}"
 ISO_NAME="alpine-os-ss-ranked-${VERSION}-aarch64.iso"
 VOLID="ALPINE_SS_OS"
@@ -122,9 +122,23 @@ def is_excluded(relpath: str) -> bool:
             if relpath == pref or relpath.startswith(pref + "/"):
                 return True
     base = os.path.basename(relpath)
+    low = relpath.lower()
     if relpath.startswith("etc/dropbear/") and "_host_key" in base:
         return True
     if relpath.startswith("etc/ssh/") and "_key" in base:
+        return True
+    if (
+        "/.ssh" in relpath
+        or "/.gnupg" in relpath
+        or "/.gemini" in relpath
+        or relpath.startswith((".gemini", ".ssh", ".gnupg"))
+        or "antigravity-cli" in low
+        or "antigravity/brain" in low
+        or ".system_generated/logs" in low
+        or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
+        or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
+        or "gh/hosts.yml" in relpath
+    ):
         return True
     return False
 
@@ -359,17 +373,24 @@ if root_paths != expected_root:
 
 forbidden = []
 for p in paths:
+    low = p.lower()
+    base = p.rsplit("/", 1)[-1]
     if (
         p in ("etc/shadow", "etc/shadow-", "etc/gshadow", "etc/gshadow-")
         or (p.startswith("etc/dropbear/") and "_host_key" in p)
         or (p.startswith("etc/ssh/") and "_key" in p)
         or "/.ssh" in p
+        or "/.gnupg" in p
         or "/.gemini" in p
+        or "antigravity-cli" in low
+        or "antigravity/brain" in low
+        or ".system_generated/logs" in low
         or (
-            "antigravity" in p.lower()
+            "antigravity" in low
             and not p.startswith("usr/lib/python")
         )
-        or p.endswith("/agy")
+        or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
+        or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
         or ".bash_history" in p
         or "gh/hosts.yml" in p
     ):
@@ -379,9 +400,17 @@ if forbidden:
     print("FAIL: forbidden paths found:", forbidden[:20], file=sys.stderr)
     sys.exit(1)
 
+required_bins = ("usr/local/bin/os-desktop", "usr/local/bin/tui")
+path_set = set(paths)
+missing_bins = [b for b in required_bins if b not in path_set]
+if missing_bins:
+    print("FAIL: missing required TUI binaries in SquashFS:", missing_bins, file=sys.stderr)
+    sys.exit(1)
+
 print(f"AUDIT PASSED: {len(paths)} SquashFS entries verified.")
 print(f"  /home entries ({len(home_paths)}): {home_paths}")
 print(f"  /root entries ({len(root_paths)}): {root_paths}")
+print(f"  TUI binaries verified: {list(required_bins)}")
 print("  Forbidden paths: 0")
 PYEOF
 

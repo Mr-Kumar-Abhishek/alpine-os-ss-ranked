@@ -1,7 +1,7 @@
 # Build-Only Sanitization & ISO Release Runbook
 
 > **Applies to:** [scripts/make-os-iso.sh](../../scripts/make-os-iso.sh) and [scripts/make-rootfs-snapshot.sh](../../scripts/make-rootfs-snapshot.sh)  
-> **Latest Release:** [`v2.1-iso`](../../../../releases/tag/v2.1-iso)
+> **Latest Release:** [`v2.2-iso`](../../../../releases/tag/v2.2-iso)
 
 ---
 
@@ -45,7 +45,7 @@ All credential, key, `agy`, and conversation-brain exclusions **must occur stric
 
 ### 3.1 Build & Audit Sanitized UEFI ARM64 ISO
 ```bash
-./scripts/make-os-iso.sh /tmp/alpine-os-iso v2.1
+./scripts/make-os-iso.sh /tmp/alpine-os-iso v2.2
 ```
 Step `[2/5]` runs `unsquashfs` and fails the build if:
 - `/home` or `/root` deviate from the exact clean-home allowlist,
@@ -62,17 +62,17 @@ Runs an equivalent `tar -I zstd -tf` post-build audit verifying `Forbidden paths
 
 ### 3.3 Publish to GitHub Releases
 ```bash
-gh release create v2.1-iso /tmp/alpine-os-iso/alpine-os-ss-ranked-v2.1-aarch64.iso.part* /tmp/alpine-os-iso/SHA256SUMS.txt \
+gh release create v2.2-iso /tmp/alpine-os-iso/alpine-os-ss-ranked-v2.2-aarch64.iso.part* /tmp/alpine-os-iso/SHA256SUMS.txt \
   --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked \
-  --title "Alpine Linux 3.24.4 Sanitized Bootable OS ISO (v2.1-iso)"
+  --title "Alpine Linux 3.24.4 Sanitized Bootable OS ISO (v2.2-iso)"
 ```
 If a large chunk upload hits a transient `HTTP 408` timeout, resume on the draft release without rebuilding:
 ```bash
-gh release upload v2.1-iso /tmp/alpine-os-iso/SHA256SUMS.txt /tmp/alpine-os-iso/*.part* \
+gh release upload v2.2-iso /tmp/alpine-os-iso/SHA256SUMS.txt /tmp/alpine-os-iso/*.part* \
   --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked --clobber
-gh release edit v2.1-iso --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked --draft=false --latest
+gh release edit v2.2-iso --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked --draft=false --latest
 ```
-After `gh release view v2.1-iso` confirms all assets are published, clean up temporary artifacts:
+After `gh release view v2.2-iso` confirms all assets are published, clean up temporary artifacts:
 ```bash
 rm -rf /tmp/alpine-os-iso
 ```

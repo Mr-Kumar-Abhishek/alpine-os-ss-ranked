@@ -1,4 +1,4 @@
-# Return to TUI from Bash (`os-desktop` v1.3.0)
+# Return to TUI from Bash (`os-desktop` v1.3.1)
 
 > **Source:** [projects/alpine-tui-desktop](../../projects/alpine-tui-desktop) (upstream: `Mr-Kumar-Abhishek/alpine-tui-desktop`)  
 > **Tracked Binary:** `binaries/os-desktop` (Git LFS)  
@@ -8,7 +8,7 @@
 
 ## 1. Return-to-TUI Mechanisms
 
-`os-desktop` v1.3.0 supports seamless **Return to TUI from Bash** across all three shell contexts without spawning nested TUI instances, plus 6 PTY color schemes (`default`, `dracula`, `gruvbox`, `solarized`, `nord`, `cyber`), 256/TrueColor SGR, and UTF-8 block rendering for `chafa`, `timg`, and `mpv --vo=tct`:
+`os-desktop` v1.3.1 supports seamless **Return to TUI from Bash** across all three shell contexts without spawning nested TUI instances, plus 6 PTY color schemes (`default`, `dracula`, `gruvbox`, `solarized`, `nord`, `cyber`), 256/TrueColor SGR, and UTF-8 block rendering for `chafa`, `timg`, and `mpv --vo=tct`:
 
 | Context | How User Leaves TUI | How User Returns to TUI | Mechanism |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | **Top-Level Login Bash** | Quit (`q`, `Ctrl+Q`, `F10`) | Type `tui`, `back-tui`, `Alt+T`, or `os-desktop --resume` | Clean exit writes active tab (`1–8`) to `/tmp/os-desktop-<uid>.last-tab`; `--resume` restores it |
 
 ### Key Implementation Files
-- [src/desktop.h](../../projects/alpine-tui-desktop/src/desktop.h) — `APP_VERSION "1.3.0"`, `last_non_term_tab`, `pty_exit_return`, `ui_drop_to_bash()`
+- [src/desktop.h](../../projects/alpine-tui-desktop/src/desktop.h) — `APP_VERSION "1.3.1"`, `last_non_term_tab`, `pty_exit_return`, `ui_drop_to_bash()`
 - [src/ui.c](../../projects/alpine-tui-desktop/src/ui.c) — `ui_drop_to_bash()` and updated help overlay
 - [src/main.c](../../projects/alpine-tui-desktop/src/main.c) — `SIGUSR1` handler, `OS_DESKTOP_PID`, `--resume`, `--no-pty-exit-return`, `/tmp/os-desktop-<uid>.last-tab`, `Ctrl+B` / `:bash`
 - [src/view_terminal.c](../../projects/alpine-tui-desktop/src/view_terminal.c) — Tab 8 embedded PTY bash exit-to-TUI detection (`term_pty_exited()`, auto-return on `exit`/`Ctrl+D`)
@@ -35,7 +35,7 @@ make clean && make && make install
 python3 -m unittest tests/test_tui_return.py -v
 ```
 [tests/test_tui_return.py](../../projects/alpine-tui-desktop/tests/test_tui_return.py) spawns `os-desktop` in a real POSIX PTY (`pty.openpty()`) and runs 11 tests verifying:
-1. `--version` (`1.3.0`) and `--help` (`--resume`, `Ctrl+B`, `--no-pty-exit-return`, `--scheme`)
+1. `--version` (`1.3.1`) and `--help` (`--resume`, `Ctrl+B`, `--no-pty-exit-return`, `--scheme`)
 2. `Ctrl+B` suspend → `tui` resume → `Ctrl+Q` clean exit + `.last-tab` persistence
 3. `os-desktop --term` → `/usr/local/bin/tui` inside Tab 8 PTY → `SIGUSR1` return (`Returned to TUI from bash`)
 4. Tab 8 PTY bash `exit` / `Ctrl+D` auto-return to previous TUI workspace and `--no-pty-exit-return` (`[EXITED]`) mode

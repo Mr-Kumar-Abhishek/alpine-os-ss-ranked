@@ -13,6 +13,7 @@ _os_desktop_autostart() {
     [ -z "${OS_DESKTOP_ACTIVE:-}" ] || return 0
     [ -z "${OS_DESKTOP_STARTED:-}" ] || return 0
     [ -z "${TMUX:-}" ] || return 0
+    [ -z "${STY:-}" ] || return 0
     [ -z "${NO_DESKTOP:-}" ] || return 0
     [ ! -f "$HOME/.no-desktop" ] || return 0
     [ "${SHLVL:-1}" -le 1 ] || return 0

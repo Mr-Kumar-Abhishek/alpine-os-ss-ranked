@@ -4,7 +4,7 @@ Complete sanitized copy of a heavily customized **Alpine Linux 3.24.4 (`aarch64`
 
 Published in two synchronized forms:
 1. A **browsable, reproducible Git repository** (configs, manifests, custom projects, man pages, restoration scripts, ISO builder, and Git LFS binaries).
-2. A **bootable UEFI `aarch64` sanitized OS ISO** (`3.32 GiB` ISO 9660 / Rock Ridge / Joliet containing `linux-virt` + live OverlayFS initramfs + zstd SquashFS of `185,135` rootfs entries) attached to **[GitHub Release `v2.1-iso`](../../releases/tag/v2.1-iso)**.
+2. A **bootable UEFI `aarch64` sanitized OS ISO** (`3.32 GiB` ISO 9660 / Rock Ridge / Joliet containing `linux-virt` + live OverlayFS initramfs + zstd SquashFS of `185,135` rootfs entries) attached to **[GitHub Release `v2.2-iso`](../../releases/tag/v2.2-iso)**.
 
 ---
 
@@ -23,7 +23,7 @@ Stock Alpine Linux (`alpine-minirootfs`) ships ~15–20 packages with BusyBox `a
 | **Version Control & Forge** | None | `git`, system-wide **`git-lfs`**, **`gh` CLI (`2.97.0`)**, plus a local loopback-only **Gitea** forge (`127.0.0.1:3000`) with LFS and helper scripts |
 | **Offline Documentation** | Omitted by default (no `man` binary or pages) | Full **`man-db`** index, `-doc` packages across installed tools, plus **95+ custom authored/generated man pages** (`sections 1, 5, 7, 8`) browsable inside `os-desktop --man` |
 | **Upgrade & Maintenance** | Manual `apk upgrade` only | Unified **`sectools-upgrade` / `apk-upgrade-all`** + automatic **`90-sectools-upgrade`** APK commit hook upgrading Go/Python/Ruby/Git/AV/Nuclei/wordlists alongside `apk` |
-| **Reproducibility & Portability** | Ad-hoc manual state | Reproducible Git repo ([`scripts/restore.sh`](scripts/restore.sh) + Git LFS binaries) **and** bootable UEFI `aarch64` ISO (`v2.1-iso` via [`scripts/make-os-iso.sh`](scripts/make-os-iso.sh)) |
+| **Reproducibility & Portability** | Ad-hoc manual state | Reproducible Git repo ([`scripts/restore.sh`](scripts/restore.sh) + Git LFS binaries) **and** bootable UEFI `aarch64` ISO (`v2.2-iso` via [`scripts/make-os-iso.sh`](scripts/make-os-iso.sh)) |
 
 ---
 
@@ -76,7 +76,7 @@ Orchestrated by [`projects/sectools-setup`](projects/sectools-setup) across four
 
 | Path | Contents |
 | :--- | :--- |
-| [`docs/developer/`](docs/developer/README.md) | Engineering documentation: build-only key/`agy`/brain sanitization policy, ISO release runbook, and `os-desktop` v1.3.0 Return-to-TUI & PTY guide |
+| [`docs/developer/`](docs/developer/README.md) | Engineering documentation: build-only key/`agy`/brain sanitization policy, ISO release runbook, and `os-desktop` v1.3.1 Return-to-TUI & PTY guide |
 | [`manifests/`](manifests/) | `os-release`, `apk-world`, `apk-repositories`, full `apk-installed.txt` (995 packages), `usr-local-symlinks.txt` |
 | [`etc/`](etc/) | System hardening configs, AIDE & `rkhunter` configs, `searchsploit_rc`, OpenRC `init.d`/`conf.d`, APK commit hook, `gitconfig`, sanitized Gitea `app.ini.template` |
 | [`home/`](home/) | Sanitized terminal configuration only: `.bashrc` (with `os-desktop` autostart) and `.bash_profile` |

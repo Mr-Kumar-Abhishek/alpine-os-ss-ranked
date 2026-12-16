@@ -7,5 +7,5 @@ Engineering governance, build-only sanitization rules, and desktop TUI integrati
 | # | Document | Scope |
 |---|---|---|
 | 01 | [01-BUILD-AND-SANITIZATION.md](./01-BUILD-AND-SANITIZATION.md) | **Build-only** key, `agy`, and conversation brain sanitization policy (live host OS untouched), ISO/rootfs build runbook, SquashFS audit gate, and GitHub Release publishing |
-| 02 | [02-TUI-RETURN-FROM-BASH.md](./02-TUI-RETURN-FROM-BASH.md) | `os-desktop` v1.1.0 Return-to-TUI-from-Bash architecture (`Ctrl+B`, `SIGUSR1`, `--resume`, `tui`), shell integration, repo sync, and Python PTY TDD |
+| 02 | [02-TUI-RETURN-FROM-BASH.md](./02-TUI-RETURN-FROM-BASH.md) | `os-desktop` v1.2.0 Return-to-TUI-from-Bash architecture (`Ctrl+B`, `SIGUSR1`, PTY `exit`, `--resume`, `tui`), shell integration, repo sync, and Python PTY TDD |
 | — | [COCOMO_REPORT.md](../../COCOMO_REPORT.md) | SLOC breakdown and COCOMO 81 / COCOMO II engineering effort, schedule, and cost report |

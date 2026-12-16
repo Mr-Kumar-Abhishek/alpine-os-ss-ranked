@@ -1,8 +1,9 @@
-.TH OS-DESKTOP 1 "2026-12-03" "Alpine OS Desktop 1.0.0" "User Commands"
+.TH OS-DESKTOP 1 "2026-12-16" "Alpine OS Desktop 1.1.0" "User Commands"
 .SH NAME
-os-desktop, desktop-tui \- full-OS ncursesw/panelw desktop environment for Alpine Linux
+os-desktop, desktop-tui, tui \- full-OS ncursesw/panelw desktop environment for Alpine Linux
 .SH SYNOPSIS
 .B os-desktop
+[\fB--resume\fR]
 [\fB--files\fR]
 [\fB--man\fR]
 [\fB--term\fR]
@@ -11,6 +12,9 @@ os-desktop, desktop-tui \- full-OS ncursesw/panelw desktop environment for Alpin
 [\fB--help\fR]
 .br
 .B desktop-tui
+[\fIOPTIONS\fR]
+.br
+.B tui
 [\fIOPTIONS\fR]
 .SH DESCRIPTION
 .B os-desktop
@@ -169,7 +173,13 @@ available via
 .BR F9 / Alt+A
 (Choose App), and
 .BR F10 / Alt+Q
-(Quit). Pressing
+(Quit). Typing
+.B exit
+or pressing
+.B Ctrl+D
+inside the embedded PTY bash shell automatically returns to the previous TUI workspace (unless
+.B --no-pty-exit-return
+is passed). Pressing
 .B t
 in the File Manager opens this terminal directly in the selected directory.
 .SH GLOBAL KEYBINDINGS
@@ -268,6 +278,12 @@ browser workspace (same as
 .B --term
 Launch directly into the built-in PTY Terminal workspace (same as
 .BR "--tab 8" ).
+.TP
+.B --no-pty-exit-return
+Stay on the
+.B Terminal [EXITED]
+screen when the Tab 8 PTY bash shell exits instead of automatically returning to the previous TUI workspace (also configurable via
+.BR OS_DESKTOP_PTY_EXIT_STAY=1 ).
 .TP
 .BI --tab " N"
 Launch directly into workspace

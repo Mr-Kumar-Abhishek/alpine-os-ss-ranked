@@ -76,7 +76,7 @@ Orchestrated by [`projects/sectools-setup`](projects/sectools-setup) across four
 
 | Path | Contents |
 | :--- | :--- |
-| [`docs/developer/`](docs/developer/README.md) | Engineering documentation: build-only key/`agy`/brain sanitization policy, ISO release runbook, and `os-desktop` v1.1.0 Return-to-TUI-from-Bash guide |
+| [`docs/developer/`](docs/developer/README.md) | Engineering documentation: build-only key/`agy`/brain sanitization policy, ISO release runbook, and `os-desktop` v1.2.0 Return-to-TUI-from-Bash guide |
 | [`manifests/`](manifests/) | `os-release`, `apk-world`, `apk-repositories`, full `apk-installed.txt` (995 packages), `usr-local-symlinks.txt` |
 | [`etc/`](etc/) | System hardening configs, AIDE & `rkhunter` configs, `searchsploit_rc`, OpenRC `init.d`/`conf.d`, APK commit hook, `gitconfig`, sanitized Gitea `app.ini.template` |
 | [`home/`](home/) | Sanitized terminal configuration only: `.bashrc` (with `os-desktop` autostart) and `.bash_profile` |

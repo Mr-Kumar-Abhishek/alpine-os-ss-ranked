@@ -1,4 +1,4 @@
-# Return to TUI from Bash (`os-desktop` v1.1.0)
+# Return to TUI from Bash (`os-desktop` v1.2.0)
 
 > **Source:** [projects/alpine-tui-desktop](../../projects/alpine-tui-desktop) (upstream: `Mr-Kumar-Abhishek/alpine-tui-desktop`)  
 > **Tracked Binary:** `binaries/os-desktop` (Git LFS)  
@@ -8,18 +8,19 @@
 
 ## 1. Return-to-TUI Mechanisms
 
-`os-desktop` v1.1.0 supports seamless **Return to TUI from Bash** across all three shell contexts without spawning nested TUI instances:
+`os-desktop` v1.2.0 supports seamless **Return to TUI from Bash** across all three shell contexts without spawning nested TUI instances:
 
 | Context | How User Leaves TUI | How User Returns to TUI | Mechanism |
 |---|---|---|---|
 | **Suspended Bash** | `Ctrl+B` or Command Palette `:bash` | Type `tui` or `exit` | `ui_drop_to_bash()` sets `OS_DESKTOP_SUSPENDED=1`; `tui()` in `.bashrc` runs `exit 0` and ncurses resumes on the active tab |
-| **Tab 8 Embedded PTY** | Switch to `8:Terminal` | Type `tui` | `os-desktop` exports `OS_DESKTOP_PID` and tracks `last_non_term_tab`; `tui` sends `kill -USR1 "$OS_DESKTOP_PID"` (`SIGUSR1`) to switch back to the previous workspace |
+| **Tab 8 Embedded PTY** | Switch to `8:Terminal` | Type `tui`, `exit`, or `Ctrl+D` | `os-desktop` exports `OS_DESKTOP_PID` and tracks `last_non_term_tab`; `tui` sends `SIGUSR1` to switch back, or exiting bash (`exit`/`Ctrl+D`) automatically returns to the previous workspace (unless `--no-pty-exit-return` is passed) |
 | **Top-Level Login Bash** | Quit (`q`, `Ctrl+Q`, `F10`) | Type `tui`, `back-tui`, `Alt+T`, or `os-desktop --resume` | Clean exit writes active tab (`1–8`) to `/tmp/os-desktop-<uid>.last-tab`; `--resume` restores it |
 
 ### Key Implementation Files
-- [src/desktop.h](../../projects/alpine-tui-desktop/src/desktop.h) — `APP_VERSION "1.1.0"`, `last_non_term_tab`, `ui_drop_to_bash()`
+- [src/desktop.h](../../projects/alpine-tui-desktop/src/desktop.h) — `APP_VERSION "1.2.0"`, `last_non_term_tab`, `pty_exit_return`, `ui_drop_to_bash()`
 - [src/ui.c](../../projects/alpine-tui-desktop/src/ui.c) — `ui_drop_to_bash()` and updated help overlay
-- [src/main.c](../../projects/alpine-tui-desktop/src/main.c) — `SIGUSR1` handler, `OS_DESKTOP_PID`, `--resume`, `/tmp/os-desktop-<uid>.last-tab`, `Ctrl+B` / `:bash`
+- [src/main.c](../../projects/alpine-tui-desktop/src/main.c) — `SIGUSR1` handler, `OS_DESKTOP_PID`, `--resume`, `--no-pty-exit-return`, `/tmp/os-desktop-<uid>.last-tab`, `Ctrl+B` / `:bash`
+- [src/view_terminal.c](../../projects/alpine-tui-desktop/src/view_terminal.c) — Tab 8 embedded PTY bash exit-to-TUI detection (`term_pty_exited()`, auto-return on `exit`/`Ctrl+D`)
 - [scripts/tui](../../projects/alpine-tui-desktop/scripts/tui) — standalone `/usr/local/bin/tui` fallback command installed by [Makefile](../../projects/alpine-tui-desktop/Makefile)
 - [home/.bashrc](../../home/.bashrc) — sanitized `tui()` function, `back-tui` alias, and `Alt+T` (`bind -x '"\et": "tui"'`) readline binding
 
@@ -33,11 +34,12 @@ cd /home/userland/projects/alpine-tui-desktop
 make clean && make && make install
 python3 -m unittest tests/test_tui_return.py -v
 ```
-[tests/test_tui_return.py](../../projects/alpine-tui-desktop/tests/test_tui_return.py) spawns `os-desktop` in a real POSIX PTY (`pty.openpty()`) and verifies:
-1. `--version` (`1.1.0`) and `--help` (`--resume`, `Ctrl+B`)
+[tests/test_tui_return.py](../../projects/alpine-tui-desktop/tests/test_tui_return.py) spawns `os-desktop` in a real POSIX PTY (`pty.openpty()`) and runs 8 tests verifying:
+1. `--version` (`1.2.0`) and `--help` (`--resume`, `Ctrl+B`, `--no-pty-exit-return`)
 2. `Ctrl+B` suspend → `tui` resume → `Ctrl+Q` clean exit + `.last-tab` persistence
 3. `os-desktop --term` → `/usr/local/bin/tui` inside Tab 8 PTY → `SIGUSR1` return (`Returned to TUI from bash`)
-4. `os-desktop --resume` restoring the saved tab
+4. Tab 8 PTY bash `exit` / `Ctrl+D` auto-return to previous TUI workspace and `--no-pty-exit-return` (`[EXITED]`) mode
+5. `os-desktop --resume` restoring the saved tab
 
 ### 2.2 Sync into `alpine-os-ss-ranked`
 After building and testing in `alpine-tui-desktop`, sync the compiled binary and source snapshot (excluding `.git`, `*.o`, `__pycache__`) before running `make-os-iso.sh`:

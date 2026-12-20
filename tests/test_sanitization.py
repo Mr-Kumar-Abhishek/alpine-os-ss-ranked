@@ -97,7 +97,7 @@ def list_artifact_paths(artifact: Path) -> list[str]:
                 raise FileNotFoundError(f"No .tar.zst, .part*, or .squashfs found in {artifact}")
 
     if artifact.name.endswith(".squashfs"):
-        out = subprocess.check_output(["unsquashfs", "-lc", str(artifact)], text=True)
+        out = subprocess.check_output(["unsquashfs", "-l", "-d", "", str(artifact)], text=True)
         return [line.strip().lstrip("./").rstrip("/") for line in out.splitlines() if line.strip()]
 
     out = subprocess.check_output(

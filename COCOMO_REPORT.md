@@ -4,13 +4,13 @@
 
 | Attribute | Value |
 | :--- | :--- |
-| **Project** | `alpine-os-ss-ranked` (**`v2.2-iso`** + `docs/developer/`) |
-| **Description** | Sanitized Alpine Linux 3.24.4 (`aarch64`) OS copy: hardening configs, OpenRC services, security tools, custom projects, Git LFS binaries, build-only key/`agy`/brain sanitization & bootable UEFI ARM64 ISO builder |
+| **Project** | `alpine-os-ss-ranked` (**`v3.0-iso`** + `docs/developer/`) |
+| **Description** | Sanitized Alpine Linux 3.25.1 (`aarch64`) OS copy: hardening configs, OpenRC services, security tools (`sectools`, `man-db`), custom projects, Git LFS binaries, build-only key/`agy`/brain/`.apk-new` sanitization with post-build TDD (`tests/test_sanitization.py`), & bootable UEFI ARM64 ISO builder |
 | **Repository** | https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked |
-| **Latest Release** | [`v2.2-iso`](https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v2.2-iso) |
+| **Latest Release** | [`v3.0-iso`](https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.0-iso) |
 | **Companion Project** | https://github.com/Mr-Kumar-Abhishek/alpine-tui-desktop (`v1.3.1`) |
 | **Author** | Abhishek Kumar (`mr.kumar.abhishek@outlook.in`) |
-| **Excluded From SLOC** | `.git/` metadata, `__pycache__/`, compiled artifacts (`*.o`, `*.pyc`), Git LFS payloads (`binaries/`), external `v2.2-iso` release archives, `COCOMO_REPORT.md` |
+| **Excluded From SLOC** | `.git/` metadata, `__pycache__/`, compiled artifacts (`*.o`, `*.pyc`), Git LFS payloads (`binaries/`), external `v3.0-iso` release archives, `COCOMO_REPORT.md` |
 | **Deduplication Policy** | Unique figures exclude embedded `projects/alpine-tui-desktop/` and mirrored `usr/local/share/man/` (`os-desktop.1`, `desktop-tui.1`, `os-desktop.conf.5`) |
 | **Exchange Rate Used** | 85 INR per 1 USD *(all cost & hardware tables reported in both **USD** and **INR**)* |
 
@@ -49,64 +49,64 @@ C_{\mathrm{direct}}(m) &= C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m
 
 ---
 
-## 3. Source Lines of Code (SLOC) Breakdown (`v2.2-iso` + `docs/developer/`)
+## 3. Source Lines of Code (SLOC) Breakdown (`v3.0-iso` + `docs/developer/`)
 
 ### A. `alpine-os-ss-ranked` — Deduplicated Unique Footprint
 
 | Language / Category | Files | Total Lines | Blank | Comments | SLOC | Share of Unique SLOC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Man Pages (`roff`: `.1`, `.5`, `.7`, `.8`) | 96 | 7,262 | 362 | 3 | **6,897** | 58.1% |
-| Shell Scripts (`.sh`, ISO/rootfs builders, OpenRC init/hooks) | 16 | 3,125 | 335 | 146 | **2,644** | 22.3% |
-| Manifests / Package Lists | 5 | 1,402 | 0 | 0 | **1,402** | 11.8% |
-| Python (`generate-manpages.py`) | 1 | 483 | 13 | 7 | **463** | 3.9% |
-| Markdown (`README.md`, `docs/developer/*.md`) | 4 | 287 | 62 | 0 | **225** | 1.9% |
-| Config / INI (`.conf`, `.template`) | 6 | 1,522 | 107 | 1,318 | **97** | 0.8% |
-| Shell / Dotfiles (`.bashrc`, `.bash_profile`, `.git*`) | 4 | 102 | 9 | 10 | **83** | 0.7% |
-| System Config (`/etc/*`, incl. `searchsploit_rc`) | 6 | 76 | 9 | 7 | **60** | 0.5% |
-| **Total Unique (All Tracked Text)** | **138** | **14,259** | **897** | **1,491** | **11,871** | **100.0%** |
-| **Unique Code, Scripts & Configs Only** | **33** | **5,308** | **473** | **1,488** | **3,347** | **28.2%** |
+| Man Pages (`roff`: `.1`, `.5`, `.7`, `.8`) | 188 | 12,549 | 385 | 5 | **12,159** | 68.4% |
+| Shell Scripts (`.sh`, ISO/rootfs builders, OpenRC init/hooks) | 16 | 3,487 | 380 | 173 | **2,934** | 16.5% |
+| Manifests / Package Lists | 5 | 1,402 | 0 | 0 | **1,402** | 7.9% |
+| Python (`generate-manpages.py`, `tests/test_sanitization.py`) | 2 | 691 | 43 | 7 | **641** | 3.6% |
+| Markdown (`README.md`, `docs/developer/*.md`) | 5 | 472 | 113 | 0 | **359** | 2.0% |
+| System Config (`/etc/*`, incl. `searchsploit_rc`) | 10 | 159 | 23 | 26 | **110** | 0.6% |
+| Config / INI (`.conf`, `.template`) | 5 | 1,492 | 100 | 1,308 | **84** | 0.5% |
+| Shell / Dotfiles (`.bashrc`, `.bash_profile`, `.git*`) | 4 | 102 | 9 | 10 | **83** | 0.5% |
+| **Total Unique (All Tracked Text)** | **235** | **20,354** | **1,053** | **1,529** | **17,772** | **100.0%** |
+| **Unique Code, Scripts, Configs & Tests Only** | **37** | **5,931** | **555** | **1,524** | **3,852** | **21.7%** |
 
 ### B. Portfolio Comparison (`alpine-os-ss-ranked` & `alpine-tui-desktop`)
 
 | Scope | Files | Code/Script/Config SLOC | All Tracked Text SLOC |
 | :--- | ---: | ---: | ---: |
 | `alpine-tui-desktop` (`v1.3.1` standalone) | 17 / 21 | **4,859** | **5,477** |
-| `alpine-os-ss-ranked` *(deduplicated unique)* | 33 / 138 | **3,347** | **11,871** |
-| **Combined Deduplicated Portfolio** | **50 / 159** | **8,206** | **17,348** |
+| `alpine-os-ss-ranked` *(deduplicated unique, `v3.0-iso`)* | 37 / 235 | **3,852** | **17,772** |
+| **Combined Deduplicated Portfolio** | **54 / 256** | **8,711** | **23,249** |
 
 ---
 
 ## 4. COCOMO II.2000 & COCOMO 81 Estimates (USD & INR)
 
-### A. Code, Scripts & Configs Only *(Recommended Engineering View)*
+### A. Code, Scripts, Configs & Tests Only *(Recommended Engineering View)*
 
 | Scope | $K$ ($\mathrm{KSLOC}$) | Model | Effort $E$ ($\mathrm{PM}$) | Hours (@152 h/PM) | Schedule $T$ ($\mathrm{mo}$) | Team $P$ | Est. Cost (USD) | Est. Cost (INR) |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `alpine-os-ss-ranked` *(unique)* | 3.347 | COCOMO 81 Organic | 8.53 | 1,297.0 | 5.65 | 1.51 | **$96,057** | 81,64,866 |
-| `alpine-os-ss-ranked` *(unique)* | 3.347 | COCOMO 81 Semi-Detached | 11.61 | 1,764.3 | 5.90 | 1.97 | **$130,667** | 1,11,06,698 |
-| `alpine-os-ss-ranked` *(unique)* | 3.347 | **COCOMO II.2000 — Nominal** | 11.10 | 1,687.2 | 7.89 | 1.41 | **$124,952** | 1,06,20,881 |
-| `alpine-os-ss-ranked` *(unique)* | 3.347 | **COCOMO II.2000 — Classical Calibrated** | 4.71 | 716.0 | 5.87 | 0.80 | **$53,024** | 45,07,030 |
-| `alpine-os-ss-ranked` *(unique)* | **3.347** | **COCOMO II.2000 — AI-Tools Calibrated** | **1.93** | **293.7** | **4.44** | **0.43** | **$21,752** | **18,48,941** |
-| **Combined Deduplicated** | 8.206 | COCOMO 81 Organic | 21.88 | 3,325.8 | 8.08 | 2.71 | **$246,309** | 2,09,36,238 |
-| **Combined Deduplicated** | 8.206 | COCOMO 81 Semi-Detached | 31.69 | 4,817.2 | 8.38 | 3.78 | **$356,762** | 3,03,24,794 |
-| **Combined Deduplicated** | 8.206 | **COCOMO II.2000 — Nominal** | 29.76 | 4,523.4 | 10.79 | 2.76 | **$335,003** | 2,84,75,218 |
-| **Combined Deduplicated** | 8.206 | **COCOMO II.2000 — Classical Calibrated** | 11.82 | 1,796.1 | 7.76 | 1.52 | **$133,020** | 1,13,06,724 |
-| **Combined Deduplicated** | **8.206** | **COCOMO II.2000 — AI-Tools Calibrated** | **4.58** | **696.1** | **5.71** | **0.80** | **$51,553** | **43,82,043** |
+| `alpine-os-ss-ranked` *(unique)* | 3.852 | COCOMO 81 Organic | 9.89 | 1,503.2 | 5.97 | 1.66 | **$111,330** | 94,63,050 |
+| `alpine-os-ss-ranked` *(unique)* | 3.852 | COCOMO 81 Semi-Detached | 13.59 | 2,065.1 | 6.23 | 2.18 | **$152,940** | 1,29,99,876 |
+| `alpine-os-ss-ranked` *(unique)* | 3.852 | **COCOMO II.2000 — Nominal** | 12.95 | 1,969.1 | 8.29 | 1.56 | **$145,833** | 1,23,95,836 |
+| `alpine-os-ss-ranked` *(unique)* | 3.852 | **COCOMO II.2000 — Classical Calibrated** | 5.44 | 826.9 | 6.13 | 0.89 | **$61,244** | 52,05,751 |
+| `alpine-os-ss-ranked` *(unique)* | **3.852** | **COCOMO II.2000 — AI-Tools Calibrated** | **2.21** | **336.2** | **4.62** | **0.48** | **$24,902** | **21,16,638** |
+| **Combined Deduplicated** | 8.711 | COCOMO 81 Organic | 23.30 | 3,541.0 | 8.27 | 2.82 | **$262,249** | 2,22,91,124 |
+| **Combined Deduplicated** | 8.711 | COCOMO 81 Semi-Detached | 33.88 | 5,150.4 | 8.58 | 3.95 | **$381,441** | 3,24,22,518 |
+| **Combined Deduplicated** | 8.711 | **COCOMO II.2000 — Nominal** | 31.78 | 4,830.4 | 11.02 | 2.88 | **$357,742** | 3,04,08,110 |
+| **Combined Deduplicated** | 8.711 | **COCOMO II.2000 — Classical Calibrated** | 12.56 | 1,909.6 | 7.90 | 1.59 | **$141,422** | 1,20,20,908 |
+| **Combined Deduplicated** | **8.711** | **COCOMO II.2000 — AI-Tools Calibrated** | **4.85** | **737.3** | **5.81** | **0.84** | **$54,603** | **46,41,227** |
 
 ### B. All Tracked Text *(Including Man Pages, Docs & Manifests)*
 
 | Scope | $K$ ($\mathrm{KSLOC}$) | Model | Effort $E$ ($\mathrm{PM}$) | Hours (@152 h/PM) | Schedule $T$ ($\mathrm{mo}$) | Team $P$ | Est. Cost (USD) | Est. Cost (INR) |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `alpine-os-ss-ranked` *(unique)* | 11.871 | COCOMO 81 Organic | 32.24 | 4,900.8 | 9.36 | 3.45 | **$362,955** | 3,08,51,211 |
-| `alpine-os-ss-ranked` *(unique)* | 11.871 | COCOMO 81 Semi-Detached | 47.92 | 7,284.3 | 9.69 | 4.95 | **$539,483** | 4,58,56,019 |
-| `alpine-os-ss-ranked` *(unique)* | 11.871 | **COCOMO II.2000 — Nominal** | 44.66 | 6,789.0 | 12.28 | 3.64 | **$502,796** | 4,27,37,619 |
-| `alpine-os-ss-ranked` *(unique)* | 11.871 | **COCOMO II.2000 — Classical Calibrated** | 17.26 | 2,623.0 | 8.70 | 1.98 | **$194,258** | 1,65,11,925 |
-| `alpine-os-ss-ranked` *(unique)* | **11.871** | **COCOMO II.2000 — AI-Tools Calibrated** | **6.53** | **993.0** | **6.33** | **1.03** | **$73,545** | **62,51,310** |
-| **Combined Deduplicated** | 17.348 | COCOMO 81 Organic | 48.02 | 7,299.1 | 10.89 | 4.41 | **$540,572** | 4,59,48,616 |
-| **Combined Deduplicated** | 17.348 | COCOMO 81 Semi-Detached | 73.30 | 11,141.0 | 11.24 | 6.52 | **$825,108** | 7,01,34,209 |
-| **Combined Deduplicated** | 17.348 | **COCOMO II.2000 — Nominal** | 67.79 | 10,303.7 | 14.02 | 4.83 | **$763,098** | 6,48,63,327 |
-| **Combined Deduplicated** | 17.348 | **COCOMO II.2000 — Classical Calibrated** | 25.46 | 3,870.5 | 9.79 | 2.60 | **$286,655** | 2,43,65,635 |
-| **Combined Deduplicated** | **17.348** | **COCOMO II.2000 — AI-Tools Calibrated** | **9.41** | **1,430.5** | **7.04** | **1.34** | **$105,946** | **90,05,444** |
+| `alpine-os-ss-ranked` *(unique)* | 17.772 | COCOMO 81 Organic | 49.25 | 7,486.5 | 10.99 | 4.48 | **$554,453** | 4,71,28,506 |
+| `alpine-os-ss-ranked` *(unique)* | 17.772 | COCOMO 81 Semi-Detached | 75.31 | 11,446.4 | 11.35 | 6.64 | **$847,728** | 7,20,56,842 |
+| `alpine-os-ss-ranked` *(unique)* | 17.772 | **COCOMO II.2000 — Nominal** | 69.61 | 10,581.0 | 14.14 | 4.92 | **$783,633** | 6,66,08,807 |
+| `alpine-os-ss-ranked` *(unique)* | 17.772 | **COCOMO II.2000 — Classical Calibrated** | 26.10 | 3,967.6 | 9.86 | 2.65 | **$293,842** | 2,49,76,586 |
+| `alpine-os-ss-ranked` *(unique)* | **17.772** | **COCOMO II.2000 — AI-Tools Calibrated** | **9.63** | **1,464.2** | **7.09** | **1.36** | **$108,437** | **92,17,128** |
+| **Combined Deduplicated** | 23.249 | COCOMO 81 Organic | 65.30 | 9,926.1 | 12.24 | 5.34 | **$735,133** | 6,24,86,333 |
+| **Combined Deduplicated** | 23.249 | COCOMO 81 Semi-Detached | 101.74 | 15,464.6 | 12.61 | 8.07 | **$1,145,314** | 9,73,51,658 |
+| **Combined Deduplicated** | 23.249 | **COCOMO II.2000 — Nominal** | 93.54 | 14,217.6 | 15.54 | 6.02 | **$1,052,962** | 8,95,01,728 |
+| **Combined Deduplicated** | 23.249 | **COCOMO II.2000 — Classical Calibrated** | 34.38 | 5,226.2 | 10.72 | 3.21 | **$387,052** | 3,28,99,383 |
+| **Combined Deduplicated** | **23.249** | **COCOMO II.2000 — AI-Tools Calibrated** | **12.47** | **1,896.0** | **7.64** | **1.63** | **$140,422** | **1,19,35,855** |
 
 ---
 
@@ -124,27 +124,27 @@ C_{\mathrm{direct}}(m) &= C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m
 
 | Project | Unique Code/Script/Config SLOC | Allocation Share | Allocated LLM (USD) | Allocated LLM (INR) |
 | :--- | ---: | ---: | ---: | ---: |
-| `alpine-tui-desktop` (`v1.3.1`) | 4,859 | 59.2% | $209 | 17,764 |
-| **`alpine-os-ss-ranked` (`v2.2-iso`, unique)** | **3,347** | **40.8%** | **$144** | **12,236** |
-| **Combined Deduplicated Total** | **8,206** | **100.0%** | **$353** | **30,000** |
+| `alpine-tui-desktop` (`v1.3.1`) | 4,859 | 55.8% | $197 | 16,734 |
+| **`alpine-os-ss-ranked` (`v3.0-iso`, unique)** | **3,852** | **44.2%** | **$156** | **13,266** |
+| **Combined Deduplicated Total** | **8,711** | **100.0%** | **$353** | **30,000** |
 
-### C. Direct Spend vs. COCOMO II.2000 Benchmarks (`alpine-os-ss-ranked` Unique Code, $K = 3.347$)
+### C. Direct Spend vs. COCOMO II.2000 Benchmarks (`alpine-os-ss-ranked` Unique Code, $K = 3.852$)
 
-| Cost Scenario | LLM Share (USD) | HW Depr. (USD) | Total Direct (USD) | Total Direct (INR) | vs. Classical ($53,024) | vs. AI-Tools ($21,752) | Direct Savings (vs. AI-Tools) |
+| Cost Scenario | LLM Share (USD / INR) | HW Depr. (USD / INR) | Total Direct (USD) | Total Direct (INR) | vs. Classical ($61,244 / 52,05,751 INR) | vs. AI-Tools ($24,902 / 21,16,638 INR) | Direct Savings (vs. AI-Tools) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1-Month Actual Sprint** *(40.8% pro-rata HW)* | $144 | $11 | **$155** | 13,143 | **343x** | **141x** | 99.29% |
-| **COCOMO II.2000 AI-Tools** *(4.44 mo, full 2 laptops)* | $144 | $116 | **$260** | 22,111 | **204x** | **84x** | 98.80% |
-| **COCOMO II.2000 Classical** *(5.87 mo, full 2 laptops)* | $144 | $153 | **$297** | 25,282 | **178x** | **73x** | 98.63% |
-| **Full 100% CapEx Upper Bound** *(40.8% of $941)* | $144 | $384 | **$528** | 44,866 | **100x** | **41x** | 97.57% |
+| **1-Month Actual Sprint** *(44.2% pro-rata HW)* | $156 / 13,266 | $12 / 983 | **$168** | 14,249 | **365x** | **149x** | 99.33% |
+| **COCOMO II.2000 AI-Tools** *(4.62 mo, full 2 laptops)* | $156 / 13,266 | $121 / 10,271 | **$277** | 23,537 | **221x** | **90x** | 98.89% |
+| **COCOMO II.2000 Classical** *(6.13 mo, full 2 laptops)* | $156 / 13,266 | $160 / 13,628 | **$316** | 26,894 | **194x** | **79x** | 98.73% |
+| **Full 100% CapEx Upper Bound** *(44.2% of $941 / 80,000 INR)* | $156 / 13,266 | $416 / 35,376 | **$572** | 48,642 | **107x** | **44x** | 97.70% |
 
-### D. Combined Deduplicated Portfolio Direct Spend vs. COCOMO II.2000 ($K = 8.206$)
+### D. Combined Deduplicated Portfolio Direct Spend vs. COCOMO II.2000 ($K = 8.711$)
 
-| Cost Scenario | LLM Total (USD) | HW Depr. (USD) | Total Direct (USD) | Total Direct (INR) | vs. Classical ($133,020) | vs. AI-Tools ($51,553) | Direct Savings (vs. AI-Tools) |
+| Cost Scenario | LLM Total (USD / INR) | HW Depr. (USD / INR) | Total Direct (USD) | Total Direct (INR) | vs. Classical ($141,422 / 1,20,20,908 INR) | vs. AI-Tools ($54,603 / 46,41,227 INR) | Direct Savings (vs. AI-Tools) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1-Month Actual Sprint** *(pro-rata HW)* | $353 | $26 | **$379** | 32,222 | **351x** | **136x** | 99.26% |
-| **COCOMO II.2000 AI-Tools** *(5.71 mo, full 2 laptops)* | $353 | $149 | **$502** | 42,688 | **265x** | **103x** | 99.03% |
-| **COCOMO II.2000 Classical** *(7.76 mo, full 2 laptops)* | $353 | $203 | **$556** | 47,240 | **239x** | **93x** | 98.92% |
-| **Full 100% CapEx Upper Bound** *(100% of $941)* | $353 | $941 | **$1,294** | 1,10,000 | **103x** | **40x** | 97.49% |
+| **1-Month Actual Sprint** *(pro-rata HW)* | $353 / 30,000 | $26 / 2,222 | **$379** | 32,222 | **373x** | **144x** | 99.31% |
+| **COCOMO II.2000 AI-Tools** *(5.81 mo, full 2 laptops)* | $353 / 30,000 | $152 / 12,901 | **$505** | 42,901 | **280x** | **108x** | 99.08% |
+| **COCOMO II.2000 Classical** *(7.90 mo, full 2 laptops)* | $353 / 30,000 | $207 / 17,563 | **$560** | 47,563 | **253x** | **98x** | 98.98% |
+| **Full 100% CapEx Upper Bound** *(100% of $941 / 80,000 INR)* | $353 / 30,000 | $941 / 80,000 | **$1,294** | 1,10,000 | **109x** | **42x** | 97.63% |
 
 ---
 
@@ -152,9 +152,9 @@ C_{\mathrm{direct}}(m) &= C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m
 
 | Key Metric | `alpine-os-ss-ranked` *(Unique Code)* | Combined Deduplicated *(Code Only)* | Combined Deduplicated *(All Text)* |
 | :--- | ---: | ---: | ---: |
-| **Codebase Size** | **3,347 SLOC** (`33` files) | **8,206 SLOC** (`50` files) | **17,348 SLOC** (`159` files) |
-| **COCOMO II.2000 — Nominal** | **11.10 PM** · **$124,952** (`1,06,20,881 INR`) | **29.76 PM** · **$335,003** (`2,84,75,218 INR`) | **67.79 PM** · **$763,098** (`6,48,63,327 INR`) |
-| **COCOMO II.2000 — Classical Calibrated** | **4.71 PM** · **$53,024** (`45,07,030 INR`) | **11.82 PM** · **$133,020** (`1,13,06,724 INR`) | **25.46 PM** · **$286,655** (`2,43,65,635 INR`) |
-| **COCOMO II.2000 — AI-Tools Calibrated** | **1.93 PM** · **$21,752** (`18,48,941 INR`) | **4.58 PM** · **$51,553** (`43,82,043 INR`) | **9.41 PM** · **$105,946** (`90,05,444 INR`) |
-| **1-Month Direct Spend (LLM + Laptop Depr.)** | **$155** (`13,143 INR`) | **$379** (`32,222 INR`) | **$379** (`32,222 INR`) |
-| **Leverage ($R$, 1-Mo vs. AI-Tools / Classical)** | **141x** / **343x** | **136x** / **351x** | **279x** / **756x** |
+| **Codebase Size** | **3,852 SLOC** (`37` files) | **8,711 SLOC** (`54` files) | **23,249 SLOC** (`256` files) |
+| **COCOMO II.2000 — Nominal** | **12.95 PM** · **$145,833** (`1,23,95,836 INR`) | **31.78 PM** · **$357,742** (`3,04,08,110 INR`) | **93.54 PM** · **$1,052,962** (`8,95,01,728 INR`) |
+| **COCOMO II.2000 — Classical Calibrated** | **5.44 PM** · **$61,244** (`52,05,751 INR`) | **12.56 PM** · **$141,422** (`1,20,20,908 INR`) | **34.38 PM** · **$387,052** (`3,28,99,383 INR`) |
+| **COCOMO II.2000 — AI-Tools Calibrated** | **2.21 PM** · **$24,902** (`21,16,638 INR`) | **4.85 PM** · **$54,603** (`46,41,227 INR`) | **12.47 PM** · **$140,422** (`1,19,35,855 INR`) |
+| **1-Month Direct Spend (LLM + Laptop Depr.)** | **$168** (`14,249 INR`) | **$379** (`32,222 INR`) | **$379** (`32,222 INR`) |
+| **Leverage ($R$, 1-Mo vs. AI-Tools / Classical)** | **149x** / **365x** | **144x** / **373x** | **370x** / **1,021x** |

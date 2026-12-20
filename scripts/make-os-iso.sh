@@ -135,6 +135,8 @@ def is_excluded(relpath: str) -> bool:
         or "antigravity-cli" in low
         or "antigravity/brain" in low
         or ".system_generated/logs" in low
+        or (relpath.startswith("etc/") and base.endswith(".apk-new"))
+        or base.startswith(("agy-", "agy."))
         or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
         or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
         or "gh/hosts.yml" in relpath
@@ -389,6 +391,8 @@ for p in paths:
             "antigravity" in low
             and not p.startswith("usr/lib/python")
         )
+        or (p.startswith("etc/") and base.endswith(".apk-new"))
+        or base.startswith(("agy-", "agy."))
         or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
         or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
         or ".bash_history" in p

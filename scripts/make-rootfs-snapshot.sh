@@ -101,6 +101,8 @@ def is_excluded(relpath: str) -> bool:
         or "antigravity-cli" in low
         or "antigravity/brain" in low
         or ".system_generated/logs" in low
+        or (relpath.startswith("etc/") and base.endswith(".apk-new"))
+        or base.startswith(("agy-", "agy."))
         or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
         or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
         or "gh/hosts.yml" in relpath
@@ -300,8 +302,30 @@ import subprocess
 import sys
 
 archive_path = sys.argv[1]
-out = subprocess.check_output(["tar", "-I", "zstd", "-tf", archive_path], text=True)
+out = subprocess.check_output(
+    ["sh", "-c", 'zstd -dc "$1" | tar -tf -', "sh", archive_path],
+    text=True,
+)
 paths = [line.strip().lstrip("./").rstrip("/") for line in out.splitlines() if line.strip()]
+
+home_paths = sorted(p for p in paths if p == "home" or p.startswith("home/"))
+root_paths = sorted(p for p in paths if p == "root" or p.startswith("root/"))
+expected_home = [
+    "home",
+    "home/userland",
+    "home/userland/.bash_profile",
+    "home/userland/.bashrc",
+    "home/userland/Documents",
+]
+expected_root = ["root"]
+
+if home_paths != expected_home:
+    print("FAIL: unexpected /home entries in snapshot:", home_paths, file=sys.stderr)
+    sys.exit(1)
+if root_paths != expected_root:
+    print("FAIL: unexpected /root entries in snapshot:", root_paths, file=sys.stderr)
+    sys.exit(1)
+
 forbidden = []
 for p in paths:
     low = p.lower()
@@ -317,6 +341,8 @@ for p in paths:
         or "antigravity/brain" in low
         or ".system_generated/logs" in low
         or ("antigravity" in low and not p.startswith("usr/lib/python"))
+        or (p.startswith("etc/") and base.endswith(".apk-new"))
+        or base.startswith(("agy-", "agy."))
         or base in ("agy", "transcript.jsonl", "transcript_full.jsonl", "authorized_keys", "known_hosts", ".git-credentials", ".netrc")
         or base.startswith(("id_rsa", "id_ed25519", "id_ecdsa"))
         or ".bash_history" in p

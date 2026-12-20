@@ -21,7 +21,7 @@ All credential, key, `agy`, and conversation-brain exclusions **must occur stric
 ### 2.1 Keys, Passwords & Credentials
 - `etc/ssh/*_key*` and `etc/dropbear/*_host_key*`
 - `/.ssh`, `/.gnupg`, `id_rsa*`, `id_ed25519*`, `id_ecdsa*`, `authorized_keys`, `known_hosts`
-- `etc/shadow`, `etc/shadow-`, `etc/gshadow`, `etc/gshadow-`
+- `etc/shadow`, `etc/shadow-`, `etc/gshadow`, `etc/gshadow-`, and any `etc/**/*.apk-new` (e.g., `etc/shadow.apk-new`, `etc/gitea/app.ini.apk-new`)
 - `gh/hosts.yml`, `.git-credentials`, `.netrc`, `.bash_history`
 - `etc/gitea/app.ini` secrets (`SECRET_KEY`, `INTERNAL_TOKEN`, `JWT_SECRET`, `LFS_JWT_SECRET` redacted in-memory to `REPLACE_ME_*`)
 
@@ -29,7 +29,7 @@ All credential, key, `agy`, and conversation-brain exclusions **must occur stric
 - `/.gemini` / `.gemini`
 - `antigravity-cli`, `antigravity/brain`, `.system_generated/logs`
 - `transcript.jsonl`, `transcript_full.jsonl`
-- Any binary with basename `agy`
+- Any binary with basename `agy`, `agy-*`, or `agy.*`
 - `home/.bashrc` tracked in this repo must remain 100% free of `ANTIGRAVITY` or `agy` references
 
 ### 2.3 Strict Clean-Home & Root Allowlist
@@ -58,7 +58,7 @@ Images exceeding GitHub's 2 GiB single-asset limit (`> 1.85 GiB`) are automatica
 ```bash
 ./scripts/make-rootfs-snapshot.sh /tmp/alpine-os-snapshot
 ```
-Runs an equivalent `tar -I zstd -tf` post-build audit verifying `Forbidden paths: 0`.
+Runs an equivalent `zstd -dc ... | tar -tf -` post-build audit verifying `Forbidden paths: 0`.
 
 ### 3.3 Publish to GitHub Releases
 ```bash
@@ -76,3 +76,20 @@ After `gh release view v2.2-iso` confirms all assets are published, clean up tem
 ```bash
 rm -rf /tmp/alpine-os-iso
 ```
+
+### 3.4 Post-Build Sanitization TDD Suite (`tests/test_sanitization.py`)
+Verify repository rules, developer documentation, and built image archives (`.tar.zst`, split `.tar.zst.part*`, or `.squashfs`) with `tests/test_sanitization.py`:
+
+```bash
+# Run rule, git-tree, shell-dotfile, and docs checks
+python3 tests/test_sanitization.py -v
+
+# Run full post-build audit against a built snapshot or ISO SquashFS
+BUILD_ARTIFACT=/tmp/alpine-os-snapshot python3 tests/test_sanitization.py -v
+```
+
+This asserts:
+- Zero `agy` / `agy-*` / `agy.*` binaries or `.gemini` / `antigravity-cli` / `transcript*.jsonl` paths in the built image
+- Zero SSH / Dropbear private keys, `authorized_keys`, `known_hosts`, `etc/shadow*`, or `etc/**/*.apk-new` files
+- Exact `/home/userland` (`Documents`, `.bashrc`, `.bash_profile`) and empty `/root` allowlists
+- Required TUI and security binaries (`os-desktop`, `tui`, `sectools-upgrade`, `rkhunter`) present

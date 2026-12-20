@@ -159,4 +159,9 @@ sectools-upgrade status
 whatis sectools-upgrade apk-upgrade-all 90-sectools-upgrade rkhunter
 apropos sectools
 MANPAGER=cat man sectools-upgrade | grep -A 25 "PROOT / LOCAL CONFIGURATION NOTES"
+
+# 5. Sanitization & post-build TDD suite
+python3 tests/test_sanitization.py -v
+# After building a snapshot with ./scripts/make-rootfs-snapshot.sh /tmp/alpine-os-snapshot:
+BUILD_ARTIFACT=/tmp/alpine-os-snapshot python3 tests/test_sanitization.py -v
 ```

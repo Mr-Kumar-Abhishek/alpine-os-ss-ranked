@@ -79,7 +79,7 @@ def is_forbidden_path(relpath: str) -> bool:
 def list_artifact_paths(artifact: Path) -> list[str]:
     """List normalized archive paths from a .tar.zst, split dir, or .squashfs."""
     if artifact.is_dir():
-        parts = sorted(artifact.glob("alpine-os-ss-ranked-rootfs-*.tar.zst.part*"))
+        parts = sorted(artifact.glob("*.tar.zst.part*"))
         if parts:
             out = subprocess.check_output(
                 ["sh", "-c", 'cat "$@" | zstd -dc | tar -tf -', "sh", *(str(p) for p in parts)],

@@ -1,4 +1,4 @@
-.TH SECTOOLS-UPGRADE 8 "2026-12-03" "Alpine Security Tools" "System Administration"
+.TH SECTOOLS-UPGRADE 8 "2026-12-20" "Alpine Security Tools" "System Administration"
 .SH NAME
 sectools-upgrade \- unified upgrader and Alpine apk commit hook for all manual security tool installations
 .SH SYNOPSIS
@@ -73,6 +73,60 @@ Individual layers can be passed in any order:
 .BR metasploit ,
 .BR nuclei ,
 .BR man .
+.SH PROOT / LOCAL CONFIGURATION NOTES
+On this UserLAnd/proot Alpine Linux 3.25 system (where
+.I /usr/local/bin
+is owned by
+.BR userland ):
+.IP \(bu 2
+.B Non-root execution:
+.B run_as_root()
+executes commands directly without
+.B sudo
+whenever
+.I /usr/local/bin
+is writable and ignores non-root
+.BR chown (1)
+failures.
+.IP \(bu 2
+.B AIDE build headers:
+Source rebuilds of
+.B aide
+require
+.BR pcre2-dev ,
+.BR nettle-dev ,
+and
+.B zlib-dev
+installed via
+.BR apk (8).
+.IP \(bu 2
+.B Metasploit Bundler flags:
+.I /opt/sectools/metasploit-framework/.bundle/config
+sets
+.B BUNDLE_BUILD__STRINGIO
+to
+.B --with-cflags=-Wno-incompatible-pointer-types
+(for Ruby 4.0 / GCC 15 compatibility) alongside
+.BR BUNDLE_BUILD__NOKOGIRI .
+.IP \(bu 2
+.B Ruby gem migrations:
+After a Ruby major/minor upgrade (e.g., Alpine 3.24 Ruby 3.4 to Alpine 3.25 Ruby 4.0),
+reinstall
+.BR wpscan ,
+.BR evil-winrm ,
+and
+.B zsteg
+with
+.B gem install --no-document
+if
+.B gem update
+reports them not installed in the new gem path.
+.IP \(bu 2
+.B rkhunter:
+.I /usr/local/bin/rkhunter
+permits non-root execution whenever
+.I /var/lib/rkhunter/db
+is writable.
 .SH FILES
 .TP
 .I /etc/conf.d/sectools-upgrade

@@ -440,6 +440,21 @@ specific sections on test names and using package managers.
 .br
 The FAQ file should also answer some questions.
 
+.SH LOCAL NOTES
+On this UserLAnd/proot Alpine Linux system,
+.I /usr/local/bin/rkhunter
+allows non-root execution as
+.B userland
+whenever
+.I /var/lib/rkhunter/db
+is writable, so
+.BR "rkhunter --update" ,
+.BR "rkhunter --propupd" ,
+and
+.B sectools-upgrade rkhunter
+run without
+.BR sudo .
+
 .SH LICENSING
 RootKit Hunter is licensed under the GPL, copyright Michael Boelen.
 See the LICENSE file for details of GPL licensing.

@@ -1,4 +1,4 @@
-.TH 90-SECTOOLS-UPGRADE 8 "2026-12-03" "Alpine Security Tools" "System Administration"
+.TH 90-SECTOOLS-UPGRADE 8 "2026-12-20" "Alpine Security Tools" "System Administration"
 .SH NAME
 90-sectools-upgrade \- Alpine apk-tools post-commit hook for upgrading manual security installations
 .SH SYNOPSIS
@@ -55,6 +55,14 @@ upgrading manual installations even when no Alpine packages changed, run
 .B sectools-upgrade
 or
 .BR apk-upgrade-all .
+.IP \(bu 2
+.B Proot / non-root execution:
+When
+.I /usr/local/bin
+is writable (such as in a UserLAnd/proot container),
+.B sectools-upgrade
+executes directly without
+.BR sudo .
 .SH MANAGEMENT
 .PP
 .RS

@@ -32,8 +32,12 @@ log() {
 }
 
 run_as_root() {
-  if [ "$(id -u)" -eq 0 ]; then
-    "$@"
+  if [ "$(id -u)" -eq 0 ] || [ -w /usr/local/bin ]; then
+    if [ "${1:-}" = "chown" ] && [ "$(id -u)" -ne 0 ]; then
+      "$@" 2>/dev/null || true
+    else
+      "$@"
+    fi
   else
     sudo "$@"
   fi
@@ -518,6 +522,14 @@ upgrade_man() {
   log "=== [man] Syncing upstream man pages & rebuilding man-db ==="
   [ -f "$SECTOOLS_DIR/WhatWeb/whatweb.1" ] && run_as_root install -m 644 "$SECTOOLS_DIR/WhatWeb/whatweb.1" /usr/local/share/man/man1/whatweb.1
   [ -f "$SECTOOLS_DIR/testssl.sh/doc/testssl.1" ] && run_as_root install -m 644 "$SECTOOLS_DIR/testssl.sh/doc/testssl.1" /usr/local/share/man/man1/testssl.1
+  local local_man="$TOOLS_HOME/projects/sectools-setup/man"
+  if [ -d "$local_man" ]; then
+    for sec in 5 7 8; do
+      for f in "$local_man"/*."$sec"; do
+        [ -f "$f" ] && run_as_root install -m 644 "$f" "/usr/local/share/man/man${sec}/$(basename "$f")"
+      done
+    done
+  fi
   if run_as_root mandb -q; then
     log "[OK] man-db updated"
   else

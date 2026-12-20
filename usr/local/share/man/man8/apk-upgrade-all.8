@@ -1,4 +1,4 @@
-.TH APK-UPGRADE-ALL 8 "2026-12-03" "Alpine Security Tools" "System Administration"
+.TH APK-UPGRADE-ALL 8 "2026-12-20" "Alpine Security Tools" "System Administration"
 .SH NAME
 apk-upgrade-all \- upgrade all Alpine apk packages and all manually installed security tools in one command
 .SH SYNOPSIS
@@ -23,6 +23,15 @@ always runs both
 .B apk update && apk upgrade
 and every manual upgrade layer configured in
 .IR /etc/conf.d/sectools-upgrade .
+In writable UserLAnd/proot environments (where
+.I /usr/local/bin
+is writable by
+.BR userland ),
+.B apk upgrade
+and
+.B apk-upgrade-all
+run directly without
+.BR sudo .
 .SH EXAMPLES
 .PP
 .RS

@@ -158,3 +158,36 @@ C_{\mathrm{direct}}(m) &= C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m
 | **COCOMO II.2000 — AI-Tools Calibrated** | **2.21 PM** · **$24,902** (`21,16,638 INR`) | **4.85 PM** · **$54,603** (`46,41,227 INR`) | **12.47 PM** · **$140,422** (`1,19,35,855 INR`) |
 | **1-Month Direct Spend (LLM + Laptop Depr.)** | **$168** (`14,249 INR`) | **$379** (`32,222 INR`) | **$379** (`32,222 INR`) |
 | **Leverage ($R$, 1-Mo vs. AI-Tools / Classical)** | **149x** / **365x** | **144x** / **373x** | **370x** / **1,021x** |
+
+<!-- BEGIN_BRAIN_DATA_ADDENDUM -->
+
+---
+
+## Antigravity Brain Data & AI Session Telemetry (`COCOMO II.2000 AI-Tools Calibrated Addendum`)
+
+> Measured from `/home/userland/.gemini/antigravity-cli/brain` across **15** attributed AI session(s) and enriched via `gh` for `Mr-Kumar-Abhishek/alpine-os-ss-ranked`.
+
+| Metric | Value |
+| :--- | ---: |
+| **GitHub Repository (`gh`)** | [`Mr-Kumar-Abhishek/alpine-os-ss-ranked`](https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked) (Public, `424 KB` on GitHub) |
+| **Primary Language (`gh`)** | `Roff` |
+| **Attributed AI Sessions** | **15** |
+| **Deduplicated Brain Data** | **5.40 MB** (`5,526.2 KB`) |
+| **Raw Brain On-Disk Footprint** | 11.19 MB (`11,462.0 KB`) |
+| **Estimated AI Tokens (`chars / 4`)** | **325,128** tokens |
+| **Recorded Tool Calls** | 0 |
+| **Brain Density (`KB / Code SLOC`)** | `0.70 KB/SLOC` (`41.5 tokens/SLOC`) |
+| **Brain-to-GitHub Repo Size Ratio** | `13.03x` |
+| **COCOMO II.2000 AI-Tools Calibrated Cost** | **$49,351** (`41,94,854 INR`, `4.38 PM`) |
+| **Brain-Weighted Pro LLM Allocation (6.35% share)** | **$22** (`1,904 INR`) |
+
+### Brain Data Category Breakdown (Deduplicated)
+
+| Brain Category | Size (KB) | Size (MB) | Share |
+| :--- | ---: | ---: | ---: |
+| Transcripts (`transcript_full.jsonl`) | 2,129.5 KB | 2.08 MB | 38.5% |
+| Steps, Tasks & Messages | 2,133.9 KB | 2.08 MB | 38.6% |
+| Scratch Scripts (`scratch/`) | 845.3 KB | 0.83 MB | 15.3% |
+| Artifacts & Media (`.md`, `.png`, `.jpg`) | 417.4 KB | 0.41 MB | 7.6% |
+
+<!-- END_BRAIN_DATA_ADDENDUM -->

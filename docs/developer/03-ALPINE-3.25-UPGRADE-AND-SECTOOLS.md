@@ -165,3 +165,20 @@ python3 tests/test_sanitization.py -v
 # After building a snapshot with ./scripts/make-rootfs-snapshot.sh /tmp/alpine-os-snapshot:
 BUILD_ARTIFACT=/tmp/alpine-os-snapshot python3 tests/test_sanitization.py -v
 ```
+
+---
+
+## 8. `v3.1-iso` Incremental Update (Alpine 3.25.1)
+
+Following the initial `3.24.4 → 3.25.1` migration (`v3.0-iso`), the `v3.1-iso` release captures the subsequent Alpine `3.25.1` incremental updates and documentation/browser additions:
+
+- **Core & Kernel Updates:**
+  - `apk-tools` `3.0.12-r0` → `3.0.15-r0`
+  - `linux-virt` `7.3.9-0-virt` → `7.3.11-0-virt`
+  - `xxd` `9.2.1547-r0` → `9.2.1611-r0`
+- **Text-Mode Web Browsers & Documentation Packages (`1,079` packages total):**
+  - Installed `lynx` (`2.9.3-r0`), `links` (`2.30-r1`), `elinks` (`0.20.0-r1`), `w3m` (`0.5.6-r0`), `w3m-image` (`0.5.6-r0`, providing `/usr/lib/w3m/w3mimgdisplay`), plus their `-doc` subpackages (`lynx-doc`, `links-doc`, `elinks-doc`, `w3m-doc`), `apk-tools-doc` (`3.0.15-r0`), and `vim-doc` (`9.2.1611-r0`).
+- **Custom Compiler Man Pages:**
+  - Added `cplc(1)` and `bcplc(1)` in `/usr/local/share/man/man1/` (synced to `usr/local/share/man/man1/`).
+- **Hook & Database Verification:**
+  - Executed `90-sectools-upgrade` post-commit hook and verified `apk version -l '<'` returns empty (zero pending upgrades).

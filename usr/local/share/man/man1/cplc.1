@@ -1,0 +1,46 @@
+.TH CPLC 1 "2026-12-30" "cpl-compiler 0.1.0" "User Commands"
+.SH NAME
+cplc \- 1963 Combined Programming Language (CPL) compiler and stack VM
+.SH SYNOPSIS
+.B cplc
+.I file.cpl
+.RB [ \-\-tokens ]
+.RB [ \-\-ast ]
+.RB [ \-\-emit\-bc ]
+.RB [ \-\-emit\-c ]
+.RB [ \-\-run ]
+.SH DESCRIPTION
+.B cplc
+compiles and executes programs written in Christopher Strachey's 1963 Combined Programming Language (CPL), powered by
+.BR mpc-rs .
+Supports
+.BR valof / "result is" ,
+postfix
+.BR where ,
+.BR let / rec ,
+McCarthy conditionals
+.RB ( "->" ),
+.BR test / then / or ,
+and
+.BR § ... §
+or
+.BR $( ... $)
+blocks.
+.SH OPTIONS
+.TP
+.B \-\-tokens
+Print lexed tokens with 1-based line:column spans.
+.TP
+.B \-\-ast
+Print the parsed AST.
+.TP
+.B \-\-emit\-bc
+Disassemble stack-VM bytecode.
+.TP
+.B \-\-emit\-c
+Emit standalone C99 source code.
+.TP
+.B \-\-run
+Execute on the deterministic stack VM (default).
+.SH AUTHOR
+Abhishek Kumar <mr.kumar.abhishek@outlook.in>

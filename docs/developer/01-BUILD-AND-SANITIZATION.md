@@ -1,7 +1,7 @@
 # Build-Only Sanitization & ISO Release Runbook
 
 > **Applies to:** [scripts/make-os-iso.sh](../../scripts/make-os-iso.sh) and [scripts/make-rootfs-snapshot.sh](../../scripts/make-rootfs-snapshot.sh)  
-> **Latest Release:** [`v2.2-iso`](../../../../releases/tag/v2.2-iso)
+> **Latest Release:** [`v3.1-iso`](../../../../releases/tag/v3.1-iso)
 
 ---
 

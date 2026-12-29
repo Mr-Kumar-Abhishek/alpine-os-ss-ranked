@@ -1,10 +1,10 @@
 # alpine-os-ss-ranked
 
-Complete sanitized copy of a heavily customized **Alpine Linux 3.24.4 (`aarch64` / `musl`)** OS — transforming Alpine's ~8 MB minimal base into a **hardened, TUI-first cybersecurity and polyglot engineering workstation**.
+Complete sanitized copy of a heavily customized **Alpine Linux 3.25.1 (`aarch64` / `musl`)** OS — transforming Alpine's ~8 MB minimal base into a **hardened, TUI-first cybersecurity and polyglot engineering workstation**.
 
 Published in two synchronized forms:
 1. A **browsable, reproducible Git repository** (configs, manifests, custom projects, man pages, restoration scripts, ISO builder, and Git LFS binaries).
-2. A **bootable UEFI `aarch64` sanitized OS ISO** (`3.32 GiB` ISO 9660 / Rock Ridge / Joliet containing `linux-virt` + live OverlayFS initramfs + zstd SquashFS of `185,135` rootfs entries) attached to **[GitHub Release `v2.2-iso`](../../releases/tag/v2.2-iso)**.
+2. A **bootable UEFI `aarch64` sanitized OS ISO** (`linux-virt` `7.3.11-0-virt` + live OverlayFS initramfs + zstd SquashFS) attached to **[GitHub Release `v3.1-iso`](../../releases/tag/v3.1-iso)**.
 
 ---
 
@@ -14,7 +14,7 @@ Stock Alpine Linux (`alpine-minirootfs`) ships ~15–20 packages with BusyBox `a
 
 | Dimension | Regular Alpine Linux (Stock Base) | `alpine-os-ss-ranked` (This OS) |
 | :--- | :--- | :--- |
-| **Footprint & Scale** | ~8 MB rootfs, ~15–20 APK packages | **7.82 GiB** rootfs (`3.28 GiB` zstd SquashFS inside `3.32 GiB` bootable `.iso`), **995 APK packages** (`270` explicit in [`manifests/apk-world`](manifests/apk-world)) |
+| **Footprint & Scale** | ~8 MB rootfs, ~15–20 APK packages | **1,079 APK packages** (`apk-tools 3.0.15-r0`, kernel `7.3.11-0-virt`, `287` explicit in [`manifests/apk-world`](manifests/apk-world)) |
 | **User Interface & Shell** | Plain BusyBox `ash` prompt; no desktop or TUI | **Native C11 full-OS TUI desktop** (`os-desktop` built on `libncursesw`/`libpanelw`) auto-launching on Bash login with 8 workspaces & embedded POSIX PTY |
 | **Security Posture & Hardening** | Minimal attack surface, but default `umask 022`, core dumps enabled, no FIM/AV/IDS, no module blacklists, no login banners | **`umask 027`**, SHA-512 password policy (`libpwquality`), **core dumps disabled**, unused kernel modules blacklisted, legal banners, **AIDE** SHA-256/512 FIM, **Lynis**, **ClamAV**, **rkhunter**, **chkrootkit**, **Trivy** |
 | **Continuous Malware Defense** | None | Always-on **`file-watch-scanner`** OpenRC daemon (`inotifywait`) scanning newly created/incoming files across ClamAV, `rkhunter`, and `chkrootkit` |
@@ -23,7 +23,7 @@ Stock Alpine Linux (`alpine-minirootfs`) ships ~15–20 packages with BusyBox `a
 | **Version Control & Forge** | None | `git`, system-wide **`git-lfs`**, **`gh` CLI (`2.97.0`)**, plus a local loopback-only **Gitea** forge (`127.0.0.1:3000`) with LFS and helper scripts |
 | **Offline Documentation** | Omitted by default (no `man` binary or pages) | Full **`man-db`** index, `-doc` packages across installed tools, plus **95+ custom authored/generated man pages** (`sections 1, 5, 7, 8`) browsable inside `os-desktop --man` |
 | **Upgrade & Maintenance** | Manual `apk upgrade` only | Unified **`sectools-upgrade` / `apk-upgrade-all`** + automatic **`90-sectools-upgrade`** APK commit hook upgrading Go/Python/Ruby/Git/AV/Nuclei/wordlists alongside `apk` |
-| **Reproducibility & Portability** | Ad-hoc manual state | Reproducible Git repo ([`scripts/restore.sh`](scripts/restore.sh) + Git LFS binaries) **and** bootable UEFI `aarch64` ISO (`v2.2-iso` via [`scripts/make-os-iso.sh`](scripts/make-os-iso.sh)) |
+| **Reproducibility & Portability** | Ad-hoc manual state | Reproducible Git repo ([`scripts/restore.sh`](scripts/restore.sh) + Git LFS binaries) **and** bootable UEFI `aarch64` ISO (`v3.1-iso` via [`scripts/make-os-iso.sh`](scripts/make-os-iso.sh)) |
 
 ---
 
@@ -50,7 +50,7 @@ Orchestrated by [`projects/sectools-setup`](projects/sectools-setup) across four
 - **Exploitation, Post-Exploitation & Active Directory:** **Metasploit Framework** (`msfconsole`, `msfvenom`, `msfdb`, `msfrpc`, `msfrpcd`), **ExploitDB** (`searchsploit` + [`etc/searchsploit_rc`](etc/searchsploit_rc)), full **Impacket** suite (`secretsdump.py`, `psexec.py`, `wmiexec.py`, `smbexec.py`, `ntlmrelayx.py`, `GetNPUsers.py`, `GetUserSPNs.py`, `ticketer.py`), `responder`, `evil-winrm`, `kerbrute`, `certipy`, `coercer`, `bloodhound-python`, `ldapdomaindump`, and `PEASS-ng`.
 - **Password & Hash Auditing:** `hydra`, `john`, `hashid`, `name-that-hash` (`nth`), plus `/usr/share/wordlists/seclists` (**SecLists**) and `/usr/share/wordlists/payloadsallthethings` (**PayloadsAllTheThings**).
 - **Traffic Analysis, Proxying & Tunneling:** `tcpdump`, `tshark`, `ngrep`, `tcpflow`, `tcpreplay`, `scapy`, `mitmproxy`, `proxychains4`, `tor`, `torsocks`, `openvpn`, `wireguard-tools`, `chisel`, `iodine`, `stunnel`, `socat`, `netcat-openbsd`, `autossh`, `iftop`, `nethogs`, `iptraf-ng`, `bandwhich`.
-- **Reverse Engineering, Binary Exploitation & Forensics:** `radare2` (`r2`), `gdb`, `gdb-multiarch`, `pwntools` (`pwn`/`checksec`), `ROPgadget`, `capstone`, `unicorn`, `yara`, `sleuthkit`, `testdisk`, `Volatility 3` (`vol`/`volshell`), `strace`, `ltrace`, `exiftool`, `zsteg`, `patchelf`, `upx`, `bvi`, `xxd`, `nasm`, `yasm`.
+- **Reverse Engineering, Binary Exploitation & Forensics:** `radare2` (`r2`), `gdb`, `gdb-multiarch`, `pwntools` (`pwn`/`checksec`), `ROPgadget`, `capstone`, `unicorn`, `yara`, `sleuthkit`, `testdisk`, `Volatility 3` (`vol`/`volshell`), `strace`, `ltrace`, `exiftool`, `zsteg`, `patchelf`, `upx`, `bvi`, `xxd` (`9.2.1611-r0`), `nasm`, `yasm`.
 - **Unified Upgrade Hook:** [`etc/apk/commit_hooks.d/90-sectools-upgrade`](etc/apk/commit_hooks.d/90-sectools-upgrade) and [`projects/sectools-setup/sectools-upgrade.sh`](projects/sectools-setup/sectools-upgrade.sh) keep all non-APK tools, wordlists, AV databases, and templates upgraded alongside `apk upgrade`.
 
 ### 3. Defense-in-Depth Hardening & Real-Time Malware Monitoring
@@ -65,10 +65,10 @@ Orchestrated by [`projects/sectools-setup`](projects/sectools-setup) across four
 ### 4. Polyglot Development Stack & Self-Hosted Offline Git Forge
 - **Local Offline Gitea Forge:** Pre-configured via [`projects/gitea-tools`](projects/gitea-tools), [`etc/init.d/gitea`](etc/init.d/gitea), and sanitized [`etc/gitea/app.ini.template`](etc/gitea/app.ini.template) (loopback-only `127.0.0.1:3000`, `OFFLINE_MODE = true`, SQLite, LFS server enabled, SSH disabled) + `gitea-new-project(1)`.
 - **VCS & GitHub Workflow:** `git`, system-wide **`git-lfs`** ([`etc/gitconfig`](etc/gitconfig)), and **`gh` CLI (`2.97.0`)** with bash completions and man pages.
-- **Full Native Toolchains:** C/C++ (`build-base`, `cmake`, `autoconf`, `automake`, `bison`, `flex`, `nasm`, `yasm`), **Go**, **Rust/Cargo**, **Python 3**, **Ruby**, **Perl**, modern CLI utilities (`jq`, `ripgrep`, `fd`, `age`, `sops`, `tmux`), plus optional headless X11/VNC (`xvfb`, `x11vnc`, `twm`, `xterm`, `mesa-gl`, `pulseaudio`).
+- **Full Native Toolchains:** C/C++ (`build-base`, `cmake`, `autoconf`, `automake`, `bison`, `flex`, `nasm`, `yasm`), **Go**, **Rust/Cargo**, **Python 3**, **Ruby**, **Perl**, modern CLI/text-mode browsers (`lynx`, `links`, `elinks`, `w3m`, `w3m-image` + `-doc`), CLI utilities (`jq`, `ripgrep`, `fd`, `age`, `sops`, `tmux`), plus optional headless X11/VNC (`xvfb`, `x11vnc`, `twm`, `xterm`, `mesa-gl`, `pulseaudio`).
 
 ### 5. Complete Offline Documentation (`man-db`)
-- Full `man-db` database plus `-doc` packages across installed tools and **95+ custom man pages** in [`usr/local/share/man`](usr/local/share/man) (`man1`, `man5`, `man7`, `man8`) generated via [`projects/sectools-setup/generate-manpages.py`](projects/sectools-setup/generate-manpages.py) and authored for all custom OS services and desktop tools (`os-desktop(1)`, `os-desktop.conf(5)`, `sectools(7)`, `sectools-upgrade(8)`, `90-sectools-upgrade(8)`, `file-watch-scanner(8)`, `gitea(8)`).
+- Full `man-db` database plus `-doc` packages across installed tools (`apk-tools-doc`, `vim-doc`, `lynx-doc`, `links-doc`, `elinks-doc`, `w3m-doc`, etc.) and **97+ custom man pages** in [`usr/local/share/man`](usr/local/share/man) (`man1`, `man5`, `man7`, `man8`) generated via [`projects/sectools-setup/generate-manpages.py`](projects/sectools-setup/generate-manpages.py) and authored for all custom OS services, compilers, and desktop tools (`os-desktop(1)`, `os-desktop.conf(5)`, `cplc(1)`, `bcplc(1)`, `sectools(7)`, `sectools-upgrade(8)`, `90-sectools-upgrade(8)`, `file-watch-scanner(8)`, `gitea(8)`).
 
 ---
 
@@ -77,7 +77,7 @@ Orchestrated by [`projects/sectools-setup`](projects/sectools-setup) across four
 | Path | Contents |
 | :--- | :--- |
 | [`docs/developer/`](docs/developer/README.md) | Engineering documentation: build-only key/`agy`/brain sanitization policy, ISO release runbook, and `os-desktop` v1.3.1 Return-to-TUI & PTY guide |
-| [`manifests/`](manifests/) | `os-release`, `apk-world`, `apk-repositories`, full `apk-installed.txt` (995 packages), `usr-local-symlinks.txt` |
+| [`manifests/`](manifests/) | `os-release`, `apk-world`, `apk-repositories`, full `apk-installed.txt` (1,079 packages), `usr-local-symlinks.txt` |
 | [`etc/`](etc/) | System hardening configs, AIDE & `rkhunter` configs, `searchsploit_rc`, OpenRC `init.d`/`conf.d`, APK commit hook, `gitconfig`, sanitized Gitea `app.ini.template` |
 | [`home/`](home/) | Sanitized terminal configuration only: `.bashrc` (with `os-desktop` autostart) and `.bash_profile` |
 | [`projects/`](projects/) | Full source of `alpine-tui-desktop`, `realtime-scanner`, `gitea-tools`, and `sectools-setup` |
@@ -102,12 +102,12 @@ Before publishing this public repository and the `v2.0-iso` bootable OS release,
 
 ## How to Restore or Boot
 
-### Option A: Boot or Extract the Full OS ISO (GitHub Release `v2.0-iso`)
-Download all release assets from [`v2.0-iso`](../../releases/tag/v2.0-iso), reassemble the `.iso`, and verify SHA-256 checksums:
+### Option A: Boot or Extract the Full OS ISO (GitHub Release `v3.1-iso`)
+Download all release assets from [`v3.1-iso`](../../releases/tag/v3.1-iso), reassemble the `.iso`, and verify SHA-256 checksums:
 
 ```sh
 # Recombine split parts into the full .iso
-cat alpine-os-ss-ranked-v2.0-aarch64.iso.part* > alpine-os-ss-ranked-v2.0-aarch64.iso
+cat alpine-os-ss-ranked-v3.1-aarch64.iso.part* > alpine-os-ss-ranked-v3.1-aarch64.iso
 
 # Verify both split parts and reassembled ISO checksums
 sha256sum -c SHA256SUMS.txt
@@ -122,7 +122,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 4096 -nographic \
 
 **Or extract the full rootfs SquashFS (UserLAnd / chroot / proot / container):**
 ```sh
-xorriso -osirrox on -indev alpine-os-ss-ranked-v2.0-aarch64.iso -extract /live/filesystem.squashfs ./filesystem.squashfs
+xorriso -osirrox on -indev alpine-os-ss-ranked-v3.1-aarch64.iso -extract /live/filesystem.squashfs ./filesystem.squashfs
 sudo unsquashfs -d /path/to/new-rootfs ./filesystem.squashfs
 ```
 

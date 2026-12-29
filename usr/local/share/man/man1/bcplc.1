@@ -1,0 +1,43 @@
+.TH BCPLC 1 "2026-12-30" "bcpl-compiler 0.1.0" "User Commands"
+.SH NAME
+bcplc \- 1967 BCPL compiler, word-memory VM, and C99 transpiler
+.SH SYNOPSIS
+.B bcplc
+.I file.b
+.RB [ \-\-tokens ]
+.RB [ \-\-ast ]
+.RB [ \-\-emit\-bc ]
+.RB [ \-\-emit\-c ]
+.RB [ \-\-run ]
+.SH DESCRIPTION
+.B bcplc
+compiles and executes Martin Richards' 1967 Basic Combined Programming Language (BCPL), lexed via
+.BR mpc-rs .
+Supports
+.BR LET / AND ,
+.BR VEC ,
+.BR v!i ,
+.BR !p ,
+.BR @x ,
+.BR VALOF / RESULTIS ,
+.BR SWITCHON / CASE / DEFAULT ,
+and
+.BR WRITEF .
+.SH OPTIONS
+.TP
+.B \-\-tokens
+Print lexed tokens with 1-based line:column spans.
+.TP
+.B \-\-ast
+Print the parsed BCPL AST.
+.TP
+.B \-\-emit\-bc
+Disassemble word-machine bytecode.
+.TP
+.B \-\-emit\-c
+Emit standalone C99 source code.
+.TP
+.B \-\-run
+Execute on the word-addressed stack VM (default).
+.SH AUTHOR
+Abhishek Kumar <mr.kumar.abhishek@outlook.in>

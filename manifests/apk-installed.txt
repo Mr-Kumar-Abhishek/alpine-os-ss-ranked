@@ -1,51 +1,53 @@
-7zip-26.01-r0 - File archiver with a high compression ratio
+7zip-26.06-r0 - File archiver with a high compression ratio
 acl-libs-2.3.2-r1 - Access control list utilities (libraries)
 afpfs-ng-0.8.1-r12 - A client for the Apple Filing Protocol (AFP)
-age-1.3.2-r1 - Simple, modern and secure encryption tool
-agetty-2.42.3-r1 - agetty program from util-linux
+age-1.4.0-r0 - Simple, modern and secure encryption tool
+agetty-2.42.4-r3 - agetty program from util-linux
 aircrack-ng-1.7-r5 - Key cracker for the 802.11 WEP and WPA-PSK protocols
 aircrack-ng-doc-1.7-r5 - Key cracker for the 802.11 WEP and WPA-PSK protocols (documentation)
-alpine-baselayout-3.7.2-r1 - Alpine base dir structure and init scripts
-alpine-baselayout-data-3.7.2-r1 - Alpine base dir structure and init scripts
+alpine-baselayout-3.8.0-r0 - Alpine base dir structure and init scripts
+alpine-baselayout-data-3.8.0-r0 - Alpine base dir structure and init scripts
 alpine-keys-2.6-r0 - Public keys for Alpine Linux packages
-alpine-release-3.24.4-r0 - Alpine release data
-alsa-lib-1.2.15.3-r0 - Advanced Linux Sound Architecture (ALSA) library
-alsa-plugins-pulse-1.2.12-r2 - Pulseaudio support plugins for alsa-only applications
+alpine-release-3.25.1-r0 - Alpine release data
+alsa-lib-1.2.16.1-r0 - Advanced Linux Sound Architecture (ALSA) library
+alsa-plugins-pulse-1.2.12-r3 - Pulseaudio support plugins for alsa-only applications
 aom-libs-3.15.3-r0 - Alliance for Open Media (AOM) AV1 codec SDK (libraries)
-apk-tools-3.0.11-r0 - Alpine Package Keeper - package manager for alpine
+apk-tools-3.0.15-r0 - Alpine Package Keeper - package manager for alpine
+apk-tools-doc-3.0.15-r0 - Alpine Package Keeper - package manager for alpine (documentation)
 apr-1.7.6-r0 - The Apache Portable Runtime
-apr-util-1.6.4-r0 - The Apache Portable Runtime Utility Library
+apr-util-1.6.5-r0 - The Apache Portable Runtime Utility Library
 arp-scan-1.10.0-r2 - Address Resolution Protocol (ARP) packet scanner
 arp-scan-doc-1.10.0-r2 - Address Resolution Protocol (ARP) packet scanner (documentation)
-arping-2.28-r0 - An ARP ping utility
-arping-doc-2.28-r0 - An ARP ping utility (documentation)
+arping-2.29-r0 - An ARP ping utility
+arping-doc-2.29-r0 - An ARP ping utility (documentation)
 at-spi2-core-2.62.2-r0 - Protocol definitions and daemon for D-Bus at-spi
 at-spi2-core-libs-2.62.2-r0 - Protocol definitions and daemon for D-Bus at-spi (libraries)
 autoconf-2.73-r0 - GNU tool for automatically configuring source code
 automake-1.18.1-r1 - GNU tool for automatically creating Makefiles
 autossh-1.4g-r3 - Automatically restart SSH sessions and tunnels
 autossh-doc-1.4g-r3 - Automatically restart SSH sessions and tunnels (documentation)
-avahi-libs-0.9_rc4-r0 - Libraries for avahi run-time use
+avahi-libs-0.9_rc5-r1 - Libraries for avahi run-time use
 bandwhich-0.23.1-r0 - Terminal bandwidth utilization tool
-bash-5.3.9-r1 - The GNU Bourne Again shell
-bind-libs-9.20.30-r0 - The ISC DNS server (libraries)
-bind-tools-9.20.30-r0 - The ISC DNS tools
+bash-5.3.9-r2 - The GNU Bourne Again shell
+bind-libs-9.20.30-r1 - The ISC DNS server (libraries)
+bind-tools-9.20.30-r1 - The ISC DNS tools
 binutils-2.45.1-r1 - Tools necessary to build programs
 binutils-doc-2.45.1-r1 - Tools necessary to build programs (documentation)
 bison-3.8.2-r3 - The GNU general-purpose parser generator
-blkid-2.42.3-r1 - Block device identification tool from util-linux
+blkid-2.42.4-r3 - Block device identification tool from util-linux
 bridge-utils-1.7.1-r2 - Tools for configuring the Linux kernel 802.1d Ethernet Bridge
 bridge-utils-doc-1.7.1-r2 - Tools for configuring the Linux kernel 802.1d Ethernet Bridge (documentation)
 brotli-1.2.1-r0 - Generic lossless compressor
 brotli-dev-1.2.1-r0 - Generic lossless compressor (development files)
 brotli-libs-1.2.1-r0 - Generic lossless compressor (libraries)
-btop-1.4.6-r0 - Resource monitor
-btop-doc-1.4.6-r0 - Resource monitor (documentation)
+bsd-compat-headers-0.7.2-r6 - BSD compatibility headers (cdefs, queue, tree)
+btop-1.4.8-r0 - Resource monitor
+btop-doc-1.4.8-r0 - Resource monitor (documentation)
 bubblewrap-0.13.1-r1 - Unprivileged sandboxing tool
 build-base-0.5-r4 - Meta package for build base
-busybox-1.37.0-r32 - Size optimized toolbox of many common UNIX utilities
-busybox-binsh-1.37.0-r32 - busybox ash /bin/sh
-busybox-suid-1.37.0-r32 - suid binaries of Busybox
+busybox-1.38.0-r13 - Size optimized toolbox of many common UNIX utilities
+busybox-binsh-1.38.0-r13 - busybox ash /bin/sh
+busybox-suid-1.38.0-r13 - suid binaries of Busybox
 bvi-1.5.0-r0 - Display-oriented editor for binary files based on vi
 bvi-doc-1.5.0-r0 - Display-oriented editor for binary files based on vi (documentation)
 bzip2-1.0.8-r6 - A high-quality data compression program
@@ -58,12 +60,14 @@ cadaver-doc-0.28-r0 - Cadaver is a command line webDAV client for Linux (documen
 cairo-1.18.4-r1 - A vector graphics library
 cairo-gobject-1.18.4-r1 - A vector graphics library (gobject bindings)
 capstone-5.0.9-r0 - The Ultimate Disassembler
-cargo-1.96.1-r0 - The Rust package manager
+cargo-1.100.1-r0 - The Rust package manager
 cdparanoia-libs-10.2-r14 - Libraries for libcdda_paranoia (Paranoia III)
-cfdisk-2.42.3-r1 - Curses based partition table manipulator from util-linux
-chromium-158.0.8127.88-r0 - Chromium web browser
-chromium-angle-158.0.8127.88-r0 - Chromium web browser: ANGLE based hardware acceleration
-chromium-common-158.0.8127.88-r0 - Shared resources for main chromium package and chromium-headless-shell
+cfdisk-2.42.4-r3 - Curses based partition table manipulator from util-linux
+chafa-1.18.2-r2 - Terminal graphics for the 21st century
+chafa-libs-1.18.2-r2 - Terminal graphics for the 21st century (libraries)
+chromium-159.0.8154.58-r0 - Chromium web browser
+chromium-angle-159.0.8154.58-r0 - Chromium web browser: ANGLE based hardware acceleration
+chromium-common-159.0.8154.58-r0 - Shared resources for main chromium package and chromium-headless-shell
 cjson-1.7.19-r1 - Lighweight JSON parser in C
 clamav-1.4.7-r0 - An anti-virus toolkit for UNIX eis-ng backport
 clamav-clamdscan-1.4.7-r0 - ClamAV daemon client
@@ -72,137 +76,146 @@ clamav-db-1.4.7-r0 - ClamAV dummy package for compatibility
 clamav-doc-1.4.7-r0 - An anti-virus toolkit for UNIX eis-ng backport (documentation)
 clamav-libs-1.4.7-r0 - An anti-virus toolkit for UNIX eis-ng backport (libraries)
 clamav-scanner-1.4.7-r0 - ClamAV command-line scanner and utils
-cmake-4.2.3-r0 - Cross-platform, open-source make system
+cmake-4.3.4-r0 - Cross-platform, open-source make system
 conntrack-tools-1.4.9-r0 - Connection tracking userspace tools
 conntrack-tools-doc-1.4.9-r0 - Connection tracking userspace tools (documentation)
-coreutils-9.11-r0 - The basic file, shell and text manipulation utilities
-coreutils-env-9.11-r0 - The basic file, shell and text manipulation utilities
-coreutils-fmt-9.11-r0 - The basic file, shell and text manipulation utilities
-coreutils-sha512sum-9.11-r0 - The basic file, shell and text manipulation utilities
+coreutils-9.11-r3 - The basic file, shell and text manipulation utilities
+coreutils-env-9.11-r3 - The basic file, shell and text manipulation utilities
+coreutils-fmt-9.11-r3 - The basic file, shell and text manipulation utilities
+coreutils-sha512sum-9.11-r3 - The basic file, shell and text manipulation utilities
 cracklib-2.10.3-r1 - Library used to enforce strong passwords
 cracklib-words-2.10.3-r1 - Large list of words for crack/cracklib
 crc32c-1.1.2-r3 - CRC32C implementation with support for CPU-specific acceleration instructions
 cryptsetup-libs-2.8.8-r0 - Cryptsetup shared library
-cups-libs-2.4.19-r1 - CUPS libraries
-curl-8.23.0-r0 - URL retrieval utility and library
-curl-dev-8.23.0-r0 - URL retrieval utility and library (development files)
-dbus-libs-1.16.2-r2 - D-BUS access libraries
+cups-libs-2.4.21-r0 - CUPS libraries
+curl-8.24.0-r0 - URL retrieval utility and library
+curl-dev-8.24.0-r0 - URL retrieval utility and library (development files)
+dbus-libs-1.16.6-r0 - D-BUS access libraries
 device-mapper-libs-2.03.44-r1 - Device-mapper shared library
 diffutils-3.12-r0 - Show differences among files
 directfb-1.7.7-r8 - Library for hw graphics acceleration, input dev, windowing system on top of the Linux fb device
-dmesg-2.42.3-r1 - dmesg tool from util-linux
+dmesg-2.42.4-r3 - dmesg tool from util-linux
 dnsenum-1.3.2-r1 - Enumerate DNS info of domains
 dnsenum-doc-1.3.2-r1 - Enumerate DNS info of domains (documentation)
-dnsrecon-1.6.1-r0 - DNS Enumeration Script
-dnsrecon-pyc-1.6.1-r0 - Precompiled Python bytecode for dnsrecon
+dnsrecon-1.6.3-r0 - DNS Enumeration Script
+dnsrecon-pyc-1.6.3-r0 - Precompiled Python bytecode for dnsrecon
 dosfstools-4.2-r2 - DOS filesystem utilities
 double-conversion-3.4.0-r0 - Binary-decimal and decimal-binary routines for IEEE doubles
-dropbear-2026.91-r0 - small SSH 2 client/server designed for small memory environments
+dropbear-2026.95-r0 - small SSH 2 client/server designed for small memory environments
 e2fsprogs-libs-1.47.4-r0 - Standard Ext2/3/4 filesystem utilities (libraries)
-efibootmgr-18-r2 - Linux user-space application to modify the Intel Extensible Firmware Interface
-efivar-libs-39-r1 - Tools and library to manipulate EFI variables (libraries)
 elfutils-0.195-r0 - Utilities and DSOs to handle ELF files and DWARF data
 elfutils-doc-0.195-r0 - Utilities and DSOs to handle ELF files and DWARF data (documentation)
+elinks-0.20.0-r1 - Advanced and well-established feature-rich text mode web browser
+elinks-doc-0.20.0-r1 - Advanced and well-established feature-rich text mode web browser (documentation)
 encodings-1.1.0-r0 - X.org font encoding files
-ethtool-7.0-r0 - Utility for controlling network drivers and hardware
-ethtool-doc-7.0-r0 - Utility for controlling network drivers and hardware (documentation)
-eudev-libs-3.2.14-r6 - Dynamic library to access udev device information
-exiftool-13.55-r0 - Tool for editing exif metadata in files
+ethtool-7.2-r0 - Utility for controlling network drivers and hardware
+ethtool-doc-7.2-r0 - Utility for controlling network drivers and hardware (documentation)
+eudev-libs-3.2.15-r1 - Dynamic library to access udev device information
+exiftool-13.68-r0 - Tool for editing exif metadata in files
 expect-5.45.4-r5 - A tool for automating interactive applications
 faac-1.31.1-r0 - FAAC is an AAC audio encoder.
 faad2-libs-2.11.2-r0 - ISO AAC audio decoder (libraries)
-fd-10.2.0-r3 - Simple, fast, user-friendly alternative to find
-fd-doc-10.2.0-r3 - Simple, fast, user-friendly alternative to find (documentation)
+fd-10.5.1-r0 - Simple, fast, user-friendly alternative to find
+fd-doc-10.5.1-r0 - Simple, fast, user-friendly alternative to find (documentation)
 fdk-aac-2.0.2-r4 - Fraunhofer FDK AAC codec library
 ffmpeg-libavcodec-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavcodec library)
+ffmpeg-libavdevice-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavdevice library)
+ffmpeg-libavfilter-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavfilter library)
 ffmpeg-libavformat-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavformat library)
 ffmpeg-libavutil-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libavutil library)
 ffmpeg-libswresample-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libswresample library)
+ffmpeg-libswscale-9.1-r0 - Complete and free Internet live audio and video broadcasting solution for Linux/Unix (libswscale library)
+fftw-double-libs-3.3.11-r0 - Discrete Fourier transform (DFT) library
 fftw-single-libs-3.3.11-r0 - Discrete Fourier transform (DFT) library
 ffuf-2.1.0-r24 - fast web fuzzer written in Go
 ffuf-doc-2.1.0-r24 - fast web fuzzer written in Go (documentation)
-file-5.47-r2 - File type identification utility
-findmnt-2.42.3-r1 - Find mount from util-linux
-findutils-4.10.0-r1 - GNU utilities for finding files
+file-5.48-r0 - File type identification utility
+findmnt-2.42.4-r3 - Find mount from util-linux
+findutils-4.11.0-r2 - GNU utilities for finding files
 flex-2.6.4-r8 - A tool for generating text-scanning programs
 flite-2.2-r7 - Small, fast speech synthesis engine (text-to-speech)
-flock-2.42.3-r1 - File locker from util-linux
+flock-2.42.4-r3 - File locker from util-linux
 font-alias-1.0.6-r0 - X.org font alias files
 font-cursor-misc-1.0.4-r1 - X.org misc font
 font-misc-misc-1.1.3-r1 - X.org misc font
 font-opensans-0_git20210927-r1 - Humanist Sans Serif Typeface
-fontconfig-2.17.1-r1 - Library for configuring and customizing font access
-fortify-headers-3.0.1-r2 - standalone fortify source implementation
-fping-5.5-r0 - A utility to ping multiple hosts at once
-fping-doc-5.5-r0 - A utility to ping multiple hosts at once (documentation)
+fontconfig-2.18.4-r0 - Library for configuring and customizing font access
+fortify-headers-3.0.2-r0 - standalone fortify source implementation
+fping-5.5-r1 - A utility to ping multiple hosts at once
+fping-doc-5.5-r1 - A utility to ping multiple hosts at once (documentation)
 freerdp-libs-3.33.1-r0 - FreeRDP client (libraries)
 freetype-2.14.3-r0 - TrueType font rendering library
 freshclam-1.4.7-r0 - Auto-updater for the Clam Antivirus scanner data-files
-fribidi-1.0.16-r3 - Free Implementation of the Unicode Bidirectional Algorithm
-fstrim-2.42.3-r1 - File system trim from util-linux
+fribidi-1.0.18-r1 - Free Implementation of the Unicode Bidirectional Algorithm
+fstrim-2.42.4-r3 - File system trim from util-linux
 fstrm-0.6.1-r4 - Frame Streams implementation in C
 fuse3-libs-3.18.3-r0 - Reference implementation of the Linux FUSE (Filesystem in Userspace) interface (libraries)
-g++-15.2.0-r5 - GNU C++ standard library and compiler
+g++-15.2.0-r9 - GNU C++ standard library and compiler
 gawk-5.3.2-r2 - GNU awk pattern-matching language
-gcc-15.2.0-r5 - The GNU Compiler Collection
-gcc-gdb-15.2.0-r5 - The GNU Compiler Collection (gdb printers)
+gc-8.2.12-r0 - garbage collector for C and C++
+gcc-15.2.0-r9 - The GNU Compiler Collection
+gcc-gdb-15.2.0-r9 - The GNU Compiler Collection (gdb printers)
 gdb-16.3-r4 - The GNU Debugger
 gdb-doc-16.3-r4 - The GNU Debugger (documentation)
 gdb-multiarch-16.3-r4 - The GNU Debugger for all supported architectures
 gdbm-1.26-r0 - GNU dbm is a set of database routines that use extensible hashing
 gdk-pixbuf-2.44.8-r0 - GTK+ image loading library
-git-2.54.1-r0 - Distributed version control system
-git-init-template-2.54.1-r0 - Git init template directory
-git-lfs-3.7.1-r2 - Git extension for versioning large files
-git-perl-2.54.1-r0 - Additional Git commands that requires perl
-gitea-1.25.4-r5 - Self-hosted Git service written in Go
-gitea-doc-1.25.4-r5 - Self-hosted Git service written in Go (documentation)
-github-cli-2.97.0-r2 - CLI for dealing with GitHub
-github-cli-bash-completion-2.97.0-r2 - Bash completions for github-cli
-github-cli-doc-2.97.0-r2 - CLI for dealing with GitHub (documentation)
-glib-2.88.4-r0 - Low-level core library that forms the basis for projects such as GTK and GNOME
+ghostscript-fonts-8.11-r5 - Fonts and font metrics distributed with Ghostscript
+giflib-6.1.3-r0 - A library for reading and writing GIF images
+git-2.56.1-r0 - Distributed version control system
+git-init-template-2.56.1-r0 - Git init template directory
+git-lfs-3.8.1-r1 - Git extension for versioning large files
+git-perl-2.56.1-r0 - Additional Git commands that requires perl
+gitea-28.3.0-r1 - Self-hosted Git service written in Go
+gitea-doc-28.3.0-r1 - Self-hosted Git service written in Go (documentation)
+github-cli-2.106.0-r0 - CLI for dealing with GitHub
+github-cli-bash-completion-2.106.0-r0 - Bash completions for github-cli
+github-cli-doc-2.106.0-r0 - CLI for dealing with GitHub (documentation)
+glib-2.90.2-r0 - Low-level core library that forms the basis for projects such as GTK and GNOME
+glslang-libs-1.4.341.0-r0 - Khronos reference front-end for GLSL, ESSL, and sample SPIR-V generator (libraries)
 glycin-image-rs-2.2.6-r0 - Sandboxed and extendable image decoding (glycin-image-rs loader)
 glycin-svg-2.2.6-r0 - Sandboxed and extendable image decoding (glycin-svg loader)
 gmp-6.3.0-r4 - free library for arbitrary precision arithmetic
 gmp-dev-6.3.0-r4 - free library for arbitrary precision arithmetic (development files)
-gnupg-2.4.9-r1 - GNU Privacy Guard 2 - meta package for full GnuPG suite
-gnupg-dirmngr-2.4.9-r1 - GNU Privacy Guard 2 - network certificate management service
-gnupg-gpgconf-2.4.9-r1 - GNU Privacy Guard 2 - core configuration utilities
-gnupg-keyboxd-2.4.9-r1 - GNU Privacy Guard 2 - keyboxd manager
-gnupg-utils-2.4.9-r1 - GNU Privacy Guard 2 - utility programs
-gnupg-wks-client-2.4.9-r1 - GNU Privacy Guard 2 - Web Key Service client
+gnupg-2.5.22-r0 - GNU Privacy Guard 2 - meta package for full GnuPG suite
+gnupg-dirmngr-2.5.22-r0 - GNU Privacy Guard 2 - network certificate management service
+gnupg-gpgconf-2.5.22-r0 - GNU Privacy Guard 2 - core configuration utilities
+gnupg-keyboxd-2.5.22-r0 - GNU Privacy Guard 2 - keyboxd manager
+gnupg-utils-2.5.22-r0 - GNU Privacy Guard 2 - utility programs
+gnupg-wks-client-2.5.22-r0 - GNU Privacy Guard 2 - Web Key Service client
 gnutls-3.8.14-r0 - TLS protocol implementation
-go-1.26.11-r0 - Go programming language compiler
+go-1.27.5-r0 - Go programming language compiler
 gobject-introspection-1.86.0-r2 - Introspection system for GObject-based libraries
-gpg-2.4.9-r1 - GNU Privacy Guard 2 - public key operations only
-gpg-agent-2.4.9-r1 - GNU Privacy Guard 2 - cryptographic agent
-gpg-wks-server-2.4.9-r1 - GNU Privacy Guard 2 - Web Key Service server
-gpgsm-2.4.9-r1 - GNU Privacy Guard 2 - S/MIME version
-gpgv-2.4.9-r1 - GNU Privacy Guard 2 - signature verification only
-graphene-1.10.8-r5 - A thin layer of graphic data types
-graphite2-1.3.14-r6 - reimplementation of the SIL Graphite text processing engine
+gpg-2.5.22-r0 - GNU Privacy Guard 2 - public key operations only
+gpg-agent-2.5.22-r0 - GNU Privacy Guard 2 - cryptographic agent
+gpg-wks-server-2.5.22-r0 - GNU Privacy Guard 2 - Web Key Service server
+gpgsm-2.5.22-r0 - GNU Privacy Guard 2 - S/MIME version
+gpgv-2.5.22-r0 - GNU Privacy Guard 2 - signature verification only
+gpm-libs-1.20.7-r6 - A mouse server for the console (libraries)
+graphene-1.10.8-r6 - A thin layer of graphic data types
+graphicsmagick-1.3.49-r0 - Image processing system
+graphicsmagick-c++-1.3.49-r0 - Image processing system (c++ module)
+graphite2-1.3.15-r0 - reimplementation of the SIL Graphite text processing engine
 grep-3.12-r0 - Searches input files for lines containing a match to a specified pattern
 groff-1.24.2-r0 - GNU troff text-formatting system
-grub-2.16-r4 - Bootloader with support for Linux, Multiboot and more
-grub-efi-2.16-r4 - Bootloader with support for Linux, Multiboot and more (EFI version)
-gsm-1.0.23-r0 - Shared libraries for GSM speech compressor
+gsm-1.0.24-r0 - Shared libraries for GSM speech compressor
 gst-plugins-bad-1.28.9-r0 - GStreamer streaming media framework bad plug-ins
-gst-plugins-base-1.28.3-r0 - GStreamer streaming media framework base plug-ins
-gstreamer-1.28.3-r0 - GStreamer streaming media framework
-gstreamer-ptp-helper-1.28.3-r0 - GStreamer streaming media framework (ptp helper)
+gst-plugins-base-1.28.9-r0 - GStreamer streaming media framework base plug-ins
+gstreamer-1.28.9-r1 - GStreamer streaming media framework
+gstreamer-ptp-helper-1.28.9-r1 - GStreamer streaming media framework (ptp helper)
 gtk+3.0-3.24.52-r0 - The GTK+ Toolkit (v3)
 gtk-update-icon-cache-3.24.52-r0 - The GTK+ Toolkit (v3)
 gtk4.0-4.24.2-r0 - The GTK Toolkit (v4)
-harfbuzz-13.2.1-r0 - Text shaping library
+harfbuzz-15.1.0-r0 - Text shaping library
 harfbuzz-subset-15.1.0-r0 - Harfbuzz subset library
-hexdump-2.42.3-r1 - Hexdump from util-linux
+hexdump-2.42.4-r3 - Hexdump from util-linux
 hicolor-icon-theme-0.18-r0 - Freedesktop.org Hicolor icon theme
 htop-3.5.3-r0 - Interactive process viewer
 htop-doc-3.5.3-r0 - Interactive process viewer (documentation)
 httpie-3.2.4-r2 - CLI, cURL-like tool
 httpie-doc-3.2.4-r2 - CLI, cURL-like tool (documentation)
 httpie-pyc-3.2.4-r2 - Precompiled Python bytecode for httpie
-hwdata-pci-0.408-r0 - Hardware identification and configuration data (pci data)
+hwdata-pci-0.413-r0 - Hardware identification and configuration data (pci data)
 hydra-9.6-r1 - fast network logon cracker with support for many different services
 hydra-doc-9.6-r1 - fast network logon cracker with support for many different services (documentation)
 icu-data-full-78.3-r0 - Full ICU data
@@ -210,15 +223,16 @@ icu-libs-78.3-r0 - International Components for Unicode library (libraries)
 iftop-1.0_pre4-r0 - A tool to display bandwidth usage on an interface
 iftop-doc-1.0_pre4-r0 - A tool to display bandwidth usage on an interface (documentation)
 imath-3.2.2-r1 - C++ and python library of 2D and 3D vector, matrix, and math operations for computer graphics
-inotify-tools-4.23.9.0-r0 - C library and CLI tools providing a simple interface to inotify
-inotify-tools-libs-4.23.9.0-r0 - C library and CLI tools providing a simple interface to inotify (libraries)
+imlib2-1.12.6-r0 - Image manipulation library
+inotify-tools-4.25.9.0-r0 - C library and CLI tools providing a simple interface to inotify
+inotify-tools-libs-4.25.9.0-r0 - C library and CLI tools providing a simple interface to inotify (libraries)
 iodine-0.8.0-r2 - IP over DNS tunnel
 iodine-doc-0.8.0-r2 - IP over DNS tunnel (documentation)
-iproute2-7.0.0-r0 - IP Routing Utilities
-iproute2-doc-7.0.0-r0 - IP Routing Utilities (documentation)
-iproute2-minimal-7.0.0-r0 - IP Routing Utilities (/sbin/ip only)
-iproute2-ss-7.0.0-r0 - IP Routing Utilities (socket statistics tool)
-iproute2-tc-7.0.0-r0 - IP Routing Utilities (traffic control and XDP support)
+iproute2-7.3.0-r0 - IP Routing Utilities
+iproute2-doc-7.3.0-r0 - IP Routing Utilities (documentation)
+iproute2-minimal-7.3.0-r0 - IP Routing Utilities (/sbin/ip only)
+iproute2-ss-7.3.0-r0 - IP Routing Utilities (socket statistics tool)
+iproute2-tc-7.3.0-r0 - IP Routing Utilities (traffic control and XDP support)
 iptables-1.8.13-r0 - Linux kernel firewall, NAT and packet mangling tools
 iptables-doc-1.8.13-r0 - Linux kernel firewall, NAT and packet mangling tools (documentation)
 iptraf-ng-1.2.2-r0 - An IP Network Monitoring tool
@@ -227,82 +241,104 @@ isl26-0.26-r2 - An Integer Set Library for the Polyhedral Model
 iso-codes-4.20.1-r0 - ISO codes and their translations
 iw-6.17-r0 - nl80211 based CLI configuration utility for wireless devices
 iw-doc-6.17-r0 - nl80211 based CLI configuration utility for wireless devices (documentation)
-jansson-2.15.0-r0 - lightweight JSON library
+jack-1.9.22-r4 - The Jack Audio Connection Kit
+jansson-2.15.1-r0 - lightweight JSON library
 jemalloc-5.3.0-r6 - general purpose malloc(3) implementation that emphasizes fragmentation avoidance and scalable concurrency support
 john-1.9.0-r8 - John the Ripper password cracker
 john-doc-1.9.0-r8 - John the Ripper password cracker (documentation)
 jq-1.8.2-r0 - A lightweight and flexible command-line JSON processor
 jq-doc-1.8.2-r0 - A lightweight and flexible command-line JSON processor (documentation)
-json-c-0.18-r1 - A JSON implementation in C
+json-c-0.19-r1 - A JSON implementation in C
 keyutils-libs-1.6.3-r4 - Key utilities library
 kmod-34.4-r0 - Linux kernel module management utilities
 kmod-libs-34.4-r0 - Linux kernel module management utilities (libraries)
 krb5-conf-1.0-r2 - Shared krb5.conf for both MIT krb5 and heimdal
-krb5-libs-1.22.3-r0 - The shared libraries used by Kerberos 5
+krb5-libs-1.22.5-r0 - The shared libraries used by Kerberos 5
 lame-libs-3.100-r5 - An MP3 encoder and graphical frame analyzer (libraries)
 lcms2-2.19.1-r0 - Color Management Engine
-ldb-4.23.8-r0 - Schema-less, ldap like, API and database
+ldb-4.23.15-r0 - Schema-less, ldap like, API and database
 lddtree-1.27-r0 - List dynamic dependencies as a tree
-less-702-r0 - File pager
+less-710-r0 - File pager
 libSvtAv1Enc-4.3.1-r0 - Scalable Vector Technology for AV1 encoder (SVT-AV1 Encoder)
-libapk-3.0.11-r0 - Alpine Package Keeper - package manager for alpine
-libarchive-3.8.11-r0 - library that can create and read several streaming archive formats
+libapk-3.0.15-r0 - Alpine Package Keeper - package manager for alpine
+libarchive-3.8.11-r1 - library that can create and read several streaming archive formats
 libasm-0.195-r0 - Library to assemble and disassamble instructions
 libass-0.17.5-r0 - Portable library for SSA/ASS subtitle rendering
 libassuan-3.0.2-r0 - IPC library used by some GnuPG related software
 libasyncns-0.8-r5 - Asynchronous Name Service Library
 libatk-1.0-2.62.2-r0 - ATK library accessibility interfaces (1.0)
 libatk-bridge-2.0-2.62.2-r0 - GTK+2.0 module that bridges ATK to D-Bus at-spi
-libatomic-15.2.0-r5 - GCC Atomic library
+libatomic-15.2.0-r9 - GCC Atomic library
 libattr-2.5.2-r2 - utilities for managing filesystem extended attributes (libraries)
-libauth-samba-4.23.8-r0 - Samba auth library shared by common-tools, server and clients
-libblkid-2.42.3-r1 - Block device identification library from util-linux
+libauth-samba-4.23.15-r0 - Samba auth library shared by common-tools, server and clients
+libavif-1.4.2-r0 - Library for encoding and decoding .avif files
+libblkid-2.42.4-r3 - Block device identification library from util-linux
 libbluray-1.5.0-r0 - Library for Blu-Ray disc playback
 libbsd-0.12.2-r0 - commonly-used BSD functions not implemented by all libcs
 libbson-1.30.14-r0 - Building, parsing, and iterating BSON documents
 libburn-1.5.8-r0 - Library for reading, mastering and writing optical discs
 libbz2-1.0.8-r6 - Shared library for bz2
-libcap-ng-0.8.5-r2 - POSIX capabilities library
-libcap2-2.78-r0 - POSIX 1003.1e capabilities (libraries)
+libcaca-0.99_beta20-r5 - graphics library that outputs text instead of pixels
+libcap-ng-0.9.6-r0 - POSIX capabilities library
+libcap2-2.78-r1 - POSIX 1003.1e capabilities (libraries)
+libcdio-2.3.0-r0 - GNU Compact Disc Input and Control Library
+libcdio-paranoia-10.2.2.0.2_git20260227-r0 - CD paranoia on top of libcdio
 libcom_err-1.47.4-r0 - Common error description library
 libcrypto3-3.5.10-r0 - Crypto library from openssl
-libcurl-8.23.0-r0 - The multiprotocol file transfer library
+libcurl-8.24.0-r0 - The multiprotocol file transfer library
 libdav1d-1.5.5-r0 - small and fast AV1 Decoder (libraries)
 libdc1394-2.2.7-r0 - High level programming interface to control IEEE 1394 based cameras
 libde265-1.1.3-r0 - Open h.265 video codec implementation
 libdebuginfod-0.195-r0 - Library to retrieve debug infos
 libdeflate-1.26-r0 - Library for fast, whole-buffer DEFLATE-based compression and decompression
-libdnet-1.18.0-r0 - simplified, portable interface to several low-level networking routines
+libdisplay-info-0.3.0-r1 - EDID and DisplayID library
+libdnet-1.18.2-r0 - simplified, portable interface to several low-level networking routines
+libdovi-3.3.2-r0 - Library to read & write Dolby Vision metadata
 libdrm-2.4.134-r0 - Userspace interface to kernel DRM services
 libdvdcss-1.4.3-r0 - Library for accessing DVDs like a block device without having to bother about the decryption
 libdvdnav-6.1.1-r1 - a library for sophisticated DVD navigation features
 libdvdread-6.1.3-r2 - Simple foundation for reading DVD video disks
 libdw-0.195-r0 - Library to read DWARF, find separate debuginfo, symbols and inspect process state
-libeconf-0.8.3-r0 - Enhanced Config File Parser
-libedit-20260508.3.1-r1 - BSD line editing library
+libeconf-0.8.8-r0 - Enhanced Config File Parser
+libedit-20260512.3.1-r0 - BSD line editing library
+libedit-dev-20260512.3.1-r0 - BSD line editing library (development files)
 libelf-0.195-r0 - Library to read, modify and create ELF files
 libepoxy-1.5.10-r1 - Direct Rendering Manager runtime library
 libevent-2.1.13-r0 - An event notification library
+libexif-0.6.26-r0 - library to parse an EXIF file and read the data from those tags
 libexpat-2.11.0-r0 - XML Parser library written in C (libraries)
-libfdisk-2.42.3-r1 - Partitioning library for fdisk-like programs
-libffi-3.8.2-r0 - portable, high level programming interface to various calling conventions.
-libffi-dev-3.8.2-r0 - portable, high level programming interface to various calling conventions. (development files)
+libfdisk-2.42.4-r3 - Partitioning library for fdisk-like programs
+libffi-3.8.3-r0 - portable, high level programming interface to various calling conventions.
+libffi-dev-3.8.3-r0 - portable, high level programming interface to various calling conventions. (development files)
 libflac-1.5.0-r0 - Free Lossless Audio Codec (libFLAC)
 libfontenc-1.1.10-r0 - X11 font encoding library
-libformw-6.6_p20260516-r0 - Console display library (libformw)
+libformw-6.6_p20261114-r0 - Console display library (libformw)
 libfreeaptx-0.2.2-r0 - Free implementation of Audio Processing Technology codec (aptX)
-libgcc-15.2.0-r5 - GNU C compiler runtime libraries
-libgcc-static-15.2.0-r5 - GNU C compiler runtime libraries
-libgcrypt-1.12.2-r0 - General purpose crypto library based on the code used in GnuPG
+libgcc-15.2.0-r9 - GNU C compiler runtime libraries
+libgcc-static-15.2.0-r9 - GNU C compiler runtime libraries
+libgcrypt-1.12.4-r0 - General purpose crypto library based on the code used in GnuPG
 libglycin-2.2.6-r0 - Sandboxed and extendable image decoding
 libgmpxx-6.3.0-r4 - C++ support for gmp
-libgomp-15.2.0-r5 - GCC shared-memory parallel programming API library
+libgomp-15.2.0-r9 - GCC shared-memory parallel programming API library
 libgpg-error-1.61-r0 - Support library for libgcrypt
 libgudev-238-r1 - GObject-based wrapper library for libudev
+libheif-1.23.7-r0 - ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
+libheif-aom-1.23.7-r0 - libheif AVIF/AV1 encoder and decoder plugins using libaom
+libheif-dav1d-1.23.7-r0 - libheif AVIF/AV1 decoder plugin using dav1d
+libheif-ffmpeg-1.23.7-r0 - libheif HEVC (H.265) and AVC (H.264) decoder plugin using FFmpeg
+libheif-jpeg-1.23.7-r0 - libheif JPEG decoder and encoder plugins for JPEG-in-HEIF images
+libheif-libde265-1.23.7-r0 - libheif HEIC/HEVC (H.265) decoder plugin using libde265
+libheif-openh264-1.23.7-r0 - libheif AVC (H.264) decoder plugin using OpenH264
+libheif-openjpeg-1.23.7-r0 - libheif JPEG 2000 encoder and decoder plugins using OpenJPEG
+libheif-rav1e-1.23.7-r0 - libheif AVIF/AV1 encoder plugin using rav1e
+libheif-svtenc-1.23.7-r0 - libheif AVIF/AV1 encoder plugin using SVT-AV1
+libheif-x264-1.23.7-r0 - libheif AVC (H.264) encoder plugin using x264
+libheif-x265-1.23.7-r0 - libheif HEIC/HEVC (H.265) encoder plugin using x265
 libhistory-8.3.3-r1 - GNU History Library
 libhwy-1.4.0-r1 - Performance-portable, length-agnostic SIMD with runtime dispatch
 libice-1.1.2-r0 - X11 Inter-Client Exchange library
-libidn-1.43-r0 - Encode/Decode library for internationalized domain names
+libid3tag-0.16.4-r0 - MAD ID3 tagger for MP3 audio files
+libidn-1.44-r0 - Encode/Decode library for internationalized domain names
 libidn2-2.3.8-r0 - Encode/Decode library for internationalized domain names
 libidn2-dev-2.3.8-r0 - Encode/Decode library for internationalized domain names (development files)
 libintl-1.0-r0 - GNU gettext runtime library
@@ -313,52 +349,57 @@ libjxl-0.12.0-r1 - JPEG XL image format reference implementation
 libksba-1.7.0-r0 - Libksba is a CMS and X.509 access library
 libldac-2.0.2.3-r1 - Lossy audio codec for Bluetooth connections
 libldap-2.6.15-r0 - OpenLDAP libraries
-libltdl-2.6.0-r1 - Runtime libraries for GNU Libtool Dynamic Module Loader
-libmagic-5.47-r2 - File type identification library
+libltdl-2.6.2-r1 - Runtime libraries for GNU Libtool Dynamic Module Loader
+libmagic-5.48-r0 - File type identification library
 libmaxminddb-libs-1.13.3-r0 - Maxmind GeoIP2 database library (libraries)
-libmd-1.2.0-r0 - Message Digest functions from BSD systems
+libmd-1.3.0-r0 - Message Digest functions from BSD systems
 libmemcached-libs-1.1.4-r1 - Client library and command line tools for memcached server (resurrected) (libraries)
-libmenuw-6.6_p20260516-r0 - Console display library (libmenuw)
+libmenuw-6.6_p20261114-r0 - Console display library (libmenuw)
 libmnl-1.0.5-r2 - Library for minimalistic netlink
 libmodplug-0.8.9.0-r3 - A MOD playing library
-libmount-2.42.3-r1 - Block device identification library from util-linux
+libmount-2.42.4-r3 - Block device identification library from util-linux
 libmspack-0.11_alpha-r1 - Library for Microsoft CAB compression formats
 libnbcompat-1.0.2-r1 - Portable NetBSD-compatibility library
-libncurses++-6.6_p20260516-r0 - Console display library (libncurses++)
-libncursesw-6.6_p20260516-r0 - Console display library (libncursesw)
+libncurses++-6.6_p20261114-r0 - Console display library (libncurses++)
+libncursesw-6.6_p20261114-r0 - Console display library (libncursesw)
 libnet-1.3-r0 - A generic networking API that provides access to several protocols.
 libnetfilter_conntrack-1.1.1-r0 - programming interface (API) to the in-kernel connection tracking state table
 libnetfilter_cthelper-1.0.1-r2 - A Netfilter netlink library for connection tracking helpers
 libnetfilter_cttimeout-1.0.1-r2 - Library for the connection tracking timeout infrastructure
 libnetfilter_queue-1.0.5-r2 - API to packets that have been queued by the kernel packet filter
 libnfnetlink-1.0.2-r3 - low-level library for netfilter related kernel/userspace communication
-libnftnl-1.3.1-r0 - Netfilter library providing interface to the nf_tables subsystem
-libnl3-3.11.0-r0 - Library for applications dealing with netlink sockets
+libnftnl-1.3.2-r0 - Netfilter library providing interface to the nf_tables subsystem
+libnl3-3.12.0-r0 - Library for applications dealing with netlink sockets
 libogg-1.3.6-r0 - Ogg bitstream and framing library
 libopenmpt-0.8.10-r0 - Cross-platform library to render tracker music to a PCM audio stream
-libpanelw-6.6_p20260516-r0 - Console display library (libpanelw)
-libpcap-1.10.7-r0 - Portable library for network traffic capture
-libpcap-dev-1.10.7-r0 - Portable library for network traffic capture (development files)
+libpanelw-6.6_p20261114-r0 - Console display library (libpanelw)
+libpcap-1.11.1-r0 - Portable library for network traffic capture
+libpcap-dev-1.11.1-r0 - Portable library for network traffic capture (development files)
 libpciaccess-0.19-r0 - X11 PCI access library
+libpcre2-16-10.49-r0 - PCRE2 with 16 bit character support
+libpcre2-32-10.49-r0 - PCRE2 with 32 bit character support
 libpipeline-1.5.8-r1 - C pipeline manipulation library
+libplacebo-7.387.0-r0 - Reusable library for GPU-accelerated video/image rendering
 libpng-1.6.59-r0 - Portable Network Graphics library
-libpq-18.7-r0 - PostgreSQL client library
-libpq-dev-18.7-r0 - PostgreSQL client library (development files)
+libpq-19.0-r1 - PostgreSQL client library
+libpq-dev-19.0-r1 - PostgreSQL client library (development files)
 libpsl-0.21.5-r3 - C library for the Publix Suffix List
 libpsl-dev-0.21.5-r3 - C library for the Publix Suffix List (development files)
 libpsl-utils-0.21.5-r3 - C library for the Publix Suffix List (utils)
-libpulse-17.0-r7 - Pulseaudio libraries
+libpulse-17.0-r10 - Pulseaudio libraries
 libpwquality-1.4.5-r6 - Password quality checking library
 libraw1394-2.1.2-r5 - Library to provide access to Linux 1394 subsystem
 librist-0.2.15-r0 - Reliable Internet Stream Transport (RIST)
 librsvg-2.63.4-r0 - Library to render SVG images to Cairo surfaces
 librtmp-2.4_git20190330-r5 - Real Time Messaging Protocol (RTMP) library
+libsamplerate-0.2.2-r3 - Secret Rabbit Code - aka Sample Rate Converter for audio
 libsasl-2.1.28-r9 - Cyrus Simple Authentication and Security Layer (SASL) library
-libseccomp-2.6.1-r0 - interface to the Linux Kernel's syscall filtering mechanism
+libseccomp-2.6.2-r0 - interface to the Linux Kernel's syscall filtering mechanism
 libsharpyuv-1.6.0-r0 - Libraries for working with WebP images (libsharpyuv library)
+libsixel-1.8.7_p2-r0 - SIXEL encoder/decoder implementation
 libsm-1.2.6-r0 - X11 Session Management library
-libsmartcols-2.42.3-r1 - Formatting library for ls-like programs
-libsmbclient-4.23.8-r0 - The SMB client library
+libsmartcols-2.42.4-r3 - Formatting library for ls-like programs
+libsmbclient-4.23.15-r0 - The SMB client library
 libsmi-0.5.0-r5 - Library to access SMI management information
 libsndfile-1.2.2-r3 - C library for reading and writing files containing sampled sound
 libsodium-1.0.22-r0 - P(ortable|ackageable) NaCl-based crypto library
@@ -367,19 +408,20 @@ libsrtp-2.8.0-r0 - implementation of the Secure Real-time Transport Protocol (SR
 libssh-0.12.2-r0 - Library for accessing ssh client services through C libraries
 libssh2-1.11.1-r4 - library for accessing ssh1/ssh2 protocol servers
 libssl3-3.5.10-r0 - SSL shared libraries
-libstdc++-15.2.0-r5 - GNU C++ standard runtime library
-libstdc++-dev-15.2.0-r5 - GNU C++ standard runtime library (development files)
-libtasn1-4.21.0-r0 - The ASN.1 library used in GNUTLS
+libstdc++-15.2.0-r9 - GNU C++ standard runtime library
+libstdc++-dev-15.2.0-r9 - GNU C++ standard runtime library (development files)
+libtasn1-4.21.0-r1 - The ASN.1 library used in GNUTLS
 libtheora-1.2.0-r1 - An open video codec developed by the Xiph.org
-libtool-2.6.0-r1 - Generic library support script
-libucontext-1.5.1-r0 - ucontext function implementations
-libucontext-dev-1.5.1-r0 - ucontext function implementations (development files)
+libtool-2.6.2-r1 - Generic library support script
+libturbojpeg-3.1.3-r0 - Accelerated baseline JPEG compression and decompression library
+libucontext-1.5.2-r0 - ucontext function implementations
+libucontext-dev-1.5.2-r0 - ucontext function implementations (development files)
 libudfread-1.2.0-r1 - UDF reader library
 libunibreak-6.1-r0 - Implementation of the line breaking and word breaking algorithms
 libunistring-1.4.2-r0 - Library for manipulating Unicode strings and C strings
 libunwind-1.8.3-r0 - Portable and efficient C programming interface (API) to determine the call-chain of a program
 libusb-1.0.30-r0 - Library that enables userspace access to USB devices
-libuuid-2.42.3-r1 - DCE compatible Universally Unique Identifier library
+libuuid-2.42.4-r3 - DCE compatible Universally Unique Identifier library
 libuv-1.52.1-r0 - Cross-platform asychronous I/O
 libva-2.24.1-r0 - Video Acceleration (VA) API for Linux
 libvdpau-1.5-r4 - Hardware-accelerated video playback library
@@ -387,10 +429,11 @@ libverto-0.3.2-r2 - Main loop abstraction library
 libvncserver-0.9.15-r0 - Library to make writing a vnc server easy
 libvorbis-1.3.7-r2 - Vorbis codec library
 libvpx-1.17.0-r0 - Library for the vp8/vp9 codecs
-libwbclient-4.23.8-r0 - Samba winbind client libraries
+libwbclient-4.23.15-r0 - Samba winbind client libraries
 libwebp-1.6.0-r0 - Libraries for working with WebP images
 libwebpdemux-1.6.0-r0 - Libraries for working with WebP images (libwebpdemux library)
 libwebpmux-1.6.0-r0 - Libraries for working with WebP images (libwebpmux library)
+libwmflite-0.2.15-r0 - A library for parsing Windows MetaFile vector graphics (WMF).
 libx11-1.8.14-r0 - X11 client-side library
 libxau-1.0.12-r0 - X11 authorisation library
 libxaw-1.0.16-r1 - X Athena Widget Set
@@ -413,8 +456,10 @@ libxml2-dev-2.13.9-r5 - XML parsing library, version 2 (development files)
 libxml2-utils-2.13.9-r5 - XML utilities
 libxmu-1.3.1-r0 - X11 miscellaneous micro-utility library
 libxpm-3.5.20-r0 - X11 pixmap library
+libxpresent-1.0.2-r0 - A Xlib-compatible API for the Present extension
 libxrandr-1.5.5-r0 - X11 RandR extension library
 libxrender-0.9.13-r0 - X Rendering Extension client library
+libxscrnsaver-1.2.5-r0 - X.Org screen saver extension
 libxshmfence-1.3.3-r0 - X11 shared memory fences
 libxslt-1.1.43-r4 - XML stylesheet transformation library
 libxslt-dev-1.1.43-r4 - XML stylesheet transformation library (development files)
@@ -424,175 +469,187 @@ libxtst-1.2.6-r0 - X11 Testing -- Resource extension library
 libxv-1.0.13-r0 - X11 Video extension library
 libxxf86vm-1.1.7-r0 - X11 XFree86 video mode extension library
 libxxhash-0.8.3-r1 - Extremely fast non-cryptographic hash algorithm (libraries)
+libyuv-0.0.1985-r0 - Library for YUV scaling
 libzbar-0.23.93-r2 - Port of ZBAR BAR CODE READER (library)
-libzip-1.11.4-r2 - C library for manipulating zip archives
+libzip-1.12.1-r0 - C library for manipulating zip archives
 libzmq-4.3.5-r2 - The ZeroMQ messaging library and tools (libraries)
-linux-headers-7.0.0-r1 - Linux system headers
-linux-pam-1.7.1-r2 - Linux PAM (Pluggable Authentication Modules for Linux)
-linux-virt-7.3.7-r1 - Linux lts kernel
-llvm22-libs-22.1.3-r1 - LLVM 22 runtime library
+lilv-libs-0.28.0-r0 - C library for simpler use of LV2 plugins (libraries)
+links-2.30-r1 - Web browser running in both graphics and text mode
+links-doc-2.30-r1 - Web browser running in both graphics and text mode (documentation)
+linux-headers-7.2.1-r0 - Linux system headers
+linux-pam-1.7.3-r0 - Linux PAM (Pluggable Authentication Modules for Linux)
+linux-virt-7.3.11-r0 - Linux lts kernel
 llvm23-libs-23.1.6-r0 - LLVM 23 runtime library
-lmdb-0.9.35-r0 - Lightning Memory-Mapped Database
-logger-2.42.3-r1 - Logger from util-linux
-losetup-2.42.3-r1 - Loop disk setup from util-linux
-lsblk-2.42.3-r1 - Block device list tool from util-linux
-lscpu-2.42.3-r1 - CPU architecture information helper
-lsof-4.99.6-r0 - LiSt Open Files
-lsof-doc-4.99.6-r0 - LiSt Open Files (documentation)
+lmdb-0.9.36-r0 - Lightning Memory-Mapped Database
+logger-2.42.4-r3 - Logger from util-linux
+losetup-2.42.4-r3 - Loop disk setup from util-linux
+lsblk-2.42.4-r3 - Block device list tool from util-linux
+lscpu-2.42.4-r3 - CPU architecture information helper
+lsof-4.99.7-r0 - LiSt Open Files
+lsof-doc-4.99.7-r0 - LiSt Open Files (documentation)
 ltrace-0.7.3-r6 - Tracks runtime library calls in dynamically linked programs
 ltrace-doc-0.7.3-r6 - Tracks runtime library calls in dynamically linked programs (documentation)
-lua5.4-libs-5.4.8-r0 - Lua dynamic library runtime
+lua5.4-libs-5.4.9-r0 - Lua dynamic library runtime
+luajit-2.1_p20251030-r0 - OpenResty's branch of LuaJIT
+lynx-2.9.3-r0 - Cross-platform text-based browser
+lynx-doc-2.9.3-r0 - Cross-platform text-based browser (documentation)
 lz4-libs-1.10.0-r1 - LZ4 is lossless compression algorithm with fast decoder @ multiple GB/s per core. (libraries)
 lzo-2.10-r5 - LZO -- a real-time data compression library
-m4-1.4.20-r1 - GNU macro processor
+m4-1.4.21-r0 - GNU macro processor
 macchanger-1.7.0-r3 - An utility for viewing/manipulating the MAC address of network interfaces
 macchanger-doc-1.7.0-r3 - An utility for viewing/manipulating the MAC address of network interfaces (documentation)
 make-4.4.1-r4 - GNU make utility to maintain groups of programs
-man-db-2.13.1-r1 - The man command and related utilities for examining on-line help files
-mariadb-connector-c-3.4.6-r0 - The MariaDB Native Client library (C driver)
+man-db-2.13.3-r0 - The man command and related utilities for examining on-line help files
+mariadb-connector-c-3.4.9-r0 - The MariaDB Native Client library (C driver)
 masscan-1.3.2-r2 - TCP port scanner, spews SYN packets asynchronously, scanning entire Internet in under 5 minutes
 masscan-doc-1.3.2-r2 - TCP port scanner, spews SYN packets asynchronously, scanning entire Internet in under 5 minutes (documentation)
 mbedtls3-3.6.8-r0 - Light-weight cryptographic and SSL/TLS library
-mcookie-2.42.3-r1 - Generate random numbers for xauth from util-linux
-mdev-conf-4.11-r0 - Configuration files for mdev and mdevd
-mesa-26.3.1-r0 - Mesa DRI OpenGL library
-mesa-dri-gallium-26.3.1-r0 - Mesa gallium DRI drivers
-mesa-egl-26.3.1-r0 - Mesa libEGL runtime libraries
-mesa-gbm-26.3.1-r0 - Mesa gbm library
-mesa-gl-26.3.1-r0 - Mesa libGL runtime libraries
-mesa-gles-26.3.1-r0 - Mesa libGLESv2 runtime libraries
+mcookie-2.42.4-r3 - Generate random numbers for xauth from util-linux
+mdev-conf-4.11.2-r0 - Configuration files for mdev and mdevd
+mesa-26.3.2-r0 - Mesa DRI OpenGL library
+mesa-dri-gallium-26.3.2-r0 - Mesa gallium DRI drivers
+mesa-egl-26.3.2-r0 - Mesa libEGL runtime libraries
+mesa-gbm-26.3.2-r0 - Mesa gbm library
+mesa-gl-26.3.2-r0 - Mesa libGL runtime libraries
+mesa-gles-26.3.2-r0 - Mesa libGLESv2 runtime libraries
 minizip-1.4-r0 - a library for manipulation with files from .zip archives
-mitmproxy-11.0.0-r3 - Interactive TLS-capable intercepting HTTP proxy
-mitmproxy-pyc-11.0.0-r3 - Precompiled Python bytecode for mitmproxy
+mitmproxy-12.3.1-r0 - Interactive TLS-capable intercepting HTTP proxy
+mitmproxy-pyc-12.3.1-r0 - Precompiled Python bytecode for mitmproxy
 mkfontscale-1.2.4-r0 - Scalable font index generator for X
 mkinitfs-3.15.0-r0 - Tool to generate initramfs images for Alpine
 mongo-c-driver-1.30.14-r0 - Client library written in C for MongoDB
-mount-2.42.3-r1 - mount tool from util-linux
+mount-2.42.4-r3 - mount tool from util-linux
 mpc1-1.3.1-r1 - Multiprecision C library
 mpdecimal-4.0.1-r0 - complete implementation of the General Decimal Arithmetic Specification
 mpfr4-4.2.2-r0 - multiple-precision floating-point library
-mpg123-libs-1.33.5-r0 - Console-based MPEG Audio Player for Layers 1, 2 and 3 (libraries)
+mpg123-libs-1.33.7-r0 - Console-based MPEG Audio Player for Layers 1, 2 and 3 (libraries)
+mpv-0.42.0-r0 - Video player based on MPlayer/mplayer2
+mpv-lua-scripts-0.42.0-r0 - Video player based on MPlayer/mplayer2 (lua scripts)
 mtools-4.0.50-r0 - collection of utilities to access MS-DOS disks from Unix without mounting them
-mtr-0.96-r2 - Full screen ncurses traceroute tool
-mtr-doc-0.96-r2 - Full screen ncurses traceroute tool (documentation)
+mtr-0.96-r3 - Full screen ncurses traceroute tool
+mtr-doc-0.96-r3 - Full screen ncurses traceroute tool (documentation)
 mtree-portable-0_git20220519-r1 - Utility for mapping and checking directory hierarchies
-musl-1.2.6-r3 - the musl c library (libc) implementation
-musl-dbg-1.2.6-r3 - the musl c library (libc) implementation (debug symbols)
-musl-dev-1.2.6-r3 - the musl c library (libc) implementation (development files)
+musl-1.2.6-r7 - the musl c library (libc) implementation
+musl-dbg-1.2.6-r7 - the musl c library (libc) implementation (debug symbols)
+musl-dev-1.2.6-r7 - the musl c library (libc) implementation (development files)
 musl-fts-1.2.7-r7 - fts(3) functions, which are missing in musl libc
 musl-obstack-1.2.3-r2 - Standalone library to implement GNU libc's obstack
-musl-utils-1.2.6-r3 - the musl c library (libc) implementation
+musl-utils-1.2.6-r7 - the musl c library (libc) implementation
 nasm-3.01-r0 - 80x86 assembler designed for portability and modularity
 nasm-doc-3.01-r0 - 80x86 assembler designed for portability and modularity (documentation)
 nbtscan-1.7.2-r0 - NETBIOS nameserver scanner
 nbtscan-doc-1.7.2-r0 - NETBIOS nameserver scanner (documentation)
 ncdu-1.22-r2 - Text-based disk usage viewer
 ncdu-doc-1.22-r2 - Text-based disk usage viewer (documentation)
-ncurses-dev-6.6_p20260516-r0 - Console display library (development files)
-ncurses-terminfo-base-6.6_p20260516-r0 - Descriptions of common terminals
+ncurses-dev-6.6_p20261114-r0 - Console display library (development files)
+ncurses-terminfo-base-6.6_p20261114-r0 - Descriptions of common terminals
 ndisc6-1.0.8-r1 - a small collection of useful tools for IPv6 networking
 ndisc6-dnssort-1.0.8-r1 - ndisc6 dnssort (perl)
 ndisc6-doc-1.0.8-r1 - a small collection of useful tools for IPv6 networking (documentation)
 neon-0.36.0-r0 - HTTP and WebDAV client library with a C interface
-net-snmp-agent-libs-5.9.5.2-r0 - The NET-SNMP runtime agent libraries
-net-snmp-libs-5.9.5.2-r0 - The NET-SNMP runtime client libraries
-net-snmp-tools-5.9.5.2-r0 - Network management utilities using SNMP
+net-snmp-agent-libs-5.9.5.2-r2 - The NET-SNMP runtime agent libraries
+net-snmp-libs-5.9.5.2-r2 - The NET-SNMP runtime client libraries
+net-snmp-tools-5.9.5.2-r2 - Network management utilities using SNMP
 netcat-openbsd-1.234.1-r0 - The TCP/IP swiss army knife. OpenBSD variant from debian.
 netcat-openbsd-doc-1.234.1-r0 - The TCP/IP swiss army knife. OpenBSD variant from debian. (documentation)
 nethogs-0.8.8-r0 - Top-like monitor for network traffic
 nethogs-doc-0.8.8-r0 - Top-like monitor for network traffic (documentation)
 nettle-3.10.2-r0 - Low-level cryptographic library
-nftables-1.1.6-r1 - Netfilter tables userspace tools
-nftables-doc-1.1.6-r1 - Netfilter tables userspace tools (documentation)
-nghttp2-dev-1.70.0-r0 - HTTP/2 C client, server and proxy (development files)
-nghttp2-libs-1.70.0-r0 - HTTP/2 C client, server and proxy (libraries)
+nettle-dev-3.10.2-r0 - Low-level cryptographic library (development files)
+nftables-1.1.7-r1 - Netfilter tables userspace tools
+nftables-doc-1.1.7-r1 - Netfilter tables userspace tools (documentation)
+nghttp2-dev-1.71.0-r0 - HTTP/2 C client, server and proxy (development files)
+nghttp2-libs-1.71.0-r0 - HTTP/2 C client, server and proxy (libraries)
 ngrep-1.49.0-r0 - A grep-like utility that allows you to search for network packets on an interface
 ngrep-doc-1.49.0-r0 - A grep-like utility that allows you to search for network packets on an interface (documentation)
-nikto-2.6.0-r0 - A web application security scanner
-nmap-7.99-r0 - network exploration tool and security/port scanner
-nmap-doc-7.99-r0 - network exploration tool and security/port scanner (documentation)
-nmap-ncat-7.99-r0 - network exploration tool and security/port scanner (ncat tool)
-nmap-nping-7.99-r0 - network exploration tool and security/port scanner (nping tool)
-nmap-nselibs-7.99-r0 - network exploration tool and security/port scanner (nselibs)
-nmap-scripts-7.99-r0 - network exploration tool and security/port scanner (scripts)
+nikto-2.6.1-r0 - A web application security scanner
+nmap-7.992-r0 - network exploration tool and security/port scanner
+nmap-doc-7.992-r0 - network exploration tool and security/port scanner (documentation)
+nmap-ncat-7.992-r0 - network exploration tool and security/port scanner (ncat tool)
+nmap-nping-7.992-r0 - network exploration tool and security/port scanner (nping tool)
+nmap-nselibs-7.992-r0 - network exploration tool and security/port scanner (nselibs)
+nmap-scripts-7.992-r0 - network exploration tool and security/port scanner (scripts)
 npth-1.8-r0 - The New GNU Portable Threads library
 nspr-4.38.2-r0 - Netscape Portable Runtime
-nss-3.133-r0 - Mozilla Network Security Services
-ntfs-3g-libs-2026.2.25-r0 - Stable, full-featured, read-write NTFS (libraries)
+nss-3.134-r0 - Mozilla Network Security Services
+ntfs-3g-libs-2026.11.23-r0 - Stable, full-featured, read-write NTFS (libraries)
 numactl-2.0.19-r0 - Simple NUMA policy support
 oniguruma-6.9.10-r0 - a regular expressions library
 openal-soft-libs-1.25.2-r2 - software implementation of OpenAL API (libraries)
 opencl-2026.05.29-r0 - OpenCL ICD Loader
-openexr-libiex-3.4.15-r0 - High dynamic-range image file format library
-openexr-libilmthread-3.4.15-r0 - High dynamic-range image file format library
-openexr-libopenexr-3.4.15-r0 - High dynamic-range image file format library
-openexr-libopenexrcore-3.4.15-r0 - High dynamic-range image file format library
+openexr-libiex-3.4.19-r0 - High dynamic-range image file format library
+openexr-libilmthread-3.4.19-r0 - High dynamic-range image file format library
+openexr-libopenexr-3.4.19-r0 - High dynamic-range image file format library
+openexr-libopenexrcore-3.4.19-r0 - High dynamic-range image file format library
 openh264-2.6.0-r0 - OpenH264 is a codec library which supports H.264 encoding and decoding
 openjpeg-2.5.4-r2 - Open-source implementation of JPEG2000 image codec
 openldap-clients-2.6.15-r0 - LDAP client utilities
 openresolv-3.17.4-r0 - A framework for managing DNS information
-openssh-client-common-10.3_p1-r2 - OpenBSD's SSH client common files
-openssh-client-default-10.3_p1-r2 - OpenBSD's SSH client
-openssh-keygen-10.3_p1-r2 - ssh helper program for generating keys
+openssh-client-common-10.6_p2-r0 - OpenBSD's SSH client common files
+openssh-client-default-10.6_p2-r0 - OpenBSD's SSH client
+openssh-keygen-10.6_p2-r0 - ssh helper program for generating keys
 openssl-3.5.10-r0 - Toolkit for Transport Layer Security (TLS)
 openssl-dev-3.5.10-r0 - Toolkit for Transport Layer Security (TLS) (development files)
-openvpn-2.7.9-r0 - Robust, and highly configurable VPN (Virtual Private Network)
-openvpn-doc-2.7.9-r0 - Robust, and highly configurable VPN (Virtual Private Network) (documentation)
+openvpn-2.7.10-r0 - Robust, and highly configurable VPN (Virtual Private Network)
+openvpn-doc-2.7.10-r0 - Robust, and highly configurable VPN (Virtual Private Network) (documentation)
 opus-1.6.1-r0 - Codec designed for interactive speech and audio transmission over the Internet
-orc-0.4.41-r0 - Oil Run-time Compiler
-p11-kit-0.26.2-r0 - Library for loading and sharing PKCS#11 modules
-pango-1.57.1-r0 - library for layout and rendering of text
-partx-2.42.3-r1 - Tell the kernel about disk partition changes from util-linux
+orc-0.4.42-r1 - Oil Run-time Compiler
+p11-kit-0.26.2-r1 - Library for loading and sharing PKCS#11 modules
+pango-1.58.2-r0 - library for layout and rendering of text
+partx-2.42.4-r3 - Tell the kernel about disk partition changes from util-linux
 patch-2.8.1-r0 - Utility to apply diffs to files
 patchelf-0.18.0-r3 - Small utility to modify the dynamic linker and RPATH of ELF executables
 patchelf-doc-0.18.0-r3 - Small utility to modify the dynamic linker and RPATH of ELF executables (documentation)
 pcre-8.45-r4 - Perl-compatible regular expression library
 pcre2-10.49-r0 - Perl-compatible regular expression library
-perl-5.42.3-r0 - Larry Wall's Practical Extraction and Report Language
-perl-dev-5.42.3-r0 - Larry Wall's Practical Extraction and Report Language (development files)
+pcre2-dev-10.49-r0 - Perl-compatible regular expression library (development files)
+perl-5.44.0-r0 - Larry Wall's Practical Extraction and Report Language
+perl-dev-5.44.0-r0 - Larry Wall's Practical Extraction and Report Language (development files)
 perl-digest-hmac-1.05-r0 - Keyed-Hashing for Message Authentication Perl module
-perl-digest-md5-2.59-r3 - Perl interface to the MD-5 algorithm
-perl-digest-sha1-2.13-r20 - Perl interface to the SHA-1 algorithm
+perl-digest-md5-2.59-r4 - Perl interface to the MD-5 algorithm
+perl-digest-sha1-2.13-r21 - Perl interface to the SHA-1 algorithm
 perl-error-0.17030-r0 - Perl module error/exception handling in an OO-ish way
-perl-git-2.54.1-r0 - Perl interface to Git
-perl-image-exiftool-13.55-r0 - Perl module for editing exif metadata in files
+perl-git-2.56.1-r0 - Perl interface to Git
+perl-image-exiftool-13.68-r0 - Perl module for editing exif metadata in files
 perl-json-4.10-r1 - Perl module implementing a JSON encoder/decoder
-perl-net-dns-1.54-r0 - Perl Interface to the Domain Name System
+perl-net-dns-1.57-r0 - Perl Interface to the Domain Name System
 perl-net-ip-1.26-r7 - Perl extension for manipulating IPv4/IPv6 addresses
 perl-net-netmask-2.0003-r1 - Understand and manipulate IP netmasks
-perl-net-ssleay-1.94-r3 - Perl extension for using OpenSSL
+perl-net-ssleay-1.96-r1 - Perl extension for using OpenSSL
 perl-string-random-0.32-r3 - Generate random strings based on a pattern
-perl-utils-5.42.3-r0 - Larry Wall's Practical Extraction and Report Language (misc utilities)
+perl-utils-5.44.0-r0 - Larry Wall's Practical Extraction and Report Language (misc utilities)
 perl-xml-writer-0.900-r2 - Perl extension for writing XML documents
 pinentry-1.3.2-r0 - Collection of simple PIN or passphrase entry dialogs which utilize the Assuan protocol
 pipewire-libs-1.6.12-r2 - Multimedia processing graphs (libraries)
 pixman-0.46.4-r0 - Low-level pixel manipulation library
 pkcs11-helper-1.31.0-r0 - Library that simplifies the interaction with PKCS#11 providers
-pkgconf-2.5.1-r0 - development framework configuration tools
+pkgconf-3.0.11-r0 - development framework configuration tools
+poppler-25.12.0-r1 - PDF rendering library based on xpdf 3.0
+poppler-glib-25.12.0-r1 - Glib wrapper for poppler
 popt-1.19-r4 - commandline option parser
-protobuf-c-1.5.2-r2 - Protocol Buffers implementation in C
-proxychains-ng-4.17-r1 - This tool provides proxy server support to any app.
-pulseaudio-17.0-r7 - featureful, general-purpose sound server
-pulseaudio-alsa-17.0-r7 - Pulseaudio ALSA support
-pwntools-4.15.0-r1 - CTF framework and exploit development library
-pwntools-doc-4.15.0-r1 - CTF framework and exploit development library (documentation)
-pwntools-pyc-4.15.0-r1 - Precompiled Python bytecode for pwntools
+protobuf-c-1.5.2-r4 - Protocol Buffers implementation in C
+proxychains-ng-4.18-r0 - This tool provides proxy server support to any app.
+pulseaudio-17.0-r10 - featureful, general-purpose sound server
+pulseaudio-alsa-17.0-r10 - Pulseaudio ALSA support
+pwntools-4.15.1-r0 - CTF framework and exploit development library
+pwntools-doc-4.15.1-r0 - CTF framework and exploit development library (documentation)
+pwntools-pyc-4.15.1-r0 - Precompiled Python bytecode for pwntools
 py3-aiohappyeyeballs-2.6.1-r1 - Happy Eyeballs for asyncio
 py3-aiohappyeyeballs-pyc-2.6.1-r1 - Precompiled Python bytecode for py3-aiohappyeyeballs
-py3-aiohttp-3.13.5-r0 - HTTP client/server for asyncio
-py3-aiohttp-pyc-3.13.5-r0 - Precompiled Python bytecode for py3-aiohttp
+py3-aiohttp-3.14.5-r0 - HTTP client/server for asyncio
+py3-aiohttp-pyc-3.14.5-r0 - Precompiled Python bytecode for py3-aiohttp
 py3-aioquic-1.3.0-r2 - QUIC and HTTP/3 implementation in Python
 py3-aioquic-pyc-1.3.0-r2 - Precompiled Python bytecode for py3-aioquic
 py3-aiosignal-1.4.0-r1 - A list of registered asynchronous callbacks
 py3-aiosignal-pyc-1.4.0-r1 - Precompiled Python bytecode for py3-aiosignal
 py3-annotated-types-0.7.0-r1 - Reusable constraint types to use with typing.Annotated
 py3-annotated-types-pyc-0.7.0-r1 - Precompiled Python bytecode for py3-annotated-types
-py3-asgiref-3.9.1-r1 - ASGI specs, helper code, and adapters
-py3-asgiref-pyc-3.9.1-r1 - Precompiled Python bytecode for py3-asgiref
-py3-asn1-0.6.3-r0 - Python3 ASN1 library
+py3-asgiref-3.12.1-r0 - ASGI specs, helper code, and adapters
+py3-asgiref-pyc-3.12.1-r0 - Precompiled Python bytecode for py3-asgiref
+py3-asn1-0.6.5-r0 - Python3 ASN1 library
 py3-asn1-modules-0.4.2-r1 - A collection of ASN.1-based protocols modules
 py3-asn1-modules-pyc-0.4.2-r1 - Precompiled Python bytecode for py3-asn1-modules
-py3-asn1-pyc-0.6.3-r0 - Precompiled Python bytecode for py3-asn1
+py3-asn1-pyc-0.6.5-r0 - Precompiled Python bytecode for py3-asn1
 py3-async-timeout-4.0.3-r3 - Timeout context manager for asyncio programs
 py3-async-timeout-pyc-4.0.3-r3 - Precompiled Python bytecode for py3-async-timeout
 py3-attrs-26.1.0-r0 - Python classes without boilerplate
@@ -607,34 +664,34 @@ py3-brotli-1.2.1-r0 - Generic lossless compressor (python bindings)
 py3-brotli-pyc-1.2.1-r0 - Precompiled Python bytecode for py3-brotli
 py3-capstone-5.0.9-r0 - The Ultimate Disassembler (for python3)
 py3-capstone-pyc-5.0.9-r0 - Precompiled Python bytecode for py3-capstone
-py3-certifi-2026.10.23-r0 - Python3 package for providing Mozilla's CA Bundle
-py3-certifi-pyc-2026.10.23-r0 - Precompiled Python bytecode for py3-certifi
-py3-cffi-2.0.0-r0 - Foreign function interface for calling C code from Python3
-py3-cffi-pyc-2.0.0-r0 - Precompiled Python bytecode for py3-cffi
-py3-charset-normalizer-3.4.9-r0 - offers you an alternative to Universal Charset Encoding Detector, also known as Chardet
-py3-charset-normalizer-pyc-3.4.9-r0 - Precompiled Python bytecode for py3-charset-normalizer
-py3-click-8.3.3-r1 - Simple wrapper around optparse for powerful command line utilities
-py3-click-pyc-8.3.3-r1 - Precompiled Python bytecode for py3-click
+py3-certifi-2026.11.20-r0 - Python3 package for providing Mozilla's CA Bundle
+py3-certifi-pyc-2026.11.20-r0 - Precompiled Python bytecode for py3-certifi
+py3-cffi-2.1.1-r0 - Foreign function interface for calling C code from Python3
+py3-cffi-pyc-2.1.1-r0 - Precompiled Python bytecode for py3-cffi
+py3-charset-normalizer-3.5.3-r0 - offers you an alternative to Universal Charset Encoding Detector, also known as Chardet
+py3-charset-normalizer-pyc-3.5.3-r0 - Precompiled Python bytecode for py3-charset-normalizer
+py3-click-8.4.2-r0 - Simple wrapper around optparse for powerful command line utilities
+py3-click-pyc-8.4.2-r0 - Precompiled Python bytecode for py3-click
 py3-colorama-0.4.6-r7 - Simple cross-platform colored terminal text
 py3-colorama-pyc-0.4.6-r7 - Precompiled Python bytecode for py3-colorama
 py3-cparser-3.0-r1 - C parser written in Python3
 py3-cparser-pyc-3.0-r1 - Precompiled Python bytecode for py3-cparser
-py3-cryptography-47.0.0-r0 - Cryptographic recipes and primitives for Python
-py3-cryptography-pyc-47.0.0-r0 - Precompiled Python bytecode for py3-cryptography
-py3-dateutil-2.9.0-r4 - Python3 extensions for datetime module
-py3-dateutil-pyc-2.9.0-r4 - Precompiled Python bytecode for py3-dateutil
+py3-cryptography-50.0.0-r0 - Cryptographic recipes and primitives for Python
+py3-cryptography-pyc-50.0.0-r0 - Precompiled Python bytecode for py3-cryptography
+py3-dateutil-4.0.0-r0 - Python3 extensions for datetime module
+py3-dateutil-pyc-4.0.0-r0 - Precompiled Python bytecode for py3-dateutil
 py3-defusedxml-0.7.1-r7 - XML bomb protection for Python stdlib modules
 py3-defusedxml-pyc-0.7.1-r7 - Precompiled Python bytecode for py3-defusedxml
 py3-dicttoxml-1.7.16-r4 - Converts a Python dictionary or other native data type into a valid XML string
 py3-dicttoxml-pyc-1.7.16-r4 - Precompiled Python bytecode for py3-dicttoxml
-py3-distlib-0.4.0-r1 - Distribution utilities
-py3-distlib-pyc-0.4.0-r1 - Precompiled Python bytecode for py3-distlib
+py3-distlib-0.4.3-r0 - Distribution utilities
+py3-distlib-pyc-0.4.3-r0 - Precompiled Python bytecode for py3-distlib
 py3-dnspython-2.8.0-r1 - DNS toolkit for Python3
 py3-dnspython-pyc-2.8.0-r1 - Precompiled Python bytecode for py3-dnspython
-py3-dotenv-1.2.2-r0 - Reads the key-value pair from .env file and adds them to environment variable.
-py3-dotenv-pyc-1.2.2-r0 - Precompiled Python bytecode for py3-dotenv
-py3-elftools-0.32-r1 - Parsing ELF and DWARF in Python
-py3-elftools-pyc-0.32-r1 - Precompiled Python bytecode for py3-elftools
+py3-dotenv-1.2.4-r0 - Reads the key-value pair from .env file and adds them to environment variable.
+py3-dotenv-pyc-1.2.4-r0 - Precompiled Python bytecode for py3-dotenv
+py3-elftools-0.33-r0 - Parsing ELF and DWARF in Python
+py3-elftools-pyc-0.33-r0 - Precompiled Python bytecode for py3-elftools
 py3-expandvars-1.1.2-r3 - Expand system variables Unix style
 py3-expandvars-pyc-1.1.2-r3 - Precompiled Python bytecode for py3-expandvars
 py3-filelock-3.29.0-r0 - A platform independent file lock for Python3
@@ -643,28 +700,30 @@ py3-flask-3.1.3-r2 - web development microframework
 py3-flask-pyc-3.1.3-r2 - Precompiled Python bytecode for py3-flask
 py3-frozenlist-1.8.0-r2 - immutable list
 py3-frozenlist-pyc-1.8.0-r2 - Precompiled Python bytecode for py3-frozenlist
-py3-gpep517-19-r2 - Minimal backend script to aid installing Python packages through PEP 517-compliant build systems
-py3-gpep517-pyc-19-r2 - Precompiled Python bytecode for py3-gpep517
-py3-greenlet-3.5.0-r0 - Lightweight in-process concurrent programming
-py3-greenlet-pyc-3.5.0-r0 - Precompiled Python bytecode for py3-greenlet
+py3-gpep517-20-r0 - Minimal backend script to aid installing Python packages through PEP 517-compliant build systems
+py3-gpep517-pyc-20-r0 - Precompiled Python bytecode for py3-gpep517
+py3-greenlet-3.5.6-r0 - Lightweight in-process concurrent programming
+py3-greenlet-pyc-3.5.6-r0 - Precompiled Python bytecode for py3-greenlet
 py3-h11-0.16.0-r1 - pure-python, bring-your-own-I/O implementation of HTTP/1.1
 py3-h11-pyc-0.16.0-r1 - Precompiled Python bytecode for py3-h11
-py3-h2-4.1.0-r4 - HTTP/2 State-Machine based protocol implementation
-py3-h2-pyc-4.1.0-r4 - Precompiled Python bytecode for py3-h2
+py3-h2-4.1.0-r5 - HTTP/2 State-Machine based protocol implementation
+py3-h2-pyc-4.1.0-r5 - Precompiled Python bytecode for py3-h2
 py3-hpack-4.1.0-r1 - HTTP/2 framing layer for Python
 py3-hpack-pyc-4.1.0-r1 - Precompiled Python bytecode for py3-hpack
 py3-html5lib-1.1-r8 - A Python HTML parser
 py3-html5lib-pyc-1.1-r8 - Precompiled Python bytecode for py3-html5lib
 py3-hyperframe-6.1.0-r1 - HTTP/2 framing layer for Python
 py3-hyperframe-pyc-6.1.0-r1 - Precompiled Python bytecode for py3-hyperframe
-py3-idna-3.16-r0 - IDNA 2008 and UTS #46 for Python3
-py3-idna-pyc-3.16-r0 - Precompiled Python bytecode for py3-idna
+py3-idna-3.20-r0 - IDNA 2008 and UTS #46 for Python3
+py3-idna-pyc-3.20-r0 - Precompiled Python bytecode for py3-idna
 py3-idna-ssl-1.1.0-r10 - Patch ssl.match_hostname for Unicode(idna) domains support
 py3-idna-ssl-pyc-1.1.0-r10 - Precompiled Python bytecode for py3-idna-ssl
-py3-installer-1.0.0-r0 - low-level library for installing from a Python wheel distribution
-py3-installer-pyc-1.0.0-r0 - Precompiled Python bytecode for py3-installer
+py3-installer-1.0.1-r0 - low-level library for installing from a Python wheel distribution
+py3-installer-pyc-1.0.1-r0 - Precompiled Python bytecode for py3-installer
 py3-intervaltree-3.1.0-r2 - Editable interval tree data structure
 py3-intervaltree-pyc-3.1.0-r2 - Precompiled Python bytecode for py3-intervaltree
+py3-invoke-3.0.3-r0 - Pythonic task execution
+py3-invoke-pyc-3.0.3-r0 - Precompiled Python bytecode for py3-invoke
 py3-itsdangerous-2.2.0-r1 - Python3 helper to pass trusted data to untrusted environments
 py3-itsdangerous-pyc-2.2.0-r1 - Precompiled Python bytecode for py3-itsdangerous
 py3-jinja2-3.1.6-r1 - A small but fast and easy to use stand-alone python template engine
@@ -675,8 +734,8 @@ py3-ldap3-2.9.1-r4 - A strictly RFC 4510 conforming LDAP V3 pure Python3 client
 py3-ldap3-pyc-2.9.1-r4 - Precompiled Python bytecode for py3-ldap3
 py3-loguru-0.7.3-r0 - Python logging made (stupidly) simple
 py3-loguru-pyc-0.7.3-r0 - Precompiled Python bytecode for py3-loguru
-py3-lxml-6.1.1-r0 - Python3 LXML Library
-py3-lxml-pyc-6.1.1-r0 - Precompiled Python bytecode for py3-lxml
+py3-lxml-6.2.1-r0 - Python3 LXML Library
+py3-lxml-pyc-6.2.1-r0 - Precompiled Python bytecode for py3-lxml
 py3-mako-1.3.12-r0 - Python3 fast templating language
 py3-mako-pyc-1.3.12-r0 - Precompiled Python bytecode for py3-mako
 py3-markdown-it-py-3.0.0-r2 - Markdown parser, done right
@@ -689,40 +748,40 @@ py3-mechanize-0.4.10-r1 - Stateful programmatic web browsing in Python
 py3-mechanize-pyc-0.4.10-r1 - Precompiled Python bytecode for py3-mechanize
 py3-mitmproxy-rs-0.9.3-r1 - mitmproxy modules written in Rust
 py3-mitmproxy-rs-pyc-0.9.3-r1 - Precompiled Python bytecode for py3-mitmproxy-rs
-py3-msgpack-1.1.2-r1 - Python3 module for MessagePack serialization/deserialization
-py3-msgpack-pyc-1.1.2-r1 - Precompiled Python bytecode for py3-msgpack
-py3-multidict-6.7.1-r1 - multidict implementation
-py3-multidict-pyc-6.7.1-r1 - Precompiled Python bytecode for py3-multidict
+py3-msgpack-1.2.4-r0 - Python3 module for MessagePack serialization/deserialization
+py3-msgpack-pyc-1.2.4-r0 - Precompiled Python bytecode for py3-msgpack
+py3-multidict-7.2.1-r0 - multidict implementation
+py3-multidict-pyc-7.2.1-r0 - Precompiled Python bytecode for py3-multidict
 py3-netaddr-0.10.1-r2 - A network address manipulation library for Python
 py3-netaddr-pyc-0.10.1-r2 - Precompiled Python bytecode for py3-netaddr
-py3-openssl-26.1.0-r0 - Python3 wrapper module around the OpenSSL library
-py3-openssl-pyc-26.1.0-r0 - Precompiled Python bytecode for py3-openssl
-py3-packaging-26.2-r0 - Core utilities for Python3 packages
-py3-packaging-pyc-26.2-r0 - Precompiled Python bytecode for py3-packaging
-py3-paramiko-4.0.0-r1 - SSH2 protocol library for Python3
-py3-paramiko-pyc-4.0.0-r1 - Precompiled Python bytecode for py3-paramiko
-py3-parsing-3.3.2-r1 - Object-oriented approach to text processing
-py3-parsing-pyc-3.3.2-r1 - Precompiled Python bytecode for py3-parsing
-py3-pip-26.1.2-r1 - Tool for installing and managing Python packages
-py3-pip-pyc-26.1.2-r1 - Precompiled Python bytecode for py3-pip
-py3-platformdirs-4.9.6-r0 - Module for determining appropriate platform-specific dirs
-py3-platformdirs-pyc-4.9.6-r0 - Precompiled Python bytecode for py3-platformdirs
+py3-openssl-26.4.0-r0 - Python3 wrapper module around the OpenSSL library
+py3-openssl-pyc-26.4.0-r0 - Precompiled Python bytecode for py3-openssl
+py3-packaging-26.3-r0 - Core utilities for Python3 packages
+py3-packaging-pyc-26.3-r0 - Precompiled Python bytecode for py3-packaging
+py3-paramiko-5.0.0-r0 - SSH2 protocol library for Python3
+py3-paramiko-pyc-5.0.0-r0 - Precompiled Python bytecode for py3-paramiko
+py3-parsing-3.3.3-r0 - Object-oriented approach to text processing
+py3-parsing-pyc-3.3.3-r0 - Precompiled Python bytecode for py3-parsing
+py3-pip-26.2.1-r1 - Tool for installing and managing Python packages
+py3-pip-pyc-26.2.1-r1 - Precompiled Python bytecode for py3-pip
+py3-platformdirs-4.12.0-r0 - Module for determining appropriate platform-specific dirs
+py3-platformdirs-pyc-4.12.0-r0 - Precompiled Python bytecode for py3-platformdirs
 py3-plumbum-1.10.0-r0 - Plumbum: shell combinators library
 py3-plumbum-pyc-1.10.0-r0 - Precompiled Python bytecode for py3-plumbum
-py3-propcache-0.5.2-r0 - Fast property caching
-py3-propcache-pyc-0.5.2-r0 - Precompiled Python bytecode for py3-propcache
+py3-propcache-0.5.4-r0 - Fast property caching
+py3-propcache-pyc-0.5.4-r0 - Precompiled Python bytecode for py3-propcache
 py3-protobuf-6.33.5-r1 - Google's data interchange format
 py3-protobuf-pyc-6.33.5-r1 - Precompiled Python bytecode for py3-protobuf
 py3-psutil-7.2.2-r0 - A cross-platform process and system utilities module for Python
 py3-psutil-pyc-7.2.2-r0 - Precompiled Python bytecode for py3-psutil
 py3-publicsuffix2-2.20191221-r7 - Python library to deal with publicsuffix data
 py3-publicsuffix2-pyc-2.20191221-r7 - Precompiled Python bytecode for py3-publicsuffix2
-py3-pydantic-2.12.5-r0 - Data parsing and validation using Python type hints
+py3-pydantic-2.12.5-r1 - Data parsing and validation using Python type hints
 py3-pydantic-core-2.41.5-r0 - Core validation logic for pydantic written in rust
 py3-pydantic-core-pyc-2.41.5-r0 - Precompiled Python bytecode for py3-pydantic-core
-py3-pydantic-pyc-2.12.5-r0 - Precompiled Python bytecode for py3-pydantic
-py3-pygments-2.20.0-r0 - Syntax highlighting package written in Python
-py3-pygments-pyc-2.20.0-r0 - Precompiled Python bytecode for py3-pygments
+py3-pydantic-pyc-2.12.5-r1 - Precompiled Python bytecode for py3-pydantic
+py3-pygments-2.21.0-r0 - Syntax highlighting package written in Python
+py3-pygments-pyc-2.21.0-r0 - Precompiled Python bytecode for py3-pygments
 py3-pylsqpack-0.3.23-r2 - Python bindings for ls-qpack
 py3-pylsqpack-pyc-0.3.23-r2 - Precompiled Python bytecode for py3-pylsqpack
 py3-pynacl-1.6.2-r1 - Python3 binding to the Networking and Cryptography (NaCl) library
@@ -733,261 +792,286 @@ py3-pyserial-3.5-r9 - Multiplatform Serial Port Module for Python
 py3-pyserial-pyc-3.5-r9 - Precompiled Python bytecode for py3-pyserial
 py3-pysocks-1.7.1-r9 - Python Socks module
 py3-pysocks-pyc-1.7.1-r9 - Precompiled Python bytecode for py3-pysocks
-py3-python-discovery-1.2.2-r0 - Python interpreter discovery
-py3-python-discovery-pyc-1.2.2-r0 - Precompiled Python bytecode for py3-python-discovery
-py3-requests-2.33.1-r0 - HTTP request library for Python3
-py3-requests-pyc-2.33.1-r0 - Precompiled Python bytecode for py3-requests
+py3-python-discovery-1.6.2-r0 - Python interpreter discovery
+py3-python-discovery-pyc-1.6.2-r0 - Precompiled Python bytecode for py3-python-discovery
+py3-requests-2.34.2-r0 - HTTP request library for Python3
+py3-requests-pyc-2.34.2-r0 - Precompiled Python bytecode for py3-requests
 py3-requests-toolbelt-1.0.0-r2 - Useful classes and functions to be used with python-requests
 py3-requests-toolbelt-pyc-1.0.0-r2 - Precompiled Python bytecode for py3-requests-toolbelt
-py3-rich-15.0.0-r0 - Python library for rich text formatting and terminal formatting
-py3-rich-pyc-15.0.0-r0 - Precompiled Python bytecode for py3-rich
+py3-rich-15.0.0-r1 - Python library for rich text formatting and terminal formatting
+py3-rich-pyc-15.0.0-r1 - Precompiled Python bytecode for py3-rich
 py3-rpyc-6.0.2-r0 - Remote Python Call (RPyC) is a transparent and symmetric distributed computing library
 py3-rpyc-pyc-6.0.2-r0 - Precompiled Python bytecode for py3-rpyc
 py3-ruamel.yaml-0.19.1-r0 - Python YAML parser/emitter
 py3-ruamel.yaml-pyc-0.19.1-r0 - Precompiled Python bytecode for py3-ruamel.yaml
 py3-ruamel.yaml.clib-0.2.15-r3 - C version of reader, parser and emitter for ruamel.yaml
-py3-service_identity-24.2.0-r1 - Service identity verification for pyOpenSSL & cryptography.
-py3-service_identity-pyc-24.2.0-r1 - Precompiled Python bytecode for py3-service_identity
-py3-setuptools-82.0.1-r1 - Collection of enhancements to the Python3 distutils
-py3-setuptools-pyc-82.0.1-r1 - Precompiled Python bytecode for py3-setuptools
+py3-service_identity-26.1.0-r0 - Service identity verification for pyOpenSSL & cryptography.
+py3-service_identity-pyc-26.1.0-r0 - Precompiled Python bytecode for py3-service_identity
+py3-setuptools-84.0.0-r0 - Collection of enhancements to the Python3 distutils
+py3-setuptools-pyc-84.0.0-r0 - Precompiled Python bytecode for py3-setuptools
 py3-six-1.17.0-r1 - Python 2 and 3 compatibility library
 py3-six-pyc-1.17.0-r1 - Precompiled Python bytecode for py3-six
 py3-sortedcontainers-2.4.0-r6 - Python library for sorting collections and containers
 py3-sortedcontainers-pyc-2.4.0-r6 - Precompiled Python bytecode for py3-sortedcontainers
 py3-soupsieve-2.7-r1 - modern CSS selector implementation for Beautiful Soup
 py3-soupsieve-pyc-2.7-r1 - Precompiled Python bytecode for py3-soupsieve
-py3-sqlalchemy-2.0.49-r0 - object relational mapper for Python
-py3-sqlalchemy-pyc-2.0.49-r0 - Precompiled Python bytecode for py3-sqlalchemy
-py3-tornado-6.5.5-r1 - Python3 web framework and asynchronous networking library
-py3-tornado-pyc-6.5.5-r1 - Precompiled Python bytecode for py3-tornado
-py3-typing-extensions-4.15.0-r1 - Backported and Experimental Type Hints for Python 3.5+
-py3-typing-extensions-pyc-4.15.0-r1 - Precompiled Python bytecode for py3-typing-extensions
-py3-typing-inspection-0.4.2-r1 - Provides tools to inspect type annotations at runtime
-py3-typing-inspection-pyc-0.4.2-r1 - Precompiled Python bytecode for py3-typing-inspection
+py3-sqlalchemy-2.0.54-r0 - object relational mapper for Python
+py3-sqlalchemy-pyc-2.0.54-r0 - Precompiled Python bytecode for py3-sqlalchemy
+py3-tornado-6.6-r0 - Python3 web framework and asynchronous networking library
+py3-tornado-pyc-6.6-r0 - Precompiled Python bytecode for py3-tornado
+py3-typing-extensions-4.16.0-r0 - Backported and Experimental Type Hints for Python 3.5+
+py3-typing-extensions-pyc-4.16.0-r0 - Precompiled Python bytecode for py3-typing-extensions
+py3-typing-inspection-0.4.5-r0 - Provides tools to inspect type annotations at runtime
+py3-typing-inspection-pyc-0.4.5-r0 - Precompiled Python bytecode for py3-typing-inspection
 py3-unicodecsv-0.14.2-r0 - The unicodecsv is a csv module which supports unicode strings
 py3-unicodecsv-pyc-0.14.2-r0 - Precompiled Python bytecode for py3-unicodecsv
 py3-unicorn-2.1.4-r1 - Unicorn CPU emulator engine (Python bindings)
 py3-unicorn-pyc-2.1.4-r1 - Precompiled Python bytecode for py3-unicorn
-py3-urllib3-2.7.0-r0 - HTTP library with thread-safe connection pooling, file post, and more
-py3-urllib3-pyc-2.7.0-r0 - Precompiled Python bytecode for py3-urllib3
-py3-urwid-3.0.5-r1 - A console user interface library for Python3
-py3-urwid-pyc-3.0.5-r1 - Precompiled Python bytecode for py3-urwid
+py3-urllib3-2.8.0-r0 - HTTP library with thread-safe connection pooling, file post, and more
+py3-urllib3-pyc-2.8.0-r0 - Precompiled Python bytecode for py3-urllib3
+py3-urwid-4.2.3-r0 - A console user interface library for Python3
+py3-urwid-pyc-4.2.3-r0 - Precompiled Python bytecode for py3-urwid
 py3-uvloop-0.22.1-r1 - Ultra fast asyncio event loop
 py3-uvloop-pyc-0.22.1-r1 - Precompiled Python bytecode for py3-uvloop
-py3-virtualenv-21.3.3-r0 - Virtual Python3 Environment builder
-py3-virtualenv-pyc-21.3.3-r0 - Precompiled Python bytecode for py3-virtualenv
+py3-virtualenv-21.14.13-r0 - Virtual Python3 Environment builder
+py3-virtualenv-pyc-21.14.13-r0 - Precompiled Python bytecode for py3-virtualenv
 py3-wcwidth-0.6.0-r1 - Measures number of Terminal column cells of wide-character codes
 py3-wcwidth-pyc-0.6.0-r1 - Precompiled Python bytecode for py3-wcwidth
 py3-webencodings-0.5.1-r10 - Character encoding for the web
 py3-webencodings-pyc-0.5.1-r10 - Precompiled Python bytecode for py3-webencodings
 py3-werkzeug-3.1.8-r0 - The WSGI swiss-army knife
 py3-werkzeug-pyc-3.1.8-r0 - Precompiled Python bytecode for py3-werkzeug
-py3-wheel-0.47.0-r0 - built-package format for Python
-py3-wheel-pyc-0.47.0-r0 - Precompiled Python bytecode for py3-wheel
-py3-wsproto-1.2.0-r4 - Sans-IO WebSocket protocol implementation
-py3-wsproto-pyc-1.2.0-r4 - Precompiled Python bytecode for py3-wsproto
-py3-xlsxwriter-3.2.9-r1 - A Python module for creating Excel XLSX files
-py3-xlsxwriter-pyc-3.2.9-r1 - Precompiled Python bytecode for py3-xlsxwriter
-py3-yaml-6.0.3-r2 - Python3 bindings for YAML
-py3-yaml-pyc-6.0.3-r2 - Precompiled Python bytecode for py3-yaml
-py3-yarl-1.24.2-r0 - Yet another URL library
-py3-yarl-pyc-1.24.2-r0 - Precompiled Python bytecode for py3-yarl
+py3-wheel-0.48.0-r0 - built-package format for Python
+py3-wheel-pyc-0.48.0-r0 - Precompiled Python bytecode for py3-wheel
+py3-wsproto-1.3.2-r0 - Sans-IO WebSocket protocol implementation
+py3-wsproto-pyc-1.3.2-r0 - Precompiled Python bytecode for py3-wsproto
+py3-xlsxwriter-3.3.5-r0 - A Python module for creating Excel XLSX files
+py3-xlsxwriter-pyc-3.3.5-r0 - Precompiled Python bytecode for py3-xlsxwriter
+py3-yaml-6.0.4-r0 - Python3 bindings for YAML
+py3-yaml-pyc-6.0.4-r0 - Precompiled Python bytecode for py3-yaml
+py3-yarl-1.25.1-r0 - Yet another URL library
+py3-yarl-pyc-1.25.1-r0 - Precompiled Python bytecode for py3-yarl
 py3-zstandard-0.25.0-r1 - Python bindings to the Zstandard (zstd) compression library
 py3-zstandard-pyc-0.25.0-r1 - Precompiled Python bytecode for py3-zstandard
 py3-zstd-1.5.7.3-r2 - Simple Python bindings to Yann Collet ZSTD compression library
-pyc-3.14.10-r2 - Meta package for pulling in all -pyc packages
-python3-3.14.10-r2 - High-level scripting language
-python3-dev-3.14.10-r2 - High-level scripting language (development files)
-python3-ndbm-3.14.10-r3 - Python stdlib extension module _dbm (dbm.ndbm)
-python3-pyc-3.14.10-r2 - High-level scripting language (install .pyc cache files)
-python3-pycache-pyc0-3.14.10-r2 - High-level scripting language (.pyc pycache files)
-radare2-6.1.6-r0 - Opensource, crossplatform reverse engineering framework
-radare2-doc-6.1.6-r0 - Opensource, crossplatform reverse engineering framework (documentation)
-radare2-libs-6.1.6-r0 - Opensource, crossplatform reverse engineering framework (libraries)
+pyc-3.14.11-r0 - Meta package for pulling in all -pyc packages
+python3-3.14.11-r0 - High-level scripting language
+python3-dev-3.14.11-r0 - High-level scripting language (development files)
+python3-pyc-3.14.11-r0 - High-level scripting language (install .pyc cache files)
+python3-pycache-pyc0-3.14.11-r0 - High-level scripting language (.pyc pycache files)
+radare2-6.2.6-r0 - Opensource, crossplatform reverse engineering framework
+radare2-doc-6.2.6-r0 - Opensource, crossplatform reverse engineering framework (documentation)
+radare2-libs-6.2.6-r0 - Opensource, crossplatform reverse engineering framework (libraries)
 rav1e-libs-0.8.1-r0 - The fastest and safest AV1 encoder (libraries)
 readline-8.3.3-r1 - GNU readline library
 readline-dev-8.3.3-r1 - GNU readline library (development files)
 recon-ng-5.1.2-r1 - Full-featured Web Reconnaissance framework written in Python
-rhash-libs-1.4.6-r0 - Utility for calculation and verification of hash sums and magnet links (libraries)
-ripgrep-15.1.0-r0 - ripgrep combines the usability of The Silver Searcher with the raw speed of grep
-ripgrep-doc-15.1.0-r0 - ripgrep combines the usability of The Silver Searcher with the raw speed of grep (documentation)
+rhash-libs-1.4.6-r1 - Utility for calculation and verification of hash sums and magnet links (libraries)
+ripgrep-16.0.0-r0 - ripgrep combines the usability of The Silver Searcher with the raw speed of grep
+ripgrep-doc-16.0.0-r0 - ripgrep combines the usability of The Silver Searcher with the raw speed of grep (documentation)
 roc-toolkit-libs-0.4.0-r1 - Real-time audio streaming over the network (libraries)
 ropgadget-7.7-r1 - lets you search your gadgets on your binaries to facilitate your ROP exploitation
 ropgadget-pyc-7.7-r1 - Precompiled Python bytecode for ropgadget
 rsync-3.5.2-r1 - A file transfer program to keep remote files in sync
-ruby-3.4.13-r0 - An object-oriented language for quick and easy programming
-ruby-abbrev-0.1.2-r0 - Finds the shortest unique abbreviation amongst many strings
-ruby-base64-0.2.0-r1 - Support for encoding and decoding binary data using a Base64
-ruby-bigdecimal-3.1.8-r0 - Arbitrary-precision decimal floating-point number library for Ruby
-ruby-bundler-2.6.9-r0 - Manage an application's gem dependencies
-ruby-csv-3.3.2-r0 - CSV Reading and Writing
-ruby-debug-1.11.0-r0 - Debugging functionality for Ruby
-ruby-dev-3.4.13-r0 - An object-oriented language for quick and easy programming (development files)
-ruby-drb-2.2.1-r0 - Distributed object system for Ruby
-ruby-ffi-1.17.2-r0 - Ruby FFI library
-ruby-full-3.4.13-r0 - Ruby with all bundled gems
-ruby-getoptlong-0.2.1-r0 - GNU getopt_long() style command-line option parsing
-ruby-libs-3.4.13-r0 - Libraries necessary to run Ruby
-ruby-matrix-0.4.2-r3 - An implementation of Matrix and Vector classes
-ruby-mini_portile2-2.8.9-r0 - Simplistic port-like solution for developers
-ruby-minitest-5.25.5-r0 - Suite of testing facilities supporting TDD, BDD, mocking, and benchmarking for Ruby
-ruby-mutex_m-0.3.0-r0 - Mixin to extend objects to be handled like a Mutex
-ruby-net-ftp-0.3.8-r1 - Support for the File Transfer Protocol
-ruby-net-imap-0.5.15-r0 - Ruby client api for Internet Message Access Protocol
-ruby-net-pop-0.1.2-r2 - Ruby client library for POP3
-ruby-net-smtp-0.5.1-r0 - Simple Mail Transfer Protocol client library for Ruby
-ruby-nkf-0.2.0-r0 - Ruby extension for Network Kanji Filter
-ruby-nokogiri-1.19.4-r0 - An HTML, XML, SAX, and Reader parser
-ruby-observer-0.1.2-r0 - Implementation of the Observer object-oriented design pattern
-ruby-pg-1.6.3-r0 - A PostgreSQL client library for Ruby
-ruby-power_assert-2.0.5-r0 - Debug tool for Ruby that displays intermediate results of a method chain
-ruby-prime-0.1.3-r0 - Prime numbers and factorization library
-ruby-racc-1.8.1-r0 - LALR(1) parser generator for Ruby
-ruby-rake-13.2.1-r1 - A Ruby task runner, inspired by make
-ruby-rbs-3.8.1-r0 - Type Signature for Ruby
-ruby-rdoc-3.4.13-r0 - Ruby documentation tool
-ruby-repl_type_completor-0.1.9-r0 - Type based completion for REPL
-ruby-resolv-replace-0.1.1-r0 - Replace Socket DNS with Resolv
-ruby-rexml-3.4.4-r0 - An XML toolkit for Ruby
-ruby-rinda-0.2.0-r0 - The Linda distributed computing paradigm in Ruby
-ruby-rss-0.3.1-r1 - RSS reading and writing for Ruby
-ruby-sqlite3-2.9.4-r0 - Ruby bindings for SQLite3
-ruby-syslog-0.2.0-r0 - Ruby interface for the POSIX system logging facility
-ruby-test-unit-3.6.8-r0 - An xUnit family unit testing framework for Ruby
-ruby-typeprof-0.30.1-r0 - A type analysis tool for Ruby code based on abstract interpretation
-runuser-2.42.3-r1 - Run a program with substitute user and group ID
-rust-1.96.1-r0 - Rust Programming Language toolchain
-samba-client-4.23.8-r0 - Samba client programs
-samba-client-libs-4.23.8-r0 - Samba libraries used by clients
-samba-common-4.23.8-r0 - Samba common files for both client an servers
-samba-libs-4.23.8-r0 - Samba core libraries shared by common-tools, server and clients
-samba-util-libs-4.23.8-r0 - Samba utility libraries
+rubberband-libs-4.0.0-r0 - library for audio time-stretching and pitch-shifting (libraries)
+ruby-4.0.10-r0 - An object-oriented language for quick and easy programming
+ruby-abbrev-0.1.2-r1 - Finds the shortest unique abbreviation amongst many strings
+ruby-base64-0.3.0-r0 - Support for encoding and decoding binary data using a Base64
+ruby-benchmark-0.5.0-r0 - Performance benchmarking library for Ruby
+ruby-bigdecimal-4.0.1-r0 - Arbitrary-precision decimal floating-point number library for Ruby
+ruby-bundler-4.0.24-r0 - Manage an application's gem dependencies
+ruby-csv-3.3.7-r0 - CSV Reading and Writing
+ruby-debug-1.11.1-r0 - Debugging functionality for Ruby
+ruby-dev-4.0.10-r0 - An object-oriented language for quick and easy programming (development files)
+ruby-drb-2.2.3-r0 - Distributed object system for Ruby
+ruby-ffi-1.17.4-r0 - Ruby FFI library
+ruby-fiddle-1.1.8-r0 - Libffi wrapper for Ruby
+ruby-full-4.0.10-r0 - Ruby with all bundled gems
+ruby-getoptlong-0.2.1-r1 - GNU getopt_long() style command-line option parsing
+ruby-irb-1.16.0-r0 - Interactive Ruby command-line tool for REPL (Read Eval Print Loop)
+ruby-libs-4.0.10-r0 - Libraries necessary to run Ruby
+ruby-logger-1.7.0-r0 - Simple logging utility for Ruby
+ruby-matrix-0.4.3-r0 - An implementation of Matrix and Vector classes
+ruby-mini_portile2-2.8.9-r1 - Simplistic port-like solution for developers
+ruby-minitest-6.0.6-r0 - Suite of testing facilities supporting TDD, BDD, mocking, and benchmarking for Ruby
+ruby-mutex_m-0.3.0-r1 - Mixin to extend objects to be handled like a Mutex
+ruby-net-ftp-0.3.9-r0 - Support for the File Transfer Protocol
+ruby-net-imap-0.6.4.1-r0 - Ruby client api for Internet Message Access Protocol
+ruby-net-pop-0.1.2-r3 - Ruby client library for POP3
+ruby-net-smtp-0.5.2-r0 - Simple Mail Transfer Protocol client library for Ruby
+ruby-nkf-0.2.0-r1 - Ruby extension for Network Kanji Filter
+ruby-nokogiri-1.19.7-r0 - An HTML, XML, SAX, and Reader parser
+ruby-observer-0.1.2-r1 - Implementation of the Observer object-oriented design pattern
+ruby-ostruct-0.6.3-r0 - Class to build custom data structures, similar to a Hash
+ruby-pg-1.7.0-r0 - A PostgreSQL client library for Ruby
+ruby-power_assert-3.0.1-r0 - Debug tool for Ruby that displays intermediate results of a method chain
+ruby-prime-0.1.4-r0 - Prime numbers and factorization library
+ruby-pstore-0.2.1-r0 - Transactional file storage for Ruby objects
+ruby-racc-1.8.1-r1 - LALR(1) parser generator for Ruby
+ruby-rake-13.3.1-r0 - A Ruby task runner, inspired by make
+ruby-rbs-3.10.4-r0 - Type Signature for Ruby
+ruby-rdoc-7.0.4-r0 - Ruby documentation tool (rdoc and ri)
+ruby-readline-0.0.4-r0 - Loader for readline (provided by reline) for Ruby
+ruby-reline-0.6.3-r0 - Alternative GNU Readline or Editline implementation in pure Ruby
+ruby-repl_type_completor-0.1.18-r0 - Type based completion for REPL
+ruby-resolv-replace-0.1.1-r1 - Replace Socket DNS with Resolv
+ruby-rexml-3.4.4-r1 - An XML toolkit for Ruby
+ruby-rinda-0.2.0-r1 - The Linda distributed computing paradigm in Ruby
+ruby-rss-0.3.3-r0 - RSS reading and writing for Ruby
+ruby-sqlite3-2.10.2-r1 - Ruby bindings for SQLite3
+ruby-syslog-0.3.0-r0 - Ruby interface for the POSIX system logging facility
+ruby-test-unit-3.7.8-r0 - An xUnit family unit testing framework for Ruby
+ruby-typeprof-0.31.1-r0 - A type analysis tool for Ruby code based on abstract interpretation
+runuser-2.42.4-r3 - Run a program with substitute user and group ID
+rust-1.100.1-r0 - Rust Programming Language toolchain
+samba-client-4.23.15-r0 - Samba client programs
+samba-client-libs-4.23.15-r0 - Samba libraries used by clients
+samba-common-4.23.15-r0 - Samba common files for both client an servers
+samba-libs-4.23.15-r0 - Samba core libraries shared by common-tools, server and clients
+samba-util-libs-4.23.15-r0 - Samba utility libraries
 sbc-2.1-r0 - Bluetooth Subband Codec (SBC) library
-scanelf-1.3.9-r1 - Scan ELF binaries for stuff
-scapy-2.7.0-r1 - Powerful interactive packet manipulation
-scapy-doc-2.7.0-r1 - Powerful interactive packet manipulation (documentation)
-scapy-pyc-2.7.0-r1 - Precompiled Python bytecode for scapy
-scudo-malloc-22.1.3-r0 - Standalone scudo malloc from compiler-rt
-sed-4.9-r2 - GNU stream editor
+scanelf-1.3.11-r0 - Scan ELF binaries for stuff
+scapy-2.8.0-r0 - Powerful interactive packet manipulation
+scapy-doc-2.8.0-r0 - Powerful interactive packet manipulation (documentation)
+scapy-pyc-2.8.0-r0 - Precompiled Python bytecode for scapy
+screen-5.0.4-r0 - Window manager that multiplexes a physical terminal
+screen-doc-5.0.4-r0 - Window manager that multiplexes a physical terminal (documentation)
+scudo-malloc-23.1.6-r0 - Standalone scudo malloc from compiler-rt
+sed-4.10-r0 - GNU stream editor
+serd-libs-0.32.10-r0 - lightweight C library for RDF syntax (libraries)
 serf-1.3.10-r0 - High-Performance Asynchronous HTTP Client Library
-setarch-2.42.3-r1 - setarch tool from util-linux
-setpriv-2.42.3-r1 - Run a program with different Linux privilege settings
-sfdisk-2.42.3-r1 - Partition table manipulator from util-linux
-shadow-4.20.4-r0 - PAM-using login and passwd utilities (usermod, useradd, ...)
+setarch-2.42.4-r3 - setarch tool from util-linux
+setpriv-2.42.4-r3 - Run a program with different Linux privilege settings
+sfdisk-2.42.4-r3 - Partition table manipulator from util-linux
+shaderc-2026.1-r0 - Collection of tools, libraries, and tests for Vulkan shader compilation
+shadow-4.20.5-r0 - PAM-using login and passwd utilities (usermod, useradd, ...)
 shared-mime-info-2.4-r7 - Freedesktop.org Shared MIME Info
-skalibs-libs-2.15.0.0-r0 - Set of general-purpose C programming libraries for skarnet.org software. (libraries)
+skalibs-libs-2.16.0.0-r0 - Set of general-purpose C programming libraries for skarnet.org software. (libraries)
 sleuthkit-4.15.0-r0 - File system and media management forensic analysis tools
 sleuthkit-doc-4.15.0-r0 - File system and media management forensic analysis tools (documentation)
 sleuthkit-libs-4.15.0-r0 - File system and media management forensic analysis tools (libraries)
 snappy-1.2.2-r0 - Fast compression and decompression library
 sndio-libs-1.11.0-r0 - Small audio and MIDI framework from the OpenBSD project (libraries)
-socat-1.8.1.3-r0 - Multipurpose relay for binary protocols
-socat-doc-1.8.1.3-r0 - Multipurpose relay for binary protocols (documentation)
-socat-scripts-1.8.1.3-r0 - Multipurpose relay for binary protocols (helper scripts)
+socat-1.8.1.3-r1 - Multipurpose relay for binary protocols
+socat-doc-1.8.1.3-r1 - Multipurpose relay for binary protocols (documentation)
+socat-scripts-1.8.1.3-r1 - Multipurpose relay for binary protocols (helper scripts)
 sops-3.12.2-r3 - Simple and flexible tool for managing secrets
+sord-libs-0.16.22-r0 - C library for storing RDF data in memory (libraries)
 soundtouch-2.4.1-r0 - Audio Processing library for changing Tempo, Pitch and Playback Rates
 soxr-0.1.3-r7 - High quality, one-dimensional sample-rate conversion library
 spandsp-0.0.6-r5 - SpanDSP is a library of DSP functions for telephony
 speexdsp-1.2.1-r2 - A voice compression format (DSP)
-spirv-tools-1.4.341.0-r0 - API and commands for processing SPIR-V modules
-sqlite-3.53.4-r0 - C library that implements an SQL database engine
-sqlite-dev-3.53.4-r0 - C library that implements an SQL database engine (development files)
-sqlite-libs-3.53.4-r0 - C library that implements an SQL database engine (libraries)
+spirv-tools-1.4.357.0-r0 - API and commands for processing SPIR-V modules
+sqlite-3.54.1-r1 - C library that implements an SQL database engine
+sqlite-dev-3.54.1-r1 - C library that implements an SQL database engine (development files)
+sqlite-libs-3.54.1-r1 - C library that implements an SQL database engine (libraries)
 squashfs-tools-4.7.5-r0 - Tools for squashfs, a highly compressed read-only filesystem for Linux
+sratom-0.6.22-r0 - library for serialising LV2 atoms to and from RDF
 sshpass-1.10-r0 - Non-interactive SSH authentication utility
 sshpass-doc-1.10-r0 - Non-interactive SSH authentication utility (documentation)
-ssl_client-1.37.0-r32 - External ssl_client for busybox wget
-sslscan-2.2.2-r0 - fast SSL/TLS configuration scanner
-sslscan-doc-2.2.2-r0 - fast SSL/TLS configuration scanner (documentation)
-strace-6.19-r1 - Diagnostic, debugging and instructional userspace tracer
-strace-doc-6.19-r1 - Diagnostic, debugging and instructional userspace tracer (documentation)
+ssl_client-1.38.0-r13 - External ssl_client for busybox wget
+sslscan-2.2.4-r0 - fast SSL/TLS configuration scanner
+sslscan-doc-2.2.4-r0 - fast SSL/TLS configuration scanner (documentation)
+strace-7.2-r0 - Diagnostic, debugging and instructional userspace tracer
+strace-doc-7.2-r0 - Diagnostic, debugging and instructional userspace tracer (documentation)
 stunnel-5.82-r0 - SSL encryption wrapper between network client and server
 stunnel-doc-5.82-r0 - SSL encryption wrapper between network client and server (documentation)
-subversion-libs-1.14.5-r1 - Replacement for CVS, another versioning system (svn) (libraries)
-sudo-1.9.17_p2-r2 - Give certain users the ability to run some commands as root
-talloc-2.4.4-r1 - Memory pool management library
-tcl-8.6.17-r1 - The Tcl scripting language
-tcpdump-4.99.6-r1 - Command-line packet analyzer
-tcpdump-doc-4.99.6-r1 - Command-line packet analyzer (documentation)
-tcpflow-1.6.1-r14 - A Tool for monitoring, capturing and storing TCP connections flows
-tcpflow-doc-1.6.1-r14 - A Tool for monitoring, capturing and storing TCP connections flows (documentation)
-tcpreplay-4.6.1-r0 - Replay captured network traffic
-tcpreplay-doc-4.6.1-r0 - Replay captured network traffic (documentation)
+subversion-libs-1.14.5-r2 - Replacement for CVS, another versioning system (svn) (libraries)
+sudo-1.9.17_p2-r4 - Give certain users the ability to run some commands as root
+talloc-2.6.0-r0 - Memory pool management library
+tcl-8.6.18-r0 - The Tcl scripting language
+tcpdump-4.99.7-r0 - Command-line packet analyzer
+tcpdump-doc-4.99.7-r0 - Command-line packet analyzer (documentation)
+tcpflow-1.7.0-r0 - A Tool for monitoring, capturing and storing TCP connections flows
+tcpflow-doc-1.7.0-r0 - A Tool for monitoring, capturing and storing TCP connections flows (documentation)
+tcpreplay-4.6.4-r0 - Replay captured network traffic
+tcpreplay-doc-4.6.4-r0 - Replay captured network traffic (documentation)
 tdb-libs-1.4.15-r1 - The tdb library (libraries)
-testdisk-7.2-r1 - A data recovery suite
-testdisk-doc-7.2-r1 - A data recovery suite (documentation)
+testdisk-7.2-r4 - A data recovery suite
+testdisk-doc-7.2-r4 - A data recovery suite (documentation)
 tevent-0.17.1-r1 - The tevent library
 tiff-4.7.2-r0 - Support for the Tag Image File Format or TIFF
-tmux-3.7c-r0 - Tool to control multiple terminals from a single terminal
-tmux-doc-3.7c-r0 - Tool to control multiple terminals from a single terminal (documentation)
-tor-0.4.9.17-r0 - Anonymous network connectivity
-tor-doc-0.4.9.17-r0 - Anonymous network connectivity (documentation)
+timg-1.6.3-r1 - 24-Bit color image viewer for terminal
+tmux-3.8a-r0 - Tool to control multiple terminals from a single terminal
+tmux-doc-3.8a-r0 - Tool to control multiple terminals from a single terminal (documentation)
+tor-0.4.9.18-r0 - Anonymous network connectivity
+tor-doc-0.4.9.18-r0 - Anonymous network connectivity (documentation)
 torsocks-2.5.0-r0 - Wrapper to safely torify applications
 torsocks-doc-2.5.0-r0 - Wrapper to safely torify applications (documentation)
 traceroute-2.1.6-r0 - New modern implementation of traceroute(8) utility for Linux systems
 traceroute-doc-2.1.6-r0 - New modern implementation of traceroute(8) utility for Linux systems (documentation)
-tshark-4.6.9-r0 - Network protocol analyzer (Console version)
+tshark-4.6.11-r0 - Network protocol analyzer (Console version)
 tslib-1.24-r0 - Touchscreen Access Library
 twm-1.0.13.1-r0 - Tom's or Tab Window Manager for the X Window System
 tzdata-2026f-r0 - Timezone data
-umount-2.42.3-r1 - umount tool from util-linux
+uchardet-libs-0.0.8-r2 - Encoding detector library ported from Mozilla (libraries)
+umount-2.42.4-r3 - umount tool from util-linux
+umpv-0.42.0-r0 - Video player based on MPlayer/mplayer2 - script to add new videos to existing playlist instead of starting a new instance
 unicorn-2.1.4-r1 - Unicorn CPU emulator engine
 unzip-6.0-r16 - Extract PKZIP-compatible .zip files
-upx-5.2.0-r0 - Ultimate Packer for eXecutables
-upx-doc-5.2.0-r0 - Ultimate Packer for eXecutables (documentation)
+upx-5.3.1-r0 - Ultimate Packer for eXecutables
+upx-doc-5.3.1-r0 - Ultimate Packer for eXecutables (documentation)
 userspace-rcu-0.15.3-r0 - Userspace RCU (read-copy-update) library
-util-linux-2.42.3-r1 - Random collection of Linux utilities
-util-linux-misc-2.42.3-r1 - Misc binaries for util-linux
+util-linux-2.42.4-r3 - Random collection of Linux utilities
+util-linux-misc-2.42.4-r3 - Misc binaries for util-linux
 util-macros-1.20.2-r0 - X.Org Autotools macros
-utmps-libs-0.1.3.3-r0 - A secure utmp/wtmp implementation (libraries)
-uuidgen-2.42.3-r1 - UUID generator from util-linux
+utmps-libs-0.1.3.4-r1 - A secure utmp/wtmp implementation (libraries)
+uuidgen-2.42.4-r3 - UUID generator from util-linux
+v4l-utils-libs-1.32.0-r1 - Collection of video4linux support libraries
+vidstab-1.1.2-r0 - Video stabilization library
+vim-doc-9.2.1611-r0 - Improved vi-style text editor (documentation)
 vlan-2.3-r1 - Scripts for configuring VLAN network interfaces
 vo-aacenc-0.1.3-r3 - VisualOn AAC encoder from Android
 vo-amrwbenc-0.1.3-r3 - VisualOn AMR-WB encoder from Android
 vulkan-loader-1.4.360-r0 - Vulkan Installable Client Driver (ICD) Loader
-wayland-libs-client-1.25.0-r0 - A computer display server protocol (client library)
-wayland-libs-cursor-1.25.0-r0 - A computer display server protocol (cursor library)
-wayland-libs-egl-1.25.0-r0 - A computer display server protocol (egl library)
-webrtc-audio-processing-1-1.3-r3 - AudioProcessing module from the WebRTC project
+w3m-0.5.6-r0 - text-based web & gopher browser, as well as pager
+w3m-doc-0.5.6-r0 - text-based web & gopher browser, as well as pager (documentation)
+w3m-image-0.5.6-r0 - text-based web & gopher browser, as well as pager (inline image support)
+wayland-libs-client-1.26.0-r0 - A computer display server protocol (client library)
+wayland-libs-cursor-1.26.0-r0 - A computer display server protocol (cursor library)
+wayland-libs-egl-1.26.0-r0 - A computer display server protocol (egl library)
+webrtc-audio-processing-1-1.3-r5 - AudioProcessing module from the WebRTC project
 websocat-1.14.1-r0 - Netcat, curl and socat for WebSockets
 wget-1.25.0-r3 - Network utility to retrieve files from the Web
 whois-5.6.6-r0 - Intelligent WHOIS client by Marco d'Itri
 whois-doc-5.6.6-r0 - Intelligent WHOIS client by Marco d'Itri (documentation)
-wipefs-2.42.3-r1 - Utility to wipe filesystems from device from util-linux
-wireguard-tools-1.0.20260223-r0 - Next generation secure network tunnel: userspace tools
-wireguard-tools-doc-1.0.20260223-r0 - Next generation secure network tunnel: userspace tools (documentation)
-wireguard-tools-wg-1.0.20260223-r0 - Next generation secure network tunnel: userspace tools (wg)
-wireguard-tools-wg-quick-1.0.20260223-r0 - Next generation secure network tunnel: userspace tools (wg-quick)
+wipefs-2.42.4-r3 - Utility to wipe filesystems from device from util-linux
+wireguard-tools-1.0.20260223-r1 - Next generation secure network tunnel: userspace tools
+wireguard-tools-doc-1.0.20260223-r1 - Next generation secure network tunnel: userspace tools (documentation)
+wireguard-tools-wg-1.0.20260223-r1 - Next generation secure network tunnel: userspace tools (wg)
+wireguard-tools-wg-quick-1.0.20260223-r1 - Next generation secure network tunnel: userspace tools (wg-quick)
 wireless-tools-30_pre9-r5 - Open Source wireless tools
 wireless-tools-doc-30_pre9-r5 - Open Source wireless tools (documentation)
 wireless-tools-libs-30_pre9-r5 - Open Source wireless tools (libraries)
-wireshark-common-4.6.9-r0 - Network protoccol analyzer (Common files)
+wireshark-common-4.6.11-r0 - Network protoccol analyzer (Common files)
 x11vnc-0.9.17-r1 - VNC server for real X displays
 x264-libs-0.164.3108-r1 - Free library for encoding H264/AVC video streams (libraries)
 x265-libs-4.2-r0 - Open Source H265/HEVC video encoder (libraries)
 xdg-utils-1.2.1-r1 - Basic desktop integration functions
-xh-0.24.0-r0 - Yet another HTTPie clone
-xh-doc-0.24.0-r0 - Yet another HTTPie clone (documentation)
+xh-0.25.3-r1 - Yet another HTTPie clone
+xh-doc-0.25.3-r1 - Yet another HTTPie clone (documentation)
 xkbcomp-1.5.0-r0 - XKBD keymap compiler
-xkeyboard-config-2.47-r0 - X keyboard configuration files
+xkeyboard-config-2.49-r0 - X keyboard configuration files
 xorg-server-common-21.1.26-r0 - Xorg server common files
 xorriso-1.5.8-r0 - ISO-9660 and Rock Ridge image manipulation tool
 xprop-1.2.8-r0 - Property displayer for X
 xset-1.2.5-r1 - X.Org xset application
 xsetroot-1.1.3-r1 - X.Org xsetroot application
-xterm-410-r0 - X Terminal Emulator
+xterm-413-r0 - X Terminal Emulator
 xvfb-21.1.26-r0 - Virtual Framebuffer 'fake' X server
 xvidcore-1.3.7-r2 - XviD is an open source MPEG-4 video codec
-xxd-9.2.1352-r0 - Tool to make (or reverse) a hex dump
-xz-5.8.4-r0 - Library and CLI tools for XZ and LZMA compressed files
-xz-dev-5.8.4-r0 - Library and CLI tools for XZ and LZMA compressed files (development files)
-xz-libs-5.8.4-r0 - Library and CLI tools for XZ and LZMA compressed files (libraries)
-yaml-0.2.5-r2 - YAML 1.1 parser and emitter written in C
-yaml-dev-0.2.5-r2 - YAML 1.1 parser and emitter written in C (development files)
-yara-4.5.7-r0 - Pattern matching swiss knife for malware researchers
-yara-doc-4.5.7-r0 - Pattern matching swiss knife for malware researchers (documentation)
+xxd-9.2.1611-r0 - Tool to make (or reverse) a hex dump
+xz-5.8.5-r0 - Library and CLI tools for XZ and LZMA compressed files
+xz-dev-5.8.5-r0 - Library and CLI tools for XZ and LZMA compressed files (development files)
+xz-libs-5.8.5-r0 - Library and CLI tools for XZ and LZMA compressed files (libraries)
+yaml-0.2.7-r0 - YAML 1.1 parser and emitter written in C
+yaml-dev-0.2.7-r0 - YAML 1.1 parser and emitter written in C (development files)
+yara-4.6.0-r0 - Pattern matching swiss knife for malware researchers
+yara-doc-4.6.0-r0 - Pattern matching swiss knife for malware researchers (documentation)
 yasm-1.3.0-r4 - A rewrite of NASM to allow for multiple syntax supported (NASM, TASM, GAS, etc.)
 yasm-doc-1.3.0-r4 - A rewrite of NASM to allow for multiple syntax supported (NASM, TASM, GAS, etc.) (documentation)
+zimg-3.0.6-r0 - Scaling, colorspace conversion and dithering library
+zix-libs-0.8.2-r0 - lightweight C99 portability and data structure library (libraries)
 zlib-1.4-r0 - A compression/decompression Library
 zlib-dev-1.4-r0 - A compression/decompression Library (development files)
 zstd-1.6.0-r1 - Zstandard - Fast real-time compression algorithm

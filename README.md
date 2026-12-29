@@ -144,4 +144,4 @@ sudo sh scripts/restore.sh --with-sectools # Also rebuild /opt/sectools (Go/Pyth
 
 ## Engineering Metrics
 
-See [COCOMO_REPORT.md](COCOMO_REPORT.md) for the full tabular SLOC breakdown, COCOMO 81 / COCOMO II estimates, Pro LLM tooling cost (`30,000 INR`), 2-laptop hardware depreciation (`30,000 + 50,000 INR`), and combined deduplicated portfolio comparison with `alpine-tui-desktop`.
+See [COCOMO_REPORT.md](COCOMO_REPORT.md) for the tabular SLOC breakdown, COCOMO 81 / COCOMO II.2000 USD estimates (`3,920` unique code SLOC, `18,046` unique total SLOC), and combined deduplicated portfolio comparison with `alpine-tui-desktop` (`9,364` code SLOC, `24,134` total SLOC).

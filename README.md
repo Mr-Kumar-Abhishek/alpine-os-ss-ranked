@@ -15,7 +15,7 @@ Stock Alpine Linux (`alpine-minirootfs`) ships ~15–20 packages with BusyBox `a
 | Dimension | Regular Alpine Linux (Stock Base) | `alpine-os-ss-ranked` (This OS) |
 | :--- | :--- | :--- |
 | **Footprint & Scale** | ~8 MB rootfs, ~15–20 APK packages | **1,079 APK packages** (`apk-tools 3.0.15-r0`, kernel `7.3.11-0-virt`, `287` explicit in [`manifests/apk-world`](manifests/apk-world)) |
-| **User Interface & Shell** | Plain BusyBox `ash` prompt; no desktop or TUI | **Native C11 full-OS TUI desktop** (`os-desktop` built on `libncursesw`/`libpanelw`) auto-launching on Bash login with 8 workspaces & embedded POSIX PTY |
+| **User Interface & Shell** | Plain BusyBox `ash` prompt; no desktop or TUI | **Native C11 full-OS TUI desktop** (`os-desktop` v1.3.2 built on `libncursesw`/`libpanelw`) auto-launching on Bash login with 9 workspaces (incl. `9:Help` guide) & embedded POSIX PTY |
 | **Security Posture & Hardening** | Minimal attack surface, but default `umask 022`, core dumps enabled, no FIM/AV/IDS, no module blacklists, no login banners | **`umask 027`**, SHA-512 password policy (`libpwquality`), **core dumps disabled**, unused kernel modules blacklisted, legal banners, **AIDE** SHA-256/512 FIM, **Lynis**, **ClamAV**, **rkhunter**, **chkrootkit**, **Trivy** |
 | **Continuous Malware Defense** | None | Always-on **`file-watch-scanner`** OpenRC daemon (`inotifywait`) scanning newly created/incoming files across ClamAV, `rkhunter`, and `chkrootkit` |
 | **Security & Pentest Toolkit** | None (0 tools, 0 wordlists) | **4-layer Kali/Parrot CLI toolkit** (`apk` + Go + Python venv + Ruby/Git/Metasploit/ExploitDB/SecLists/PayloadsAllTheThings) with automated `apk` upgrade hook |
@@ -32,7 +32,7 @@ Stock Alpine Linux (`alpine-minirootfs`) ships ~15–20 packages with BusyBox `a
 ### 1. Native C11 Terminal Desktop Environment (`os-desktop`)
 Instead of a heavy X11/Wayland stack or a bare shell prompt, this OS ships a custom-engineered C11 desktop environment ([`projects/alpine-tui-desktop`](projects/alpine-tui-desktop), also published independently at [Mr-Kumar-Abhishek/alpine-tui-desktop](https://github.com/Mr-Kumar-Abhishek/alpine-tui-desktop)):
 - **Hardened Binary:** Compiled directly against `ncurses-dev` (`libncursesw` + `libpanelw`) with `Full RELRO`, `Stack Canary`, `NX`, and `PIE` verified via `checksec`/`pwntools`.
-- **Eight Integrated Workspaces:**
+- **Nine Integrated Workspaces:**
   1. **`1:Overview`** — Live CPU/memory/disk telemetry, daemon health, and one-key app launcher (`bash`, `tmux`, `htop`, `btop`, `ncdu`, `iptraf-ng`, `iftop`, `nethogs`, `bandwhich`, `mitmproxy`, `msfconsole`, `r2`, `gdb -tui`, `bvi`).
   2. **`2:Files`** — Full two-pane ncurses File Manager with permissions, live previews, CRUD (`n`/`M`/`R`/`d`), clipboard (`c`/`x`/`p`), properties (`i`), floating `[ Choose App ]` `"Open With..."`, shell-here (`t`), and single-file ClamAV/rootkit scanning (`s`).
   3. **`3:SecTools`** — Categorized launcher and documentation viewer for the entire installed security toolkit (`sectools(7)`).
@@ -41,6 +41,7 @@ Instead of a heavy X11/Wayland stack or a bare shell prompt, this OS ships a cus
   6. **`6:Packages`** — Unified Alpine `apk` and `sectools-upgrade` manager, repo search, installer, and commit-hook toggle.
   7. **`7:System`** — Live host telemetry (uptime, disk usage, interfaces) and scrollable process viewer.
   8. **`8:Terminal`** — Embedded POSIX PTY terminal emulator with ANSI color rendering, 600-line scrollback (`Ctrl+]`), automatic resize, and File Manager `t` directory handoff.
+  9. **`9:Help`** — Interactive 12-topic User Guide (`--guide`, `:help`, `9`/`Alt+9`) with `/` search, scrollable topic reader, and expanded `?` detailed Help modal.
 - **Safe Login Autostart:** Configured via [`home/.bash_profile`](home/.bash_profile) and [`home/.bashrc`](home/.bashrc) (with optional `~/.config/os-desktop.conf` override) using recursion and lockout safety guards (`OS_DESKTOP_ACTIVE`, `OS_DESKTOP_STARTED`, `SHLVL <= 1`, `TMUX`, `NO_DESKTOP`, `~/.no-desktop`), documented in `os-desktop.conf(5)`.
 
 ### 2. Four-Layer Kali & Parrot OS CLI Security Workstation (`/opt/sectools`)

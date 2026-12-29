@@ -490,8 +490,8 @@
         <table>
           <thead><tr><th>Dimension</th><th>Regular Alpine Linux (Stock Base)</th><th><code>alpine-os-ss-ranked</code> (This OS)</th></tr></thead>
           <tbody>
-            <tr><td><strong>Footprint &amp; Packages</strong></td><td>~8 MB rootfs, ~15–20 base packages</td><td><strong>7.82 GiB</strong> rootfs (3.28 GiB zstd SquashFS in 3.32 GiB bootable <code>.iso</code>), <strong>995 APK packages</strong> (270 explicit in <code>apk-world</code>)</td></tr>
-            <tr><td><strong>User Interface</strong></td><td>Plain BusyBox <code>ash</code> prompt; no desktop or TUI</td><td>Native C11 <strong><code>os-desktop</code></strong> TUI (<code>libncursesw</code>/<code>libpanelw</code>) auto-launching on Bash login with 8 workspaces + POSIX PTY</td></tr>
+            <tr><td><strong>Footprint &amp; Packages</strong></td><td>~8 MB rootfs, ~15–20 base packages</td><td><strong>4.87 GiB</strong> bootable UEFI ISO (<strong>5.07 GiB</strong> RootFS), <strong>1,079 APK packages</strong> (287 explicit in <code>apk-world</code>)</td></tr>
+            <tr><td><strong>User Interface</strong></td><td>Plain BusyBox <code>ash</code> prompt; no desktop or TUI</td><td>Native C11 <strong><code>os-desktop</code></strong> <code>v1.3.2</code> TUI (<code>libncursesw</code>/<code>libpanelw</code>) auto-launching on Bash login with 9 workspaces (incl. <code>9:Help</code>) + POSIX PTY</td></tr>
             <tr><td><strong>Hardening &amp; Defense</strong></td><td>Minimal base, default <code>umask 022</code>, no FIM/AV/IDS, no module blacklists</td><td><strong><code>umask 027</code></strong>, SHA-512 password policy, core dumps disabled, kernel modules blacklisted, <strong>AIDE</strong> SHA-256/512, <strong>Lynis</strong>, <strong>Trivy</strong>, <strong>ClamAV</strong>, <strong>rkhunter</strong>, <strong>chkrootkit</strong></td></tr>
             <tr><td><strong>Real-Time Malware Watch</strong></td><td>None</td><td>OpenRC <strong><code>file-watch-scanner</code></strong> daemon (<code>inotifywait</code>) scanning every newly created file with premature-termination resilience</td></tr>
             <tr><td><strong>Security Toolkit</strong></td><td>None (0 tools, 0 wordlists)</td><td><strong>4-layer Kali/Parrot CLI suite</strong> (<code>apk</code> + Go + Python venv + Ruby/Metasploit/ExploitDB/SecLists/PayloadsAllTheThings)</td></tr>
@@ -568,12 +568,12 @@
 
   <section id="releases">
     <div class="container">
-      <h2>Releases — <code>v3.0-iso</code> (Latest)</h2>
-      <p class="sub">Sanitized, bootable UEFI <code>aarch64</code> ISO 9660 / Rock Ridge / Joliet image and RootFS snapshot of <strong>Alpine Linux 3.25.1</strong> (<code>ALPINE_SS_OS</code>) with <code>os-desktop</code> <code>v1.3.1</code>, upgraded <code>sectools</code>, and hardened build-only key/<code>agy</code>/brain/<code>.apk-new</code> sanitization verified by <code>tests/test_sanitization.py</code>. (Previous release: <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v2.2-iso"><code>v2.2-iso</code></a>.)</p>
+      <h2>Releases — <code>v3.1-iso</code> (Latest)</h2>
+      <p class="sub">Sanitized, bootable UEFI <code>aarch64</code> ISO 9660 / Rock Ridge / Joliet image and RootFS snapshot of <strong>Alpine Linux 3.25.1</strong> (<code>ALPINE_SS_OS</code>) with <code>os-desktop</code> <code>v1.3.2</code> (<code>9:Help</code> guide), text browsers (<code>lynx</code>, <code>links</code>, <code>elinks</code>, <code>w3m</code>, <code>w3m-image</code>), <code>cplc(1)</code>/<code>bcplc(1)</code>, and hardened build-only sanitization verified by <code>tests/test_sanitization.py</code>. (Previous release: <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.0-iso"><code>v3.0-iso</code></a>.)</p>
 
       <div class="badge-row" style="margin-bottom:1rem;">
-        <span class="badge mint">Latest Release: v3.0-iso</span>
-        <span class="badge">4.53 GiB Bootable ISO + 4.71 GiB RootFS</span>
+        <span class="badge mint">Latest Release: v3.1-iso</span>
+        <span class="badge">4.87 GiB Bootable ISO + 5.07 GiB RootFS</span>
         <span class="badge amber">UEFI ARM64 • El Torito • Live OverlayFS</span>
       </div>
 
@@ -589,57 +589,57 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>alpine-os-ss-ranked-v3.0-aarch64.iso.part00</code></td>
-              <td class="num">1.76 GiB</td>
-              <td><code>36a8c5687f0b22c6f288ea57be79c48405875eda5c40b4d6ad627447169cdd60</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/alpine-os-ss-ranked-v3.0-aarch64.iso.part00">Download</a></td>
+              <td><code>alpine-os-ss-ranked-v3.1-aarch64.iso.part00</code></td>
+              <td class="num">1.75 GiB</td>
+              <td><code>05b1a772f8d0821db691e45ca64d850b799d68622098d91e40e0eb044940bcb3</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/alpine-os-ss-ranked-v3.1-aarch64.iso.part00">Download</a></td>
             </tr>
             <tr>
-              <td><code>alpine-os-ss-ranked-v3.0-aarch64.iso.part01</code></td>
-              <td class="num">1.76 GiB</td>
-              <td><code>31cbf882038baa721bdaa2d1c7aa07c48055de16b92e211873953541911ddf0a</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/alpine-os-ss-ranked-v3.0-aarch64.iso.part01">Download</a></td>
+              <td><code>alpine-os-ss-ranked-v3.1-aarch64.iso.part01</code></td>
+              <td class="num">1.75 GiB</td>
+              <td><code>eccb51a5555278906d320529555afb0525f04efb8384bfdc68738f759d79a5a6</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/alpine-os-ss-ranked-v3.1-aarch64.iso.part01">Download</a></td>
             </tr>
             <tr>
-              <td><code>alpine-os-ss-ranked-v3.0-aarch64.iso.part02</code></td>
-              <td class="num">1.01 GiB</td>
-              <td><code>9605fea6c49bb734c72a5f5ab6b5705e8b0c17f7c8b33173a18c12f6aa8691dd</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/alpine-os-ss-ranked-v3.0-aarch64.iso.part02">Download</a></td>
+              <td><code>alpine-os-ss-ranked-v3.1-aarch64.iso.part02</code></td>
+              <td class="num">1.35 GiB</td>
+              <td><code>811fbf5237d071c721dac4787a91f8745419ffa37795f15476c2dac8f28bff8b</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/alpine-os-ss-ranked-v3.1-aarch64.iso.part02">Download</a></td>
             </tr>
             <tr>
               <td><code>alpine-os-ss-ranked-rootfs.tar.zst.part00</code></td>
-              <td class="num">1.76 GiB</td>
-              <td><code>cee55faced5bf134f6d631e36109660f6248f74e5064bdcac510cdcd638e4258</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/alpine-os-ss-ranked-rootfs.tar.zst.part00">Download</a></td>
+              <td class="num">1.75 GiB</td>
+              <td><code>9fc60a0de3f648beedd1455c7dc01396c910751d9291c3e9e35c11d4b8012a56</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/alpine-os-ss-ranked-rootfs.tar.zst.part00">Download</a></td>
             </tr>
             <tr>
               <td><code>alpine-os-ss-ranked-rootfs.tar.zst.part01</code></td>
-              <td class="num">1.76 GiB</td>
-              <td><code>6f9432931d3e23b18a359bbf5cdbe6250db639061e441f741890e39ac7550d72</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/alpine-os-ss-ranked-rootfs.tar.zst.part01">Download</a></td>
+              <td class="num">1.75 GiB</td>
+              <td><code>64e4fdf3155d70883aac61fd684ab39229ac936a7753e521a4c8cc6e26696c44</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/alpine-os-ss-ranked-rootfs.tar.zst.part01">Download</a></td>
             </tr>
             <tr>
               <td><code>alpine-os-ss-ranked-rootfs.tar.zst.part02</code></td>
-              <td class="num">1.19 GiB</td>
-              <td><code>d1565e806f52601ab57b52173e3c8b7ff6d2d5d4027ec8fd1a1d6abc2b41fbf2</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/alpine-os-ss-ranked-rootfs.tar.zst.part02">Download</a></td>
+              <td class="num">1.55 GiB</td>
+              <td><code>8329e1984900a1e4d10ff8eb9445f076697373ed8f8de30cd524005851b06148</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/alpine-os-ss-ranked-rootfs.tar.zst.part02">Download</a></td>
             </tr>
             <tr>
               <td><code>SHA256SUMS.txt</code></td>
               <td class="num">757 B</td>
-              <td><code>bc6841a8afa53dfdb81cb536d64a20c9bc79dd1768c3a5e14ecec04cd2ededd5</code></td>
-              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.0-iso/SHA256SUMS.txt">Download</a></td>
+              <td><code>d27e58442762aa7085d4ba25...</code></td>
+              <td><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/download/v3.1-iso/SHA256SUMS.txt">Download</a></td>
             </tr>
             <tr class="highlight">
-              <td><strong>Reassembled ISO:</strong> <code>alpine-os-ss-ranked-v3.0-aarch64.iso</code></td>
-              <td class="num"><strong>4.53 GiB</strong></td>
-              <td><code>c1c01267a054154bc1e67f8ffde88e34198be7a1fc98c9df970c6ca501c68313</code></td>
+              <td><strong>Reassembled ISO:</strong> <code>alpine-os-ss-ranked-v3.1-aarch64.iso</code></td>
+              <td class="num"><strong>4.87 GiB</strong></td>
+              <td><code>27cf15539d106168350e7b8f8454e89ba6fa249adccc054ae1628609a62cc4ee</code></td>
               <td><code>cat *.iso.part* &gt; ...iso</code></td>
             </tr>
             <tr>
               <td><strong>Reassembled RootFS:</strong> <code>alpine-os-ss-ranked-rootfs.tar.zst</code></td>
-              <td class="num"><strong>4.71 GiB</strong></td>
-              <td><em>207,253 entries verified (0 forbidden paths)</em></td>
+              <td class="num"><strong>5.07 GiB</strong></td>
+              <td><em>237,218 entries verified (0 forbidden paths)</em></td>
               <td><code>cat *rootfs*.part* &gt; ...tar.zst</code></td>
             </tr>
           </tbody>
@@ -650,10 +650,10 @@
         <div class="card">
           <h4>ISO Structure (<code>ALPINE_SS_OS</code>)</h4>
           <ul>
-            <li><code>/boot/vmlinuz-virt</code> — Alpine Linux <code>7.3.9-0-virt</code> (<code>aarch64</code>) kernel</li>
+            <li><code>/boot/vmlinuz-virt</code> — Alpine Linux <code>7.3.11-0-virt</code> (<code>aarch64</code>) kernel</li>
             <li><code>/boot/initramfs-live</code> — Live ISO9660 + SquashFS + OverlayFS initramfs</li>
             <li><code>/EFI/BOOT/BOOTAA64.EFI</code> &amp; <code>/boot/grub/efiboot.img</code> — UEFI ARM64 GRUB</li>
-            <li><code>/live/filesystem.squashfs</code> — zstd SquashFS (<code>1,063</code> APK packages, <code>os-desktop</code> <code>v1.3.1</code>, <code>/opt/sectools</code>)</li>
+            <li><code>/live/filesystem.squashfs</code> — zstd SquashFS (<code>1,079</code> APK packages, <code>os-desktop</code> <code>v1.3.2</code>, <code>/opt/sectools</code>)</li>
           </ul>
         </div>
         <div class="card">
@@ -661,14 +661,14 @@
           <ul>
             <li><strong><code>/home/userland</code> (5 entries only):</strong> empty <code>Documents/</code>, sanitized <code>.bashrc</code> (with <code>os-desktop</code> login autostart), and <code>.bash_profile</code></li>
             <li><strong><code>/root</code>:</strong> strictly empty directory (0 files)</li>
-            <li><strong>0 forbidden paths</strong> across all <code>207,572</code> SquashFS entries (<code>7/7</code> passing in <code>tests/test_sanitization.py</code>)</li>
+            <li><strong>0 forbidden paths</strong> across all <code>237,537</code> SquashFS entries (<code>7/7</code> passing in <code>tests/test_sanitization.py</code>)</li>
             <li>Excludes <code>.apk-new</code>, <code>agy</code> binaries, <code>.gemini</code>/transcripts, SSH/Dropbear keys &amp; shadow files</li>
           </ul>
         </div>
       </div>
 
       <div class="cta-row" style="margin-top:1.25rem;">
-        <a class="btn primary" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.0-iso">Open v3.0-iso on GitHub Releases</a>
+        <a class="btn primary" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.1-iso">Open v3.1-iso on GitHub Releases</a>
         <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases">View All Releases</a>
       </div>
     </div>
@@ -677,27 +677,27 @@
   <section id="restore">
     <div class="container">
       <h2>How to Restore</h2>
-      <p class="sub">Choose between the bootable UEFI ARM64 ISO &amp; RootFS snapshot (<code>v3.0-iso</code>, Alpine 3.25.1) or a clean reproducible build from Git.</p>
+      <p class="sub">Choose between the bootable UEFI ARM64 ISO &amp; RootFS snapshot (<code>v3.1-iso</code>, Alpine 3.25.1) or a clean reproducible build from Git.</p>
       <div class="tab-row">
-        <button class="rtab active" data-rtab="rootfs">Option A: Bootable UEFI ARM64 ISO &amp; RootFS (v3.0-iso)</button>
+        <button class="rtab active" data-rtab="rootfs">Option A: Bootable UEFI ARM64 ISO &amp; RootFS (v3.1-iso)</button>
         <button class="rtab" data-rtab="git">Option B: Reproducible Git + restore.sh</button>
       </div>
       <div id="pane-rootfs" class="code-wrap">
         <button class="copy-btn" data-copy="cmd-rootfs">Copy</button>
-        <pre id="cmd-rootfs"># 1. Download all v3.0-iso assets via gh CLI
-gh release download v3.0-iso --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked
+        <pre id="cmd-rootfs"># 1. Download all v3.1-iso assets via gh CLI
+gh release download v3.1-iso --repo Mr-Kumar-Abhishek/alpine-os-ss-ranked
 
 # 2. Recombine split parts into the bootable .iso &amp; rootfs .tar.zst, then verify SHA-256
-cat alpine-os-ss-ranked-v3.0-aarch64.iso.part* &gt; alpine-os-ss-ranked-v3.0-aarch64.iso
+cat alpine-os-ss-ranked-v3.1-aarch64.iso.part* &gt; alpine-os-ss-ranked-v3.1-aarch64.iso
 cat alpine-os-ss-ranked-rootfs.tar.zst.part* &gt; alpine-os-ss-ranked-rootfs.tar.zst
 sha256sum -c SHA256SUMS.txt
 
 # 3a. Boot in a UEFI ARM64 VM (QEMU / UTM / KVM):
 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 4096 -nographic \
-  -bios /usr/share/AAVMF/AAVMF_CODE.fd -cdrom alpine-os-ss-ranked-v3.0-aarch64.iso
+  -bios /usr/share/AAVMF/AAVMF_CODE.fd -cdrom alpine-os-ss-ranked-v3.1-aarch64.iso
 
 # 3b. Or extract the SquashFS rootfs for UserLAnd / chroot / proot:
-xorriso -osirrox on -indev alpine-os-ss-ranked-v3.0-aarch64.iso -extract /live/filesystem.squashfs ./filesystem.squashfs
+xorriso -osirrox on -indev alpine-os-ss-ranked-v3.1-aarch64.iso -extract /live/filesystem.squashfs ./filesystem.squashfs
 sudo unsquashfs -d /path/to/new-rootfs ./filesystem.squashfs</pre>
       </div>
       <div id="pane-git" class="code-wrap hidden">
@@ -718,20 +718,9 @@ sudo sh scripts/restore.sh --with-sectools</pre>
   <section id="cocomo">
     <div class="container">
       <h2>COCOMO II.2000 &amp; COCOMO 81 Engineering Report</h2>
-      <p class="sub">Deduplicated portfolio metrics across <code>alpine-os-ss-ranked</code> (<code>v3.0-iso</code>, Alpine 3.25.1) and <code>alpine-tui-desktop</code> (<code>v1.3.1</code>) in <strong>USD &amp; INR</strong> (<code>85 INR/USD</code>), including <strong>$353</strong> (<code>30,000 INR</code>) Pro LLM tooling and 3-year straight-line depreciation on 2 laptops (<strong>$941</strong> / <code>80,000 INR</code> CapEx → <strong>$26.14/mo</strong> / <code>2,222 INR/mo</code>).</p>
+      <p class="sub">Deduplicated portfolio metrics across <code>alpine-os-ss-ranked</code> (<code>v3.1-iso</code>, Alpine 3.25.1) and <code>alpine-tui-desktop</code> (<code>v1.3.2</code>) in <strong>USD only</strong> ($11,257.20 USD/PM, 152 hrs/PM).</p>
 
-      <div class="math-box">
-        $$
-        \begin{aligned}
-        K &= \frac{\mathrm{SLOC}}{1000}, \qquad E_{\mathrm{exp}} = 0.91 + 0.01 \sum_{j=1}^{5} SF_j, \qquad F_{\mathrm{sched}} = 0.28 + 0.2\,(E_{\mathrm{exp}} - 0.91) \\[6pt]
-        C_{\mathrm{COCOMO,USD}} &= \frac{E}{12} \times S_{\mathrm{annual}} \times F_{\mathrm{overhead}} = E \times 11{,}257.20\ \mathrm{USD}, \qquad \mathrm{Hours} = E \times 152 \\[6pt]
-        D_{\mathrm{monthly}} &= \frac{\$941}{36} = \$26.14/\mathrm{mo}\ \left(\frac{80{,}000\ \mathrm{INR}}{36} = 2{,}222\ \mathrm{INR/mo}\right) \\[6pt]
-        C_{\mathrm{direct}}(m) &= C_{\mathrm{LLM}} + \left(D_{\mathrm{monthly}} \times m\right), \qquad R_{\mathrm{leverage}} = \frac{C_{\mathrm{COCOMO,USD}}}{C_{\mathrm{direct,USD}}}
-        \end{aligned}
-        $$
-      </div>
-
-      <h3>A. Updated SLOC Breakdown (<code>v3.0-iso</code> &amp; Deduplicated Portfolio)</h3>
+      <h3>A. Updated SLOC Breakdown (<code>v3.1-iso</code> &amp; Deduplicated Portfolio)</h3>
       <div class="table-responsive">
         <table>
           <thead>
@@ -740,13 +729,12 @@ sudo sh scripts/restore.sh --with-sectools</pre>
               <th class="num">Files (Code / All)</th>
               <th class="num">Code/Script/Config SLOC</th>
               <th class="num">All Tracked Text SLOC</th>
-              <th class="num">LLM Share</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><code>alpine-tui-desktop</code> (<code>v1.3.1</code> standalone)</td><td class="num">17 / 21</td><td class="num">4,859</td><td class="num">5,477</td><td class="num">55.8% ($197 / 16,734 INR)</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (<code>v3.0-iso</code> deduplicated unique)</td><td class="num">37 / 235</td><td class="num">3,852</td><td class="num">17,772</td><td class="num">44.2% ($156 / 13,266 INR)</td></tr>
-            <tr class="highlight"><td><strong>Combined Deduplicated Portfolio</strong></td><td class="num"><strong>54 / 256</strong></td><td class="num"><strong>8,711</strong></td><td class="num"><strong>23,249</strong></td><td class="num"><strong>100.0% ($353 / 30,000 INR)</strong></td></tr>
+            <tr><td><code>alpine-tui-desktop</code> (<code>v1.3.2</code> standalone)</td><td class="num">18 / 22</td><td class="num">5,444</td><td class="num">6,088</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (<code>v3.1-iso</code> deduplicated unique)</td><td class="num">37 / 237</td><td class="num">3,920</td><td class="num">18,046</td></tr>
+            <tr class="highlight"><td><strong>Combined Deduplicated Portfolio</strong></td><td class="num"><strong>55 / 259</strong></td><td class="num"><strong>9,364</strong></td><td class="num"><strong>24,134</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -764,20 +752,17 @@ sudo sh scripts/restore.sh --with-sectools</pre>
               <th class="num">Schedule $T$ ($\mathrm{mo}$)</th>
               <th class="num">Team $P$</th>
               <th class="num">Est. Cost (USD)</th>
-              <th class="num">Est. Cost (INR)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.852</td><td>Basic COCOMO 81 Organic</td><td class="num">9.89</td><td class="num">1,503.2</td><td class="num">5.97</td><td class="num">1.66</td><td class="num">$111,330</td><td class="num">94,63,050</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.852</td><td>Basic COCOMO 81 Semi-Detached</td><td class="num">13.59</td><td class="num">2,065.1</td><td class="num">6.23</td><td class="num">2.18</td><td class="num">$152,940</td><td class="num">1,29,99,876</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.852</td><td>COCOMO II.2000 Nominal</td><td class="num">12.95</td><td class="num">1,969.1</td><td class="num">8.29</td><td class="num">1.56</td><td class="num">$145,833</td><td class="num">1,23,95,836</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.852</td><td>COCOMO II.2000 Classical Calibrated</td><td class="num">5.44</td><td class="num">826.9</td><td class="num">6.13</td><td class="num">0.89</td><td class="num">$61,244</td><td class="num">52,05,751</td></tr>
-            <tr class="highlight"><td><strong><code>alpine-os-ss-ranked</code> (unique)</strong></td><td class="num"><strong>3.852</strong></td><td><strong>COCOMO II.2000 AI-Tools Calibrated</strong></td><td class="num"><strong>2.21</strong></td><td class="num"><strong>336.2</strong></td><td class="num"><strong>4.62</strong></td><td class="num"><strong>0.48</strong></td><td class="num"><strong>$24,902</strong></td><td class="num"><strong>21,16,638</strong></td></tr>
-            <tr><td>Combined Deduplicated</td><td class="num">8.711</td><td>Basic COCOMO 81 Organic</td><td class="num">23.30</td><td class="num">3,541.0</td><td class="num">8.27</td><td class="num">2.82</td><td class="num">$262,249</td><td class="num">2,22,91,124</td></tr>
-            <tr><td>Combined Deduplicated</td><td class="num">8.711</td><td>Basic COCOMO 81 Semi-Detached</td><td class="num">33.88</td><td class="num">5,150.4</td><td class="num">8.58</td><td class="num">3.95</td><td class="num">$381,441</td><td class="num">3,24,22,518</td></tr>
-            <tr><td>Combined Deduplicated</td><td class="num">8.711</td><td>COCOMO II.2000 Nominal</td><td class="num">31.78</td><td class="num">4,830.4</td><td class="num">11.02</td><td class="num">2.88</td><td class="num">$357,742</td><td class="num">3,04,08,110</td></tr>
-            <tr><td>Combined Deduplicated</td><td class="num">8.711</td><td>COCOMO II.2000 Classical Calibrated</td><td class="num">12.56</td><td class="num">1,909.6</td><td class="num">7.90</td><td class="num">1.59</td><td class="num">$141,422</td><td class="num">1,20,20,908</td></tr>
-            <tr class="highlight"><td><strong>Combined Deduplicated</strong></td><td class="num"><strong>8.711</strong></td><td><strong>COCOMO II.2000 AI-Tools Calibrated</strong></td><td class="num"><strong>4.85</strong></td><td class="num"><strong>737.3</strong></td><td class="num"><strong>5.81</strong></td><td class="num"><strong>0.84</strong></td><td class="num"><strong>$54,603</strong></td><td class="num"><strong>46,41,227</strong></td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.920</td><td>Basic COCOMO 81 Organic</td><td class="num">10.07</td><td class="num">1,531.1</td><td class="num">6.01</td><td class="num">1.68</td><td class="num">$113,395</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.920</td><td>Basic COCOMO 81 Semi-Detached</td><td class="num">13.85</td><td class="num">2,105.9</td><td class="num">6.27</td><td class="num">2.21</td><td class="num">$155,967</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.920</td><td>COCOMO II.2000 Nominal</td><td class="num">13.21</td><td class="num">2,007.4</td><td class="num">8.34</td><td class="num">1.58</td><td class="num">$148,667</td></tr>
+            <tr class="highlight"><td><strong><code>alpine-os-ss-ranked</code> (unique)</strong></td><td class="num"><strong>3.920</strong></td><td><strong>COCOMO II.2000 Classical Calibrated</strong></td><td class="num"><strong>5.54</strong></td><td class="num"><strong>841.9</strong></td><td class="num"><strong>6.17</strong></td><td class="num"><strong>0.90</strong></td><td class="num"><strong>$62,353</strong></td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">9.364</td><td>Basic COCOMO 81 Organic</td><td class="num">25.13</td><td class="num">3,820.2</td><td class="num">8.51</td><td class="num">2.95</td><td class="num">$282,928</td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">9.364</td><td>Basic COCOMO 81 Semi-Detached</td><td class="num">36.74</td><td class="num">5,584.7</td><td class="num">8.83</td><td class="num">4.16</td><td class="num">$413,608</td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">9.364</td><td>COCOMO II.2000 Nominal</td><td class="num">34.41</td><td class="num">5,230.1</td><td class="num">11.30</td><td class="num">3.04</td><td class="num">$387,341</td></tr>
+            <tr class="highlight"><td><strong>Combined Deduplicated</strong></td><td class="num"><strong>9.364</strong></td><td><strong>COCOMO II.2000 Classical Calibrated</strong></td><td class="num"><strong>13.53</strong></td><td class="num"><strong>2,056.5</strong></td><td class="num"><strong>8.08</strong></td><td class="num"><strong>1.67</strong></td><td class="num"><strong>$152,305</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -795,46 +780,18 @@ sudo sh scripts/restore.sh --with-sectools</pre>
               <th class="num">Schedule $T$ ($\mathrm{mo}$)</th>
               <th class="num">Team $P$</th>
               <th class="num">Est. Cost (USD)</th>
-              <th class="num">Est. Cost (INR)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">17.772</td><td>COCOMO II.2000 Nominal</td><td class="num">69.61</td><td class="num">10,581.0</td><td class="num">14.14</td><td class="num">4.92</td><td class="num">$783,633</td><td class="num">6,66,08,807</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">17.772</td><td>COCOMO II.2000 Classical Calibrated</td><td class="num">26.10</td><td class="num">3,967.6</td><td class="num">9.86</td><td class="num">2.65</td><td class="num">$293,842</td><td class="num">2,49,76,586</td></tr>
-            <tr class="highlight"><td><strong><code>alpine-os-ss-ranked</code> (unique)</strong></td><td class="num"><strong>17.772</strong></td><td><strong>COCOMO II.2000 AI-Tools Calibrated</strong></td><td class="num"><strong>9.63</strong></td><td class="num"><strong>1,464.2</strong></td><td class="num"><strong>7.09</strong></td><td class="num"><strong>1.36</strong></td><td class="num"><strong>$108,437</strong></td><td class="num"><strong>92,17,128</strong></td></tr>
-            <tr><td>Combined Deduplicated</td><td class="num">23.249</td><td>COCOMO II.2000 Nominal</td><td class="num">93.54</td><td class="num">14,217.6</td><td class="num">15.54</td><td class="num">6.02</td><td class="num">$1,052,962</td><td class="num">8,95,01,728</td></tr>
-            <tr><td>Combined Deduplicated</td><td class="num">23.249</td><td>COCOMO II.2000 Classical Calibrated</td><td class="num">34.38</td><td class="num">5,226.2</td><td class="num">10.72</td><td class="num">3.21</td><td class="num">$387,052</td><td class="num">3,28,99,383</td></tr>
-            <tr class="highlight"><td><strong>Combined Deduplicated</strong></td><td class="num"><strong>23.249</strong></td><td><strong>COCOMO II.2000 AI-Tools Calibrated</strong></td><td class="num"><strong>12.47</strong></td><td class="num"><strong>1,896.0</strong></td><td class="num"><strong>7.64</strong></td><td class="num"><strong>1.63</strong></td><td class="num"><strong>$140,422</strong></td><td class="num"><strong>1,19,35,855</strong></td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">18.046</td><td>COCOMO II.2000 Nominal</td><td class="num">70.79</td><td class="num">10,760.5</td><td class="num">14.22</td><td class="num">4.98</td><td class="num">$796,929</td></tr>
+            <tr class="highlight"><td><strong><code>alpine-os-ss-ranked</code> (unique)</strong></td><td class="num"><strong>18.046</strong></td><td><strong>COCOMO II.2000 Classical Calibrated</strong></td><td class="num"><strong>26.52</strong></td><td class="num"><strong>4,030.3</strong></td><td class="num"><strong>9.91</strong></td><td class="num"><strong>2.68</strong></td><td class="num"><strong>$298,489</strong></td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">24.134</td><td>COCOMO II.2000 Nominal</td><td class="num">97.46</td><td class="num">14,813.9</td><td class="num">15.74</td><td class="num">6.19</td><td class="num">$1,097,123</td></tr>
+            <tr class="highlight"><td><strong>Combined Deduplicated</strong></td><td class="num"><strong>24.134</strong></td><td><strong>COCOMO II.2000 Classical Calibrated</strong></td><td class="num"><strong>35.73</strong></td><td class="num"><strong>5,430.3</strong></td><td class="num"><strong>10.85</strong></td><td class="num"><strong>3.29</strong></td><td class="num"><strong>$402,170</strong></td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>D. Direct Spend (Pro LLM + 2-Laptop Depreciation) vs. COCOMO II.2000 Benchmarks</h3>
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>Scope &amp; Horizon</th>
-              <th class="num">LLM (USD / INR)</th>
-              <th class="num">HW Depr. (USD / INR)</th>
-              <th class="num">Total Direct (USD)</th>
-              <th class="num">Total Direct (INR)</th>
-              <th class="num">vs. Classical</th>
-              <th class="num">vs. AI-Tools</th>
-              <th class="num">Savings (vs. AI-Tools)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique, 1-mo, 44.2% share)</td><td class="num">$156 / 13,266</td><td class="num">$12 / 983</td><td class="num"><strong>$168</strong></td><td class="num"><strong>14,249</strong></td><td class="num">365x</td><td class="num">149x</td><td class="num">99.33%</td></tr>
-            <tr><td><code>alpine-os-ss-ranked</code> (unique, 4.62-mo AI-Tools sched.)</td><td class="num">$156 / 13,266</td><td class="num">$121 / 10,271</td><td class="num">$277</td><td class="num">23,537</td><td class="num">221x</td><td class="num">90x</td><td class="num">98.89%</td></tr>
-            <tr class="highlight"><td><strong>Combined — 1-Month Actual Sprint</strong></td><td class="num">$353 / 30,000</td><td class="num">$26 / 2,222</td><td class="num"><strong>$379</strong></td><td class="num"><strong>32,222</strong></td><td class="num"><strong>373x</strong></td><td class="num"><strong>144x</strong></td><td class="num">99.31%</td></tr>
-            <tr><td>Combined — COCOMO II.2000 AI-Tools (5.81 mo)</td><td class="num">$353 / 30,000</td><td class="num">$152 / 12,901</td><td class="num">$505</td><td class="num">42,901</td><td class="num">280x</td><td class="num">108x</td><td class="num">99.08%</td></tr>
-            <tr><td>Combined — Full 100% CapEx Upper Bound</td><td class="num">$353 / 30,000</td><td class="num">$941 / 80,000</td><td class="num">$1,294</td><td class="num">1,10,000</td><td class="num">109x</td><td class="num">42x</td><td class="num">97.63%</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>E. Executive Summary (USD &amp; INR)</h3>
+      <h3>D. Executive Summary (USD) &amp; Sanitization Verification</h3>
       <div class="table-responsive">
         <table>
           <thead>
@@ -846,16 +803,14 @@ sudo sh scripts/restore.sh --with-sectools</pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Codebase Size</strong></td><td class="num"><strong>3,852 SLOC</strong> (37 files)</td><td class="num"><strong>8,711 SLOC</strong> (54 files)</td><td class="num"><strong>23,249 SLOC</strong> (256 files)</td></tr>
-            <tr><td><strong>COCOMO II.2000 — Nominal</strong></td><td class="num">12.95 PM · <strong>$145,833</strong> (1,23,95,836 INR)</td><td class="num">31.78 PM · <strong>$357,742</strong> (3,04,08,110 INR)</td><td class="num">93.54 PM · <strong>$1,052,962</strong> (8,95,01,728 INR)</td></tr>
-            <tr><td><strong>COCOMO II.2000 — Classical Calibrated</strong></td><td class="num">5.44 PM · <strong>$61,244</strong> (52,05,751 INR)</td><td class="num">12.56 PM · <strong>$141,422</strong> (1,20,20,908 INR)</td><td class="num">34.38 PM · <strong>$387,052</strong> (3,28,99,383 INR)</td></tr>
-            <tr><td><strong>COCOMO II.2000 — AI-Tools Calibrated</strong></td><td class="num">2.21 PM · <strong>$24,902</strong> (21,16,638 INR)</td><td class="num">4.85 PM · <strong>$54,603</strong> (46,41,227 INR)</td><td class="num">12.47 PM · <strong>$140,422</strong> (1,19,35,855 INR)</td></tr>
-            <tr><td><strong>1-Month Direct Spend (LLM + Laptop Depr.)</strong></td><td class="num"><strong>$168</strong> (14,249 INR)</td><td class="num"><strong>$379</strong> (32,222 INR)</td><td class="num"><strong>$379</strong> (32,222 INR)</td></tr>
-            <tr class="highlight"><td><strong>Leverage ($R$, 1-Mo vs. AI-Tools / Classical)</strong></td><td class="num"><strong>149x / 365x</strong></td><td class="num"><strong>144x / 373x</strong></td><td class="num"><strong>370x / 1,021x</strong></td></tr>
+            <tr><td><strong>Codebase Size</strong></td><td class="num"><strong>3,920 SLOC</strong> (37 files)</td><td class="num"><strong>9,364 SLOC</strong> (55 files)</td><td class="num"><strong>24,134 SLOC</strong> (259 files)</td></tr>
+            <tr><td><strong>COCOMO II.2000 — Nominal</strong></td><td class="num">13.21 PM · <strong>$148,667</strong></td><td class="num">34.41 PM · <strong>$387,341</strong></td><td class="num">97.46 PM · <strong>$1,097,123</strong></td></tr>
+            <tr class="highlight"><td><strong>COCOMO II.2000 — Classical Calibrated</strong></td><td class="num">5.54 PM · <strong>$62,353</strong></td><td class="num">13.53 PM · <strong>$152,305</strong></td><td class="num">35.73 PM · <strong>$402,170</strong></td></tr>
+            <tr><td><strong>Sanitization Audit (<code>v3.1-iso</code>)</strong></td><td class="num"><code>gitleaks</code>: <strong>0 leaks</strong></td><td class="num">RootFS TDD: <strong>7/7 passed</strong></td><td class="num">ISO SquashFS: <strong>0 forbidden</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p><a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/blob/main/COCOMO_REPORT.md">Read the full Markdown COCOMO_REPORT.md on GitHub →</a></p>
+      <p><a href="cocomo.html">Open Standalone COCOMO Report →</a> · <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/blob/main/COCOMO_REPORT.md">Read Full Markdown Report on GitHub →</a></p>
     </div>
   </section>
 
@@ -864,7 +819,7 @@ sudo sh scripts/restore.sh --with-sectools</pre>
       <div>Built &amp; published by <strong>Abhishek Kumar</strong> (<code>mr.kumar.abhishek@outlook.in</code>)</div>
       <div>
         <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">GitHub Repo</a> ·
-        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.0-iso">v3.0-iso Release</a> ·
+        <a href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.1-iso">v3.1-iso Release</a> ·
         <a href="https://mr-kumar-abhishek.github.io/alpine-tui-desktop/">alpine-tui-desktop</a>
       </div>
     </div>

@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alpine OS (SS-Ranked) — COCOMO II.2000 Engineering Report</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Alpine OS (SS-Ranked v3.1-iso) — COCOMO II.2000 Engineering Report</title>
   <style>
     :root { --bg:#0b1220; --surface:#131d33; --surface-alt:#192744; --border:#26395e; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
     * { box-sizing:border-box; }
@@ -11,11 +13,12 @@
     .wrap { max-width:1200px; margin:0 auto; padding:clamp(0.85rem,2.5vw,1.5rem); }
     .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.1rem,2.6vw,1.5rem); }
+    h2 { margin:0 0 0.65rem; font-size:1.1rem; color:var(--accent); }
     .links { display:flex; flex-wrap:wrap; gap:0.5rem; }
     .btn { background:var(--surface-alt); color:var(--accent); border:1px solid var(--border); padding:0.45rem 0.85rem; border-radius:0.45rem; text-decoration:none; font-size:0.86rem; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:0.6rem; padding:clamp(0.9rem,2.2vw,1.2rem); margin-bottom:1rem; }
     .muted { color:var(--muted); font-size:0.9rem; }
-    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:0.75rem; margin:1rem 0; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:0.75rem; margin:1rem 0; }
     .kpi { background:var(--surface-alt); border:1px solid var(--border); border-radius:0.5rem; padding:0.75rem 0.9rem; }
     .kpi span { display:block; font-size:0.78rem; color:var(--muted); }
     .kpi strong { font-size:1.15rem; color:var(--accent); }
@@ -23,42 +26,100 @@
     table { width:100%; border-collapse:collapse; font-size:0.86rem; }
     th,td { text-align:left; padding:0.55rem 0.7rem; border-bottom:1px solid var(--border); white-space:nowrap; }
     th { background:var(--surface-alt); color:var(--accent); }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="top">
       <div>
-        <h1>Alpine OS (SS-Ranked) — COCOMO II.2000 Report</h1>
-        <p class="muted">Post-Architecture Model (<code>A=2.94, B=0.91, C=3.67, D=0.28, E=1.0256, F=0.3031, 152 hrs/PM, 85 INR = 1 USD</code>)</p>
+        <h1>Alpine OS (SS-Ranked <code>v3.1-iso</code>) — COCOMO II.2000 Report</h1>
+        <p class="muted">Post-Architecture Model (<code>A=2.94, B=0.91, C=3.67, D=0.28, EAF=0.464095 Classical, 152 hrs/PM, $11,257.20 USD/PM, USD only</code>)</p>
       </div>
       <div class="links">
         <a class="btn" href="./">Live Site</a>
         <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked">GitHub Repo</a>
+        <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/releases/tag/v3.1-iso">v3.1-iso Release</a>
+        <a class="btn" href="https://github.com/Mr-Kumar-Abhishek/alpine-os-ss-ranked/blob/main/COCOMO_REPORT.md">Markdown Report</a>
       </div>
     </div>
+
     <section class="card">
+      <h2>Executive KPIs (<code>v3.1-iso</code> + <code>os-desktop v1.3.2</code>)</h2>
       <div class="kpi-grid">
-        <div class="kpi"><span>Measured SLOC</span><strong>7,718 SLOC</strong></div>
-        <div class="kpi"><span>Size (KSLOC)</span><strong>7.7180 KSLOC</strong></div>
-        <div class="kpi"><span>Nominal Effort</span><strong>23.91 PM</strong></div>
-        <div class="kpi"><span>Systems Effort</span><strong>34.16 PM</strong></div>
-        <div class="kpi"><span>AI-Tools Effort</span><strong>6.18 PM</strong></div>
+        <div class="kpi"><span>Unique Code/Config SLOC</span><strong>3,920 SLOC</strong></div>
+        <div class="kpi"><span>Combined Code SLOC</span><strong>9,364 SLOC</strong></div>
+        <div class="kpi"><span>Classical (Unique Code)</span><strong>$62,353 USD</strong></div>
+        <div class="kpi"><span>Classical (Combined Code)</span><strong>$152,305 USD</strong></div>
+        <div class="kpi"><span>Sanitization Audit</span><strong>0 Leaks · 7/7 TDD</strong></div>
       </div>
-      <h2>Effort, Schedule &amp; Compensation Matrix (+20% R&amp;D Overhead)</h2>
+    </section>
+
+    <section class="card">
+      <h2>1. Deduplicated SLOC Breakdown (<code>v3.1-iso</code>)</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Profile</th><th>EAF</th><th>Effort (PM)</th><th>Hours</th><th>Schedule (Mo)</th><th>$5,000/PM</th><th>$8,500/PM</th><th>$12,000/PM</th><th>INR ($8.5k)</th></tr></thead>
-          <tbody><tr><td>Nominal Human-Only</td><td>1.0000</td><td>23.9096</td><td>3,634</td><td>9.61</td><td>$143,457.57</td><td>$243,877.87</td><td>$344,298.17</td><td>&#8377;20,729,619</td></tr><tr><td>Systems / High-Complexity</td><td>1.4286</td><td>34.1572</td><td>5,192</td><td>10.70</td><td>$204,943.49</td><td>$348,403.93</td><td>$491,864.37</td><td>&#8377;29,614,334</td></tr><tr><td>AI-Tools Calibrated</td><td>0.2586</td><td>6.1830</td><td>940</td><td>6.37</td><td>$37,098.13</td><td>$63,066.82</td><td>$89,035.51</td><td>&#8377;5,360,680</td></tr></tbody>
+          <thead><tr><th>Language / Category</th><th class="num">Files</th><th class="num">Total</th><th class="num">Blank</th><th class="num">Comments</th><th class="num">SLOC</th><th class="num">Share</th></tr></thead>
+          <tbody>
+            <tr><td>Man Pages (<code>.1</code>, <code>.5</code>, <code>.7</code>, <code>.8</code>)</td><td class="num">190</td><td class="num">12,638</td><td class="num">385</td><td class="num">5</td><td class="num"><strong>12,248</strong></td><td class="num">67.9%</td></tr>
+            <tr><td>Shell Scripts (ISO/rootfs builders, OpenRC hooks)</td><td class="num">13</td><td class="num">3,127</td><td class="num">333</td><td class="num">120</td><td class="num"><strong>2,674</strong></td><td class="num">14.8%</td></tr>
+            <tr><td>Manifests / Package Lists</td><td class="num">5</td><td class="num">1,503</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>1,503</strong></td><td class="num">8.3%</td></tr>
+            <tr><td>Python (<code>generate-manpages.py</code>, <code>test_sanitization.py</code>)</td><td class="num">2</td><td class="num">691</td><td class="num">43</td><td class="num">9</td><td class="num"><strong>639</strong></td><td class="num">3.5%</td></tr>
+            <tr><td>System Config (<code>/etc/*</code>)</td><td class="num">12</td><td class="num">489</td><td class="num">63</td><td class="num">0</td><td class="num"><strong>426</strong></td><td class="num">2.4%</td></tr>
+            <tr><td>Markdown (<code>README.md</code>, <code>docs/developer/*.md</code>)</td><td class="num">5</td><td class="num">492</td><td class="num">117</td><td class="num">0</td><td class="num"><strong>375</strong></td><td class="num">2.1%</td></tr>
+            <tr><td>Config / INI (<code>.conf</code>, <code>.template</code>)</td><td class="num">6</td><td class="num">1,522</td><td class="num">107</td><td class="num">1,318</td><td class="num"><strong>97</strong></td><td class="num">0.5%</td></tr>
+            <tr><td>Dotfiles (<code>.bashrc</code>, <code>.bash_profile</code>, <code>.git*</code>)</td><td class="num">4</td><td class="num">102</td><td class="num">9</td><td class="num">9</td><td class="num"><strong>84</strong></td><td class="num">0.5%</td></tr>
+            <tr><td><strong>Unique Code, Scripts, Configs &amp; Tests</strong></td><td class="num"><strong>37</strong></td><td class="num"><strong>5,931</strong></td><td class="num"><strong>555</strong></td><td class="num"><strong>1,456</strong></td><td class="num"><strong>3,920</strong></td><td class="num"><strong>21.7%</strong></td></tr>
+            <tr><td><strong>Total Unique (All Tracked Text)</strong></td><td class="num"><strong>237</strong></td><td class="num"><strong>20,564</strong></td><td class="num"><strong>1,057</strong></td><td class="num"><strong>1,461</strong></td><td class="num"><strong>18,046</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+          </tbody>
         </table>
       </div>
     </section>
+
     <section class="card">
-      <h2>Measured Source Code Breakdown</h2>
+      <h2>2. COCOMO II.2000 &amp; COCOMO 81 — Code, Scripts &amp; Configs (USD)</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>File</th><th>Measured SLOC</th></tr></thead>
-          <tbody><tr><td>projects/alpine-tui-desktop/src/view_terminal.c</td><td>920</td></tr><tr><td>projects/alpine-tui-desktop/src/ui.c</td><td>678</td></tr><tr><td>projects/sectools-setup/sectools-upgrade.sh</td><td>619</td></tr><tr><td>scripts/make-os-iso.sh</td><td>564</td></tr><tr><td>projects/alpine-tui-desktop/src/view_files.c</td><td>547</td></tr><tr><td>projects/alpine-tui-desktop/src/main.c</td><td>501</td></tr><tr><td>projects/sectools-setup/generate-manpages.py</td><td>462</td></tr><tr><td>projects/realtime-scanner/file-watch-scanner.sh</td><td>384</td></tr><tr><td>scripts/make-rootfs-snapshot.sh</td><td>319</td></tr><tr><td>projects/alpine-tui-desktop/src/app_chooser.c</td><td>292</td></tr><tr><td>projects/alpine-tui-desktop/src/view_sectools.c</td><td>278</td></tr><tr><td>projects/alpine-tui-desktop/src/view_manpages.c</td><td>261</td></tr><tr><td>projects/alpine-tui-desktop/tests/test_tui_return.py</td><td>235</td></tr><tr><td>projects/alpine-tui-desktop/src/view_services.c</td><td>225</td></tr><tr><td>projects/alpine-tui-desktop/src/view_packages.c</td><td>220</td></tr><tr><td>projects/alpine-tui-desktop/src/view_overview.c</td><td>199</td></tr><tr><td>tests/test_sanitization.py</td><td>177</td></tr><tr><td>projects/alpine-tui-desktop/src/desktop.h</td><td>142</td></tr><tr><td>projects/sectools-setup/install-go-tools.sh</td><td>129</td></tr><tr><td>projects/sectools-setup/install-ruby-git-tools.sh</td><td>120</td></tr><tr><td>scripts/restore.sh</td><td>109</td></tr><tr><td>projects/alpine-tui-desktop/src/view_system.c</td><td>95</td></tr><tr><td>projects/alpine-tui-desktop/src/sysinfo.c</td><td>93</td></tr><tr><td>projects/sectools-setup/install-python-tools.sh</td><td>71</td></tr><tr><td>projects/alpine-tui-desktop/Makefile</td><td>43</td></tr><tr><td>projects/gitea-tools/gitea-new-project.sh</td><td>34</td></tr><tr><td>etc/profile.d/hardening.sh</td><td>1</td></tr><tr><td><strong>Total Measured SLOC (27 files)</strong></td><td><strong>7,718 (7.7180 KSLOC)</strong></td></tr></tbody>
+          <thead><tr><th>Scope</th><th class="num">KSLOC</th><th>Model</th><th class="num">Effort (PM)</th><th class="num">Hours</th><th class="num">Schedule (mo)</th><th class="num">Team</th><th class="num">Est. Cost (USD)</th></tr></thead>
+          <tbody>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.920</td><td>Basic COCOMO 81 — Organic</td><td class="num">10.07</td><td class="num">1,531.1</td><td class="num">6.01</td><td class="num">1.68</td><td class="num">$113,395</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.920</td><td>Basic COCOMO 81 — Semi-Detached</td><td class="num">13.85</td><td class="num">2,105.9</td><td class="num">6.27</td><td class="num">2.21</td><td class="num">$155,967</td></tr>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">3.920</td><td>COCOMO II.2000 — Nominal</td><td class="num">13.21</td><td class="num">2,007.4</td><td class="num">8.34</td><td class="num">1.58</td><td class="num">$148,667</td></tr>
+            <tr><td><strong><code>alpine-os-ss-ranked</code> (unique)</strong></td><td class="num"><strong>3.920</strong></td><td><strong>COCOMO II.2000 — Classical Calibrated</strong></td><td class="num"><strong>5.54</strong></td><td class="num"><strong>841.9</strong></td><td class="num"><strong>6.17</strong></td><td class="num"><strong>0.90</strong></td><td class="num"><strong>$62,353</strong></td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">9.364</td><td>Basic COCOMO 81 — Organic</td><td class="num">25.13</td><td class="num">3,820.2</td><td class="num">8.51</td><td class="num">2.95</td><td class="num">$282,928</td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">9.364</td><td>Basic COCOMO 81 — Semi-Detached</td><td class="num">36.74</td><td class="num">5,584.7</td><td class="num">8.83</td><td class="num">4.16</td><td class="num">$413,608</td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">9.364</td><td>COCOMO II.2000 — Nominal</td><td class="num">34.41</td><td class="num">5,230.1</td><td class="num">11.30</td><td class="num">3.04</td><td class="num">$387,341</td></tr>
+            <tr><td><strong>Combined Deduplicated</strong></td><td class="num"><strong>9.364</strong></td><td><strong>COCOMO II.2000 — Classical Calibrated</strong></td><td class="num"><strong>13.53</strong></td><td class="num"><strong>2,056.5</strong></td><td class="num"><strong>8.08</strong></td><td class="num"><strong>1.67</strong></td><td class="num"><strong>$152,305</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. COCOMO II.2000 &amp; COCOMO 81 — All Tracked Text (USD)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scope</th><th class="num">KSLOC</th><th>Model</th><th class="num">Effort (PM)</th><th class="num">Hours</th><th class="num">Schedule (mo)</th><th class="num">Team</th><th class="num">Est. Cost (USD)</th></tr></thead>
+          <tbody>
+            <tr><td><code>alpine-os-ss-ranked</code> (unique)</td><td class="num">18.046</td><td>COCOMO II.2000 — Nominal</td><td class="num">70.79</td><td class="num">10,760.5</td><td class="num">14.22</td><td class="num">4.98</td><td class="num">$796,929</td></tr>
+            <tr><td><strong><code>alpine-os-ss-ranked</code> (unique)</strong></td><td class="num"><strong>18.046</strong></td><td><strong>COCOMO II.2000 — Classical Calibrated</strong></td><td class="num"><strong>26.52</strong></td><td class="num"><strong>4,030.3</strong></td><td class="num"><strong>9.91</strong></td><td class="num"><strong>2.68</strong></td><td class="num"><strong>$298,489</strong></td></tr>
+            <tr><td>Combined Deduplicated</td><td class="num">24.134</td><td>COCOMO II.2000 — Nominal</td><td class="num">97.46</td><td class="num">14,813.9</td><td class="num">15.74</td><td class="num">6.19</td><td class="num">$1,097,123</td></tr>
+            <tr><td><strong>Combined Deduplicated</strong></td><td class="num"><strong>24.134</strong></td><td><strong>COCOMO II.2000 — Classical Calibrated</strong></td><td class="num"><strong>35.73</strong></td><td class="num"><strong>5,430.3</strong></td><td class="num"><strong>10.85</strong></td><td class="num"><strong>3.29</strong></td><td class="num"><strong>$402,170</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Sanitization &amp; Release Verification (<code>v3.1-iso</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Check</th><th>Scope</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>gitleaks detect --no-git</code></td><td>Full repository (<code>1.60 MB</code> scanned)</td><td><strong>0 leaks found</strong></td></tr>
+            <tr><td><code>tests/test_sanitization.py</code> (RootFS)</td><td><code>v3.1-iso</code> RootFS snapshot (<code>237,218</code> entries, <code>5.07 GiB</code>)</td><td><strong>7 / 7 passed · Forbidden paths: 0</strong></td></tr>
+            <tr><td>UEFI ARM64 ISO Audit</td><td><code>v3.1-iso</code> SquashFS (<code>237,537</code> entries, <code>4.87 GiB</code>)</td><td><strong>AUDIT PASSED · Forbidden paths: 0</strong></td></tr>
+          </tbody>
         </table>
       </div>
     </section>
